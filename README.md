@@ -2,6 +2,8 @@
 
 **Deployment:** [Free Render + external PostgreSQL instructions](DEPLOYMENT.md). The included `render.yaml` and `Dockerfile` serve the website and API together. Production uses knowledge-base retrieval without paid APIs; development retains local Qwen. Database backups and migration are documented there.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Bushra-Hourani/nablus-soap)
+
 نموذج تفاعلي للويب والموبايل مبني بـ **Expo / React Native / TypeScript**، مع خادم **Python / FastAPI** وقاعدة **SQLite**. الصور الأصلية مأخوذة من ملفات المصنع التي أرسلها صاحب المشروع.
 
 ## التشغيل السريع

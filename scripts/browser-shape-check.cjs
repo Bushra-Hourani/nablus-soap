@@ -88,5 +88,3 @@ await click('Story step 6');await waitFor(`document.body.innerText.includes('NAB
  console.log(JSON.stringify({passed:true,checks:['factory assets','desktop layout','three-chapter soap game','saved design','single points award','rewards library','admin dashboard','scannable QR render','mobile Arabic layout','QR product landing','German localization','bounded story images','interactive story chapters','date filters','private project setup','draft preservation and discard','product search and ordering','mobile dashboard','instant square and round winning soap preview','winning soap shape updates'],screenshots:fs.readdirSync('artifacts')},null,2));
  await send('Browser.close').catch(()=>{});
 })().catch(error=>{console.error(error.stack);process.exitCode=1;}).finally(()=>{socket?.close();browser.kill();});
-
-

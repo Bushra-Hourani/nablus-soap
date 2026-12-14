@@ -37,7 +37,7 @@ Anonymous visitor sessions are stored per website origin in the browser. Moving 
 
 Repository: [Bushra-Hourani/nablus-soap](https://github.com/Bushra-Hourani/nablus-soap).
 
-Recommended: open [Render: new Blueprint](https://dashboard.render.com/select-repo?type=blueprint), connect that repository, select branch `main`, and use the included `render.yaml`. Render prompts for `DATABASE_URL`. The Blueprint creates a free service and generates a strong `ADMIN_PASSWORD`; retrieve that password privately from the service's Environment page for admin login.
+Recommended: open [Deploy this repository to Render](https://render.com/deploy?repo=https://github.com/Bushra-Hourani/nablus-soap), connect that repository, select branch `main`, and use the included `render.yaml`. Render prompts for `DATABASE_URL`. The Blueprint creates a free service and generates a strong `ADMIN_PASSWORD`; retrieve that password privately from the service's Environment page for admin login.
 
 If configuring a Web Service manually, use these exact settings:
 
@@ -108,5 +108,7 @@ node scripts/sync-intro-subtitles.cjs --check
 For maintainers with a disposable **local** PostgreSQL instance, set `TEST_DATABASE_URL` and run `scripts/test-postgres.py` (39 API/AI tests) and `scripts/test-production.py` (private migration, real production server, static assets, video ranges and browser smoke test). They create/drop isolated random schemas and reject remote databases. The browser check uses Chrome on Windows; optionally set `CHROME_PATH`.
 
 The production export and equivalent FastAPI/PostgreSQL runtime are verified locally. A Docker engine is not installed on the development laptop, so a local container-image build is not claimed. Render's first Docker build and live HTTPS checks must still succeed in the connected Render account. If the first build fails, use its build logs; never post environment secrets.
+
+Verified on 2026-12-14: TypeScript and production export; 73 existing backend tests, 4 deployment tests (including 24 diverse bilingual questions), 39 PostgreSQL API/AI tests; import of a private SQLite backup with repeat-import protection; all 53 exported files, original MP4 checksum, byte ranges and 12 subtitle cues; desktop/mobile production browser checks with same-origin requests and no JavaScript exceptions. The compound Arabic points question completed in 0.139 seconds on the local production test server; this is not a promise about Render cold-start latency.
 
 `.gitignore` and `.dockerignore` exclude environment secrets, SQLite data, backups, browser profiles, model binaries, local tools, dependencies, logs and generated builds. Only application code and intentional media assets belong in GitHub. The original MP4 is under GitHub's 100 MiB per-file limit, so it is committed directly, without Git LFS or external media credentials.
