@@ -1,0 +1,26 @@
+const fs=require('node:fs');
+const ts=require('typescript');
+const assert=require('node:assert/strict');
+const moduleBox={exports:{}};
+new Function('exports',ts.transpile(fs.readFileSync('src/analytics.ts','utf8'),{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}))(moduleBox.exports);
+const {summarize}=moduleBox.exports;
+const now=new Date('2026-12-10T12:00:00Z');
+const recent='2026-12-09T12:00:00Z',old='2026-11-19T12:00:00Z',future='2026-12-11T12:00:00Z';
+const state={products:[],settings:{},events:[{type:'qr_scanned',campaign:'a',createdAt:recent},{type:'game_started',campaign:'a',createdAt:recent},{type:'game_started',campaign:'b',createdAt:old},{type:'qr_scanned',campaign:'a',createdAt:future},{type:'qr_scanned',createdAt:'bad-date'}],designs:[{campaign:'a',ingredients:['fig','lavender'],shape:'square',wrap:'heritage',color:'#000000',createdAt:recent},{ingredients:['fig'],shape:'round',wrap:'minimal',color:'#ffffff',createdAt:recent},{campaign:'b',ingredients:['mint'],shape:'round',wrap:'minimal',color:'#ffffff',createdAt:old}],reviews:[{rating:5,createdAt:recent},{rating:1,createdAt:old}],campaigns:[{id:'a'},{id:'b'}]};
+const week=summarize(state,7,now);
+assert.equal(week.scans,1);assert.equal(week.starts,1);assert.equal(week.designs.length,2);assert.equal(week.average,5);
+assert.equal(week.ingredients.find(([id])=>id==='fig')[1],2);
+assert.equal(week.campaigns[0].designs,1,'Unattributed designs must not inflate campaign totals');
+assert.equal(week.campaigns[1].starts,0);
+const month=summarize(state,30,now);
+assert.equal(month.starts,2);assert.equal(month.average,3);assert.equal(month.designs.length,3);
+assert.equal(month.activity.reduce((sum,b)=>sum+b.starts,0),month.starts,'Activity groups must cover the whole reporting period');
+const all=summarize(state,null,now);assert.equal(all.events.length,3,'Invalid and future dates must not enter reports');
+const empty=summarize({...state,events:[],designs:[],reviews:[]},7,now);
+assert.equal(empty.average,null);assert.deepEqual(empty.ingredients,[]);assert.equal(empty.scans,0);
+console.log('Analytics checks passed: period boundaries, date validation, campaign attribution, sample counts, review scope and empty states.');
+
+const craft=(id,varietyIds,style,stampStyle,skillPoints)=>({id,createdAt:recent,ingredients:['olive-oil',...varietyIds],shape:'rounded',wrap:'heritage',color:'#ffffff',craft:{version:1,gameId:id,varietyId:varietyIds[0],varietyIds,packagingStyle:style,stampStyle,color:'#123456',skillPoints}});
+const factoryState={...state,designs:[...state.designs,craft('craft-a',['lavender','lemon','mint'],'premium','initials',880),craft('craft-b',['lemon'],'modern','olive',900)],events:[...state.events,{type:'game_started',gameId:'craft-a',createdAt:recent},{type:'game_started',gameId:'craft-a',createdAt:recent},{type:'stage_completed',stage:3,createdAt:recent},{type:'stage_completed',gameId:'craft-a',stage:3,createdAt:recent},{type:'stage_completed',gameId:'craft-a',stage:3,createdAt:recent},{type:'game_completed',gameId:'craft-a',createdAt:recent}]};
+const factory=summarize(factoryState,7,now,'factory');assert.equal(factory.designs.length,2);assert.equal(factory.archivedDesigns.length,2);assert.equal(factory.starts,1);assert.equal(factory.stages.length,7);assert.equal(factory.stages[3],1);assert.equal(factory.stages[6],1);assert.equal(factory.craftPoints,1780);assert.deepEqual(factory.wraps,[['premium',1],['modern',1]]);assert.deepEqual(factory.stamps,[['initials',1],['olive',1]]);assert.deepEqual(factory.colors,[['#123456',2]]);assert.equal(factory.ingredients.find(([id])=>id==='lemon')[1],2);assert(!factory.ingredients.some(([id])=>id==='olive-oil'),'Base is not an explicitly selected variety');assert.equal(factory.campaigns[0].designs,0,'Legacy campaign designs stay out of factory results');assert.equal(factory.activity.reduce((sum,b)=>sum+b.designs,0),2);
+console.log('PASS current-factory scope, archived records retained, all three varieties, real packaging/stamps, seven stages, retries deduplicated and craft scores');

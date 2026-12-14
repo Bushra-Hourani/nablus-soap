@@ -1,0 +1,67 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require('node:child_process'),WebSocket=require('ws');
+const delay=ms=>new Promise(r=>setTimeout(r,ms)),cues=require('../assets/intro/subtitles.en.json');
+const browser=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--disable-background-networking','--disable-extensions','--no-first-run',`--user-data-dir=${require('node:path').resolve('.browser-intro-test')}`,'--remote-debugging-port=9254','about:blank'],{windowsHide:true,stdio:'ignore'});
+let socket,send,evaluate;const failures=[],checks=[];const watchdog=setTimeout(()=>{browser.kill();process.exit(1);},300000);
+(async()=>{
+ let target;for(let i=0;i<50;i++){try{target=await(await fetch('http://127.0.0.1:9254/json/new?about:blank',{method:'PUT'})).json();break;}catch{await delay(300);}}
+ socket=new WebSocket(target.webSocketDebuggerUrl);await new Promise((resolve,reject)=>{socket.once('open',resolve);socket.once('error',reject);});let id=0;const pending=new Map();
+ socket.on('message',raw=>{const msg=JSON.parse(raw);if(msg.id){const p=pending.get(msg.id);if(p){pending.delete(msg.id);msg.error?p.reject(Error(JSON.stringify(msg.error))):p.resolve(msg.result);}}else if(msg.method==='Runtime.exceptionThrown')failures.push(msg.params.exceptionDetails.exception?.description||msg.params.exceptionDetails.text);});
+ send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id,timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout '+method));},method==='Page.navigate'?150000:30000);pending.set(n,{resolve:v=>{clearTimeout(timer);resolve(v);},reject:e=>{clearTimeout(timer);reject(e);}});socket.send(JSON.stringify({id:n,method,params}));});
+ evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+ const wait=async(expr,label,ms=20000)=>{const start=Date.now();while(Date.now()-start<ms){if(await evaluate(expr))return;await delay(150);}throw Error('Timed out: '+label);};
+ const pass=text=>{checks.push(text);console.log('PASS',text);};
+ const tap=async testID=>{
+  const p=await evaluate(`(()=>{const e=document.querySelector('[data-testid="${testID}"]');if(!e)throw Error('Missing ${testID}');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+  await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...p});await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...p});await delay(150);
+ };
+ const screenshot=async name=>{fs.mkdirSync('artifacts',{recursive:true});const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync('artifacts/'+name,Buffer.from(r.data,'base64'));};
+ const reload=async()=>{await evaluate(`window.__introReload=true;location.reload()`);await wait(`!window.__introReload&&!!document.querySelector('[data-testid="customer-dashboard"]')`,'fresh homepage',90000);};
+ const isIntro=`!!document.querySelector('[data-testid="cinematic-intro"]')`,video=`document.querySelector('[data-testid="cinematic-video"]')`;
+ const bounds=()=>evaluate(`Array.from(document.querySelectorAll('[data-testid="cinematic-intro"], [data-testid^="intro-"][role="button"]')).every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;})`);
+ await send('Runtime.enable');await send('Page.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['http://localhost:8000/*','http://127.0.0.1:8000/*']});
+ await send('Page.addScriptToEvaluateOnNewDocument',{source:`{const original=window.fetch;window.fetch=function(input,init){if(typeof input==='string')input=input.replace(/http:\\/\\/(localhost|127\\.0\\.0\\.1):8000/,'http://localhost:8001');return original.call(this,input,init);};}`});
+ await send('Storage.clearDataForOrigin',{origin:'http://localhost:8081',storageTypes:'local_storage'});
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await send('Page.navigate',{url:'http://localhost:8081'});await wait(isIntro,'first-visit intro',150000);
+ await wait(`${video}?.currentTime>0&&!${video}.paused`,'real muted autoplay',30000);
+ assert.equal(await evaluate(`${video}.muted`),true);assert.equal(await evaluate(`${video}.playsInline`),true);
+ assert.equal(await evaluate(`localStorage.getItem('nablus-cinematic-intro-seen-v2')`),null);
+ assert.equal(await evaluate(`document.querySelector('[data-testid="intro-headline"]').innerText`),'لكل صابونة حكاية');
+ assert(await bounds());pass('First visit genuinely autoplays muted, without prematurely marking the intro as seen');
+ await evaluate(`localStorage.setItem('nablus-cinematic-intro-seen-v1','1')`);await reload();await wait(isIntro,'unwatched intro retries despite stale v1 flag');await wait(`${video}?.currentTime>0&&!${video}.paused`,'retry autoplay');
+ assert.equal(await evaluate(`localStorage.getItem('nablus-cinematic-intro-seen-v2')`),null);pass('A stale v1 flag is ignored and refreshing an unfinished intro shows it again');
+ await evaluate(`Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))`);await wait(`${video}.paused`,'hidden tab pauses');
+ const pausedAt=await evaluate(`${video}.currentTime`);await delay(800);assert(Math.abs(await evaluate(`${video}.currentTime`)-pausedAt)<.1);
+ await evaluate(`delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))`);await wait(`!${video}.paused`,'visible tab resumes');pass('The film pauses in a hidden tab and resumes when the visitor returns');
+ await tap('intro-play');await wait(`${video}.paused`,'pause');
+ assert(Math.abs(await evaluate(`${video}.duration`)-45.348)<.05);assert.equal(await evaluate(`${video}.videoWidth`),1920);
+ pass('Original 1920 × 1080 film and full 45-second duration are preserved');
+ await wait(`${video}.textTracks[0]?.cues?.length===${cues.length}`,'WebVTT cues');
+ assert.equal(await evaluate(`${video}.querySelector('track').default`),true);
+ for(const cue of cues){await evaluate(`${video}.currentTime=${cue.start+.15}`);await wait(`document.querySelector('[data-testid="intro-subtitles"]')?.innerText===${JSON.stringify(cue.text)}`,'cue at '+cue.start);}
+ pass('All 12 actual WebVTT cues display the correct English translation at their timestamps');
+ await evaluate(`${video}.currentTime=1`);await wait(`!!document.querySelector('[data-testid="intro-subtitles"]')`,'caption visible');
+ await tap('intro-captions');assert.equal(await evaluate(`document.querySelector('[data-testid="intro-subtitles"]')`),null);
+ await tap('intro-captions');await wait(`!!document.querySelector('[data-testid="intro-subtitles"]')`,'caption restored');pass('English subtitles are on by default and can be turned off and back on');
+ await tap('intro-sound');assert.equal(await evaluate(`${video}.muted`),false);await tap('intro-sound');assert.equal(await evaluate(`${video}.muted`),true);pass('Trusted clicks enable and mute the original soundtrack');
+ await tap('intro-language');assert.equal(await evaluate(`document.documentElement.lang`),'en');assert.equal(await evaluate(`document.querySelector('[data-testid="intro-headline"]').innerText`),'Every bar has a story.');assert.equal(await evaluate(`${video}.paused`),true);
+ await screenshot('intro-desktop-en.png');await tap('intro-language');await screenshot('intro-desktop-ar.png');pass('Arabic/English controls and headline switch without restarting playback');
+ await tap('intro-skip');await wait(`!(${isIntro})`,'skip transition');await wait(`!!document.querySelector('[data-testid="customer-dashboard"]')`,'homepage');assert.equal(await evaluate(video),null);
+ assert.equal(await evaluate(`localStorage.getItem('nablus-cinematic-intro-seen-v2')`),'1');
+ await reload();assert.equal(await evaluate(isIntro),false);assert.equal(await evaluate(video),null);pass('Skip fades to the homepage, releases playback, and reload does not show or download the intro again');
+ const openStory=async()=>{await evaluate(`document.querySelectorAll('[data-testid="customer-navigation"] [role="button"]')[3].click()`);await wait(`!!document.querySelector('[data-testid="history-replay-intro"]')`,'History replay button');};
+ await openStory();await tap('history-replay-intro');await wait(isIntro,'History replay');await wait(`${video}?.currentTime>0`,'replay from beginning');assert.equal(await evaluate(`${video}.muted`),true);assert(await evaluate(`${video}.currentTime<5`));
+ await tap('intro-play');await evaluate(`${video}.currentTime=20`);await wait(`!!document.querySelector('[data-testid="intro-subtitles"]')`,'replay subtitle');
+ pass('History replays the film from the beginning with muted audio and English subtitles');
+ for(const width of [390,320,760]){await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<760});await delay(200);assert(await bounds(),'Intro overflow at '+width);if(width===390)await screenshot('intro-mobile-ar.png');}
+ await send('Emulation.setDeviceMetricsOverride',{width:844,height:390,deviceScaleFactor:1,mobile:true});await delay(200);assert(await bounds(),'Landscape mobile overflow');pass('Portrait mobile, narrow 320px screens, tablet and landscape controls stay inside the viewport');
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await wait(`!(${isIntro})`,'Escape');assert(await evaluate(`!!document.querySelector('[data-testid="story-page"]')`));pass('Escape closes replay and returns to History without changing navigation');
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await tap('history-replay-intro');await wait(`${video}?.readyState>=2`,'loaded replay');
+ await tap('intro-play');await evaluate(`${video}.currentTime=${video}.duration-.35`);await tap('intro-play');await wait(`!(${isIntro})`,'natural end',5000);pass('Reaching the actual end of the film closes it through the same smooth transition');
+ await tap('history-replay-intro');await wait(isIntro,'error scenario');await evaluate(`${video}.src='data:video/mp4;base64,bm90LWEtdmlkZW8='`);await wait(`!!document.querySelector('[data-testid="intro-continue"]')`,'media error fallback');await tap('intro-continue');await wait(`!(${isIntro})`,'continue after error');pass('A video load failure offers immediate access to the website');
+ await evaluate(`localStorage.removeItem('nablus-cinematic-intro-seen-v2')`);await reload();await wait(isIntro,'first visit failure scenario');await evaluate(`${video}.src='data:video/mp4;base64,bm90LWEtdmlkZW8='`);await wait(`!!document.querySelector('[data-testid="intro-continue"]')`,'first visit error');await tap('intro-continue');await wait(`!(${isIntro})`,'error continue');
+ assert.equal(await evaluate(`localStorage.getItem('nablus-cinematic-intro-seen-v2')`),null);await reload();await wait(isIntro,'intro retried after load failure');await wait(`${video}?.readyState>=2&&!${video}.paused`,'retry playable');pass('An unsuccessful load does not consume the first visit; the next opening retries');
+ await evaluate(`${video}.currentTime=${video}.duration-.35`);await wait(`!(${isIntro})`,'first visit completed',5000);assert.equal(await evaluate(`localStorage.getItem('nablus-cinematic-intro-seen-v2')`),'1');await reload();assert.equal(await evaluate(isIntro),false);pass('Completing the first film stores the seen flag and subsequent visits go to the homepage');
+ assert.equal(failures.length,0,failures.join('\n'));pass('No JavaScript exceptions; production API remained blocked during QA');
+ fs.writeFileSync('artifacts/intro-check.json',JSON.stringify({checks},null,2));
+})().catch(async error=>{console.error(error);process.exitCode=1;if(evaluate)try{console.error(await evaluate(`document.body.innerText.slice(-1200)`));const r=await send('Page.captureScreenshot',{format:'png'});fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync('artifacts/intro-failure.png',Buffer.from(r.data,'base64'));}catch{}}).finally(async()=>{clearTimeout(watchdog);if(send)try{await Promise.race([send('Browser.close'),delay(1000)]);}catch{}socket?.close();browser.kill();process.exit(process.exitCode||0);});

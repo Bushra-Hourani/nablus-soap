@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: nablus-soap
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: SOAP_ENV
+        value: production
+      - key: SOAP_CHAT_PROVIDER
+        value: knowledge
+      - key: SOAP_WEB_DIST
+        value: /app/dist
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: AI_API_KEY
+        value: ""

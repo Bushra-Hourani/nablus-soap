@@ -1,0 +1,6 @@
+// Do not read development .env files into the public production bundle.
+const {spawnSync}=require('node:child_process');
+const result=spawnSync(process.execPath,[require.resolve('expo/bin/cli'),'export','--platform','web','--max-workers','1'],{
+  stdio:'inherit',env:{...process.env,EXPO_NO_DOTENV:'1',EXPO_PUBLIC_API_URL:'same-origin',NODE_ENV:'production'}
+});
+process.exit(result.status??1);

@@ -1,0 +1,41 @@
+const {spawn}=require('node:child_process');
+const fs=require('node:fs');
+const path=require('node:path');
+const WebSocket=require('ws');
+const assert=require('node:assert/strict');
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const origin=process.env.STUDIO_TEST_ORIGIN||'http://localhost:8081';
+const profile=path.resolve('.browser-test');
+const browser=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--disable-default-apps',`--user-data-dir=${profile}`,'--remote-debugging-port=9223','about:blank'],{windowsHide:true,stdio:'ignore'});
+let socket;
+(async()=>{
+ let target;
+ for(let i=0;i<60;i++){try{target=await (await fetch('http://127.0.0.1:9223/json/new?about:blank',{method:'PUT'})).json();break;}catch{await delay(500);}}
+ if(!target)throw Error('Chrome debugging endpoint did not start');
+ socket=new WebSocket(target.webSocketDebuggerUrl);await new Promise((resolve,reject)=>{socket.once('open',resolve);socket.once('error',reject);});
+ let id=0;const pending=new Map(),errors=[];
+ socket.on('message',data=>{const event=JSON.parse(data);if(event.id){const request=pending.get(event.id);pending.delete(event.id);if(event.error)request?.reject(Error(JSON.stringify(event.error)));else request?.resolve(event.result);}else if(event.method==='Runtime.exceptionThrown'){errors.push(event.params.exceptionDetails.text+' '+(event.params.exceptionDetails.exception?.description||''));}});
+ const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});socket.send(JSON.stringify({id:n,method,params}));});
+ const evaluate=async(expression)=>{const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);return result.result.value;};
+ const waitFor=async(expression,label)=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await delay(400);}throw Error('Timed out: '+label+' / '+await evaluate('document.body.innerText.slice(0,1600)'));};
+ const click=async(label)=>{await waitFor(`Array.from(document.querySelectorAll('[role="button"]')).some(el=>el.getAttribute('aria-label')===${JSON.stringify(label)} || el.textContent.trim()===${JSON.stringify(label)})`,label);return evaluate(`(()=>{const el=Array.from(document.querySelectorAll('[role="button"]')).find(el=>el.getAttribute('aria-label')===${JSON.stringify(label)} || el.textContent.trim()===${JSON.stringify(label)});if(el.getAttribute('aria-disabled')==='true')throw Error('Button disabled: '+${JSON.stringify(label)});el.click();return true;})()`);};
+ const screenshot=async(file)=>{await delay(500);const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join('artifacts',file),Buffer.from(image.data,'base64'));};
+ await send('Runtime.enable');await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+ await send('Page.navigate',{url:origin});await waitFor(`document.body.innerText.includes('NABLUS')`,'app');await evaluate(`localStorage.setItem('nablus-language','en');location.reload()`);
+ await waitFor(`!!document.querySelector('[data-testid="oil-pour-svg"]')`,'layered oil scene');fs.mkdirSync('artifacts',{recursive:true});
+ const pourLabel=()=>evaluate(`document.querySelector('[data-testid="oil-pour-layer"]').getAttribute('aria-label')`);
+ await waitFor(`document.querySelector('[data-testid="oil-pour-layer"]').getAttribute('aria-label').endsWith('pouring')`,'pouring phase');await screenshot('pour-active.png');
+
+ await waitFor(`document.querySelector('[data-testid="oil-pour-layer"]').getAttribute('aria-label').endsWith('empty')`,'completely empty bottle');
+ assert.equal(Number(await evaluate(`document.querySelector('[data-testid="oil-fill"]').getAttribute('height')`)),0,'Bottle must drain completely');assert.equal(await evaluate(`!!document.querySelector('[data-testid="original-oil-stream"]')`),false,'Flow has fully finished');await click('Pause oil animation');await screenshot('pour-empty-paused.png');const paused=await pourLabel();await delay(700);assert.equal(await pourLabel(),paused,'Paused scene stays still');await click('Play oil animation');
+ await waitFor(`document.querySelector('[data-testid="oil-pour-layer"]').getAttribute('aria-label').endsWith('ready')`,'returns to filled starting pose');assert(Number(await evaluate(`document.querySelector('[data-testid="oil-fill"]').getAttribute('height')`))>200,'Bottle refills only after the empty hold');
+ const scrollEnd=()=>evaluate(`Array.from(document.querySelectorAll('*')).filter(e=>getComputedStyle(e).overflowY==='auto'||getComputedStyle(e).overflowY==='scroll').forEach(e=>e.scrollTop=e.scrollHeight)`);
+ const clearOfFooter=async()=>{const layout=await evaluate(`(()=>{const f=document.querySelector('[data-testid="site-footer"]').getBoundingClientRect();const cards=Array.from(document.querySelectorAll('[data-testid^="collection-card-"]')).map(e=>e.getBoundingClientRect());const captions=Array.from(document.querySelectorAll('[data-testid^="collection-caption-"]')).map(e=>e.getBoundingClientRect());return {footer:f.top,maxCard:Math.max(...cards.map(r=>r.bottom)),maxCaption:Math.max(...captions.map(r=>r.bottom)),n:cards.length,overflow:document.documentElement.scrollWidth>innerWidth};})()`);assert(layout.n>0);assert(layout.footer>layout.maxCard+20,JSON.stringify(layout));assert(layout.footer>layout.maxCaption+20,JSON.stringify(layout));assert.equal(layout.overflow,false);};
+ if(await evaluate(`Array.from(document.querySelectorAll('[role="button"]')).some(e=>e.textContent.trim()==='Later')`))await click('Later');await click('Collection');await scrollEnd();await delay(700);await clearOfFooter();await screenshot('collection-footer-desktop.png');
+ const caption=await evaluate(`(()=>{const r=document.querySelector('[data-testid="collection-caption-mint"]').getBoundingClientRect();return {x:r.x,y:r.y};})()`);
+ await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:caption.x+40,y:caption.y-60});await delay(350);const moved=await evaluate(`getComputedStyle(document.querySelector('[data-testid="collection-art-mint"]')).transform`);assert.notEqual(moved,'none');assert.deepEqual(await evaluate(`(()=>{const r=document.querySelector('[data-testid="collection-caption-mint"]').getBoundingClientRect();return {x:r.x,y:r.y};})()`),caption,'Hover must not move the caption');
+ await click('Choose language');await click('Language DE');await scrollEnd();await delay(500);await clearOfFooter();await screenshot('collection-footer-german.png');
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await click('Choose language');await click('Language عربي');await scrollEnd();await delay(600);await clearOfFooter();await screenshot('collection-footer-mobile-ar.png');
+ await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await click('Nablus home');await waitFor(`document.querySelector('[data-testid="oil-pour-layer"]').getAttribute('aria-label').endsWith('still')`,'reduced motion');const staticSvg=await evaluate(`document.querySelector('[data-testid="oil-pour-svg"]').outerHTML`);await delay(700);assert.equal(await evaluate(`document.querySelector('[data-testid="oil-pour-svg"]').outerHTML`),staticSvg,'Reduced-motion artwork does not change');
+ assert.deepEqual(errors,[]);console.log('PASS: complete pour, empty hold, reset, pause control, fixed footer spacing, stationary captions, collection motion, German and Arabic mobile layouts, reduced motion.');
+})().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>{socket?.close();browser.kill();});

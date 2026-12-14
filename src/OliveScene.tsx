@@ -1,0 +1,9 @@
+﻿import React from 'react';
+import {View,Text,Image,Animated,StyleSheet,useWindowDimensions} from 'react-native';
+import {useGentleMotion} from './useGentleMotion';
+import {C,Icon} from './ui';
+export default function OliveScene({compact=false,ar=false}:{compact?:boolean;ar?:boolean}){
+ const width=useWindowDimensions().width,motion=useGentleMotion(),small=compact||width<760;
+ return <View testID="olive-scene" style={[a.scene,{height:small?350:530}]}><View style={[a.disc,{width:small?290:390,height:small?290:390,borderRadius:220}]}/><View style={[a.orbit,{width:small?320:450,height:small?320:450,borderRadius:250}]}/><Text style={[a.topNote,{top:compact?8:28}]}>{ar?'من قطرة، تبدأ الحكاية.':'FROM A DROP, A STORY.'}</Text><Animated.View style={{width:'100%',height:'100%',transform:[{translateY:motion.translateY},{rotate:motion.rotate}]}}><Image testID="customer-hero-art" source={require('../assets/experience/olive-atelier-hero.png')} resizeMode="contain" accessibilityLabel={ar?'تصوّر فني لصابون نابلس وزيت الزيتون':'Artistic concept of Nablus soap and olive oil'} style={{height:'100%',width:'100%'}}/></Animated.View><View style={[a.label,{bottom:compact?2:4}]}><Icon name="feather" size={11}/><Text style={a.labelText}>{ar?'تصوّر فني مولّد بالذكاء الاصطناعي':'AI-GENERATED ART CONCEPT'}</Text></View></View>;
+}
+const a=StyleSheet.create({scene:{position:'relative',alignItems:'center',justifyContent:'center',width:'100%',overflow:'hidden'},disc:{position:'absolute',backgroundColor:'#e6e5cb',opacity:.65},orbit:{position:'absolute',borderWidth:1,borderColor:'#a8ad7b55'},topNote:{position:'absolute',left:12,fontSize:8,letterSpacing:2,color:C.olive,zIndex:1},label:{position:'absolute',backgroundColor:'#fffdf0e6',borderRadius:25,paddingHorizontal:13,paddingVertical:8,flexDirection:'row',gap:7,alignItems:'center'},labelText:{fontSize:8,letterSpacing:.5,color:C.green}});

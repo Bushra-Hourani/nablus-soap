@@ -1,0 +1,65 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require('node:child_process'),WebSocket=require('ws');
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const browser=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--disable-background-networking','--disable-extensions','--no-first-run',`--user-data-dir=${require('node:path').resolve('.browser-discover-test')}`,'--remote-debugging-port=9256','about:blank'],{windowsHide:true,stdio:'ignore'});
+let socket,send,evaluate;const failures=[],checks=[];const watchdog=setTimeout(()=>{browser.kill();process.exit(1);},300000);
+(async()=>{
+ let target;for(let i=0;i<50;i++){try{target=await(await fetch('http://127.0.0.1:9256/json/new?about:blank',{method:'PUT'})).json();break;}catch{await delay(300);}}
+ socket=new WebSocket(target.webSocketDebuggerUrl);await new Promise((resolve,reject)=>{socket.once('open',resolve);socket.once('error',reject);});let id=0;const pending=new Map();
+ socket.on('message',raw=>{const msg=JSON.parse(raw);if(msg.id){const p=pending.get(msg.id);if(p){pending.delete(msg.id);msg.error?p.reject(Error(JSON.stringify(msg.error))):p.resolve(msg.result);}}else if(msg.method==='Runtime.exceptionThrown')failures.push(msg.params.exceptionDetails.exception?.description||msg.params.exceptionDetails.text);});
+ send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id,timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout '+method));},method==='Page.navigate'?150000:30000);pending.set(n,{resolve:v=>{clearTimeout(timer);resolve(v);},reject:e=>{clearTimeout(timer);reject(e);}});socket.send(JSON.stringify({id:n,method,params}));});
+ evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+ const wait=async(expr,label,ms=20000)=>{const start=Date.now();while(Date.now()-start<ms){if(await evaluate(expr))return;await delay(180);}throw Error('Timed out: '+label);};
+ const pass=text=>{checks.push(text);console.log('PASS',text);};
+ const tap=async id=>{await evaluate(`(()=>{const e=document.querySelector('[data-testid="${id}"]');if(!e)throw Error('Missing ${id}');e.scrollIntoView({block:'center'});e.click();})()`);await delay(150);};
+ const click=async label=>{assert(await evaluate(`(()=>{const e=Array.from(document.querySelectorAll('[role="button"]')).find(e=>e.getAttribute('aria-label')===${JSON.stringify(label)}||e.innerText.trim()===${JSON.stringify(label)});if(!e)return false;e.scrollIntoView({block:'center'});e.click();return true;})()`),'Missing '+label);await delay(150);};
+ const text=id=>evaluate(`document.querySelector('[data-testid="${id}"]').innerText`);
+ const screenshot=async name=>{fs.mkdirSync('artifacts',{recursive:true});const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync('artifacts/'+name,Buffer.from(r.data,'base64'));};
+ const fixture=async(data,language='en')=>{await evaluate(`localStorage.setItem('discover-test-fixture',${JSON.stringify(JSON.stringify(data))});localStorage.setItem('nablus-language',${JSON.stringify(language)});window.__discoverReload=true;location.reload()`);await wait(`!window.__discoverReload&&document.documentElement.lang===${JSON.stringify(language)}&&!!document.querySelector('[data-testid="discover-atelier"]')`,'loaded fixture',90000);await wait(`document.querySelector('[data-testid="discover-reward-balance"]').innerText.startsWith('${data.points||0}')`,'visitor fixture');};
+ const home=async()=>{await evaluate(`document.querySelectorAll('[data-testid="customer-navigation"] [role="button"]')[0].click()`);await wait(`!!document.querySelector('[data-testid="discover-atelier"]')`,'Discover');};
+ const layout=()=>evaluate(`Array.from(document.querySelectorAll('[data-testid="discover-atelier"], [data-testid="discover-current-preview"], [data-testid="discover-making-stages"], [data-testid="discover-points-summary"]')).every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})`);
+ await send('Runtime.enable');await send('Page.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['http://localhost:8000/*','http://127.0.0.1:8000/*']});
+ await send('Page.addScriptToEvaluateOnNewDocument',{source:`if(location.origin==='http://localhost:8081'){
+  localStorage.setItem('nablus-cinematic-intro-seen-v2','1');
+  const original=window.fetch;
+  window.fetch=async function(input,init){
+   if(typeof input==='string')input=input.replace(/http:\\/\\/(localhost|127\\.0\\.0\\.1):8000/,'http://localhost:8001');
+   const response=await original.call(this,input,init),fixture=JSON.parse(localStorage.getItem('discover-test-fixture')||'{}');
+   if(typeof input==='string'&&(input.endsWith('/api/visitor')||input.endsWith('/api/config'))){
+    const data=await response.json();
+    if(input.endsWith('/api/visitor'))Object.assign(data,{designs:fixture.designs||[],points:fixture.points||0,redeemed:!!fixture.redeemed});
+    else data.settings={...data.settings,...fixture.settings};
+    return new Response(JSON.stringify(data),{status:response.status,headers:{'Content-Type':'application/json'}});
+   }
+   return response;
+  };
+ }`});
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
+ await send('Page.navigate',{url:'http://localhost:8081'});await wait(`!!document.querySelector('[data-testid="discover-atelier"]')`,'homepage',150000);
+ await fixture({designs:[],points:0,settings:{rewardCost:120,pointsPerDesign:60,pointsPerReview:15,rewardsEnabled:true}});
+ assert((await text('discover-making-stages')).includes('07'));assert((await text('discover-making-stages')).includes('Cutting & stamping'));
+ assert((await text('discover-atelier-description')).includes('two or three'));assert(!(await text('discover-atelier')).includes('six interactive'));
+ assert(await evaluate(`!!document.querySelector('[data-testid="discover-current-preview"] [data-testid="craft-product-preview"]')`));
+ assert.equal(await evaluate(`document.querySelectorAll('[data-testid="discover-current-preview"] svg').length`),1);pass('New visitors see the current factory artwork, one-to-three variety choices and all seven stages');
+ await evaluate(`document.querySelector('[data-testid="discover-atelier"]').scrollIntoView({block:'start'})`);await screenshot('discover-bottom-new-en.png');
+ await click('Try the soap factory');await wait(`!!document.querySelector('[data-testid="soap-factory-game"]')`,'new factory');await home();await tap('discover-open-library');await wait(`!!document.querySelector('[data-testid="catalog-categories"]')`,'catalog');await home();pass('New soap and product links open the existing factory and catalog');
+ const legacy={id:'old-design',ingredients:['fig'],color:'#ad8c72',shape:'circle',wrap:'heritage',stamp:'OLD',createdAt:'2026-12-12T12:00:00Z'};
+ await fixture({designs:[legacy],points:435});assert((await text('discover-legacy-note')).includes('earlier designs'));assert(!(await text('discover-current-preview')).includes('OLD'));
+ assert((await text('discover-craft-summary')).includes('0 saved soaps'));assert((await text('discover-reward-balance')).startsWith('435'));await tap('discover-open-library');await wait(`!!document.querySelector('[data-testid="customer-craft-summary"]')`,'saved library');await home();pass('Older saved designs remain accessible; they no longer appear as the new factory preview');
+ const choices={packagingStyle:'premium',color:'#49694d',pattern:'tiles',labelStyle:'arched',ribbonStyle:'gold',personalName:'LINA',stampStyle:'initials',stampText:'LINA'};
+ const craft={...legacy,id:'new-craft',ingredients:['olive-oil','lavender','mint','fig'],color:'#b398a9',stamp:'LINA',craft:{...choices,version:1,gameId:'craft-test-saved',varietyId:'lavender',varietyIds:['lavender','mint','fig'],skillPoints:940,stageTimesMs:Array(7).fill(1000),achievement:'Master Soap Maker'}};
+ await fixture({designs:[craft,legacy],points:435,settings:{rewardCost:120,rewardsEnabled:true}});
+ assert.equal(await evaluate(`document.querySelectorAll('[id="craft-art-new-craft"]').length`),1);assert(await evaluate(`document.querySelector('[id="craft-art-new-craft"]').textContent.includes('LINA')`));assert((await text('discover-varieties')).includes('Lavender'));assert((await text('discover-varieties')).includes('Mint'));assert((await text('discover-varieties')).includes('Fig'));
+ assert((await text('discover-craft-summary')).includes('940'));assert((await text('discover-craft-summary')).includes('1 saved soap'));assert((await text('discover-reward-balance')).startsWith('435'));assert((await text('discover-reward-status')).includes('enough points'));
+ assert.equal(await evaluate(`document.querySelector('[data-testid="discover-reward-progress"]').getAttribute('aria-valuenow')`),'120');
+ await evaluate(`document.querySelector('[data-testid="discover-atelier"]').scrollIntoView({block:'start'})`);await screenshot('discover-bottom-saved-en.png');pass('Saved factory art includes the actual stamp, wrapping and three varieties; craft totals and reward balance stay separate');
+ await tap('discover-open-rewards');await wait(`!!document.querySelector('[data-testid="customer-craft-summary"]')`,'rewards');await home();await click('Make another soap');await wait(`!!document.querySelector('[data-testid="soap-factory-game"]')`,'another soap');await home();pass('Returning visitors can open rewards and start a new soap without losing saved data');
+ await fixture({designs:[craft],points:25,redeemed:true,settings:{rewardCost:200,pointsPerDesign:70,pointsPerReview:20,rewardsEnabled:true}});assert((await text('discover-reward-status')).includes('redeemed'));assert.equal(await evaluate(`!!document.querySelector('[data-testid="discover-reward-progress"]')`),false);assert((await text('discover-reward-rates')).includes('70'));assert((await text('discover-reward-rates')).includes('20'));pass('Redeemed rewards and admin-configured earning rates display correctly');
+ await fixture({designs:[],points:25,settings:{rewardCost:200,rewardsEnabled:false}});assert((await text('discover-reward-status')).includes('paused'));assert.equal(await evaluate(`!!document.querySelector('[data-testid="discover-reward-progress"]')`),false);assert((await text('discover-reward-balance')).startsWith('25'));pass('Paused rewards preserve and display the balance without promising an available reward');
+ await fixture({designs:[],points:25,settings:{rewardCost:200,rewardsEnabled:true}});assert((await text('discover-reward-status')).includes('175'));pass('Remaining reward points use the current configured threshold');
+ const gift={...legacy,id:'saved-gift',stamp:'MAYA',gift:{title:'For Maya',message:'A little thank you',palette:['#c99fa9','#f5edda','#284d3d']}};
+ await fixture({designs:[gift,craft],points:100});assert(await evaluate(`!!document.querySelector('[data-testid="discover-current-preview"] [data-testid="gift-design-visual"]')`));assert((await text('discover-current-preview')).includes('MAYA'));assert((await text('discover-craft-summary')).includes('940'));pass('A latest saved gift keeps its complete gift preview, while factory achievements remain accurate');
+ await fixture({designs:[craft,legacy],points:435,settings:{rewardsEnabled:true}},'ar');assert((await text('discover-making-stages')).includes('سبع مراحل'));assert((await text('discover-atelier-description')).includes('ختمها'));assert((await text('discover-varieties')).includes('لافندر'));assert((await text('discover-reward-summary')).includes('رصيد المكافآت'));
+ for(const width of [390,320,760,1024]){await send('Emulation.setDeviceMetricsOverride',{width,height:width<760?1100:900,deviceScaleFactor:1,mobile:width<760});await delay(200);assert(await layout(),'Overflow at '+width);if(width===390){await evaluate(`document.querySelector('[data-testid="discover-atelier"]').scrollIntoView({block:'start'})`);await screenshot('discover-bottom-mobile-ar.png');}}
+ pass('Arabic copy, RTL order, mobile and tablet layouts fit at 320, 390, 760 and 1024px');
+ assert.equal(failures.length,0,failures.join('\n'));pass('No JavaScript exceptions; all fixture and visitor requests stayed isolated to QA');fs.writeFileSync('artifacts/discover-check.json',JSON.stringify({checks},null,2));
+})().catch(async error=>{console.error(error);process.exitCode=1;if(evaluate)try{console.error(await evaluate(`document.querySelector('[data-testid="discover-atelier"]')?.innerText`));const r=await send('Page.captureScreenshot',{format:'png'});fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync('artifacts/discover-failure.png',Buffer.from(r.data,'base64'));}catch{}}).finally(async()=>{clearTimeout(watchdog);if(send)try{await Promise.race([send('Browser.close'),delay(1000)]);}catch{}socket?.close();browser.kill();process.exit(process.exitCode||0);});

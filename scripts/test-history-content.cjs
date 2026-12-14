@@ -1,0 +1,18 @@
+const fs=require('node:fs'),ts=require('typescript'),assert=require('node:assert/strict');
+const box={exports:{}};
+new Function('exports',ts.transpile(fs.readFileSync('src/storyContent.ts','utf8'),{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}))(box.exports);
+const {normalizeStorySettings,storyDefaults,historyPeriods}=box.exports;
+const legacy={storyHeadlineAr:'من نابلس. من الزيتون.\nحكاية تعيش بين أيدينا.',storyHeadlineEn:'A city. An olive branch.\nA story carried forward.',pointsPerDesign:60,rewardCost:120,storyVideoUrl:'https://example.com/company.mp4'};
+const upgraded=normalizeStorySettings(legacy);
+assert.equal(upgraded.storyHeadlineAr,storyDefaults.storyHeadlineAr);
+assert.equal(upgraded.storyHeadlineEn,storyDefaults.storyHeadlineEn);
+assert.equal(legacy.storyHeadlineEn,'A city. An olive branch.\nA story carried forward.','Do not mutate saved input');
+assert.equal(upgraded.pointsPerDesign,60);assert.equal(upgraded.rewardCost,120);assert.equal(upgraded.storyVideoUrl,legacy.storyVideoUrl);
+const custom={storyHeadlineEn:'A founder’s own story',storyLeadAr:'نص خاص من إدارة الشركة',storyMissionEn:'A custom invitation',points:435,redeemed:true};
+const preserved=normalizeStorySettings(custom);
+for(const key of Object.keys(custom))assert.equal(preserved[key],custom[key],`Preserve ${key}`);
+assert.equal(normalizeStorySettings({storyLeadEn:'   '}).storyLeadEn,storyDefaults.storyLeadEn);
+assert.equal(historyPeriods.find(p=>p.id==='1971').source,'company');
+assert.equal(historyPeriods.find(p=>p.id==='2024').source,'heritage');
+assert(!JSON.stringify(historyPeriods).includes('chemical-free'));
+console.log('PASS exact legacy copy upgraded; custom edits, reward settings, balance and video URL preserved; company and craft milestones use their respective sources.');

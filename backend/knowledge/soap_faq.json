@@ -1,0 +1,48 @@
+[
+  {
+    "id": "soap-basics",
+    "title_ar": "ما هو الصابون وكيف ينظف؟",
+    "title_en": "What soap is and how it cleans",
+    "keywords": "soap definition cleaning wash surfactant dirt oil water الصابون تعريف تنظيف غسل دهون ماء",
+    "content_ar": "الصابون التقليدي ينتج من تفاعل الدهون أو الزيوت مع مادة قلوية. يساعد الصابون والماء على إزالة الأوساخ والدهون عند الغسل والشطف. هذه معلومات عامة عن الصابون، وليست وصفة تصنيع أو وصفاً لتركيبة منتج محدد من المجموعة.",
+    "content_en": "Traditional soap is formed by reacting fats or oils with an alkali. Soap and water help remove dirt and grease during washing and rinsing. This is general soap knowledge, not a manufacturing recipe or a statement about a specific catalog product's full formula.",
+    "url": "https://www.fda.gov/cosmetics/cosmetic-products/frequently-asked-questions-soap"
+  },
+  {
+    "id": "soap-cleaning-science",
+    "title_ar": "دور المواد الفعالة سطحياً في التنظيف",
+    "title_en": "Surfactants and cleaning",
+    "keywords": "soap works clean surfactant grease water dirt mechanism micelle كيف يعمل تنظيف صابون سطح دهون",
+    "content_ar": "تُستخدم المواد الفعالة سطحياً في كيمياء التنظيف لتغيير طريقة تفاعل الماء مع الأوساخ والدهون. تتكامل مادة التنظيف مع حركة الغسل والشطف؛ الرغوة وحدها ليست وصفاً كاملاً لعملية التنظيف.",
+    "content_en": "Surfactants change how water interacts with dirt and grease in cleaning. A cleaning product works together with washing and rinsing; foam alone does not describe the whole cleaning process.",
+    "url": "https://www.cleaninginstitute.org/understanding-products/science-soap"
+  },
+  {
+    "id": "catalog-formula-limits",
+    "title_ar": "مكونات المنتجات والادعاءات",
+    "title_en": "Product ingredients and claims",
+    "keywords": "soap ingredients formula allergy sensitive skin eczema acne cure benefits medical certified lavender lemon milk مكونات تركيبة حساسية بشرة اكزيما اكزيما علاج فوائد شهادة لافندر ليمون حليب",
+    "content_ar": "يعرض الموقع أصناف المجموعة وأوصافها المعتمدة. اسم الصنف لا يمثل قائمة المكونات الكاملة ولا يؤكد وجود نسبة أو فائدة طبية معينة. لا تتوافر هنا تقارير فحص حساسية أو شهادات أو إثبات لعلاج الأكزيما أو حب الشباب؛ اطلب من الشركة قائمة المكونات وتفاصيل المنتج المعتمدة. لا تُستنتج ملاءمة منتج لحالة صحية من اسمه أو لونه.",
+    "content_en": "The site lists catalog varieties and their company-approved descriptions. A variety name is not a complete ingredient list and does not establish a particular concentration or medical benefit. Allergy testing reports, certifications, and evidence for treating eczema or acne are not available here. Ask the company for the approved ingredient list and product details; suitability for a health condition cannot be inferred from a name or color.",
+    "allow_generation": false
+  },
+  {
+    "id": "catalog-order-information",
+    "title_ar": "السعر والتوافر والطلب",
+    "title_en": "Price, availability and ordering",
+    "keywords": "soap price stock buy order shipping delivery return discount سعر مخزون شراء طلب شحن توصيل ارجاع خصم",
+    "content_ar": "المجموعة المعروضة ليست تأكيداً للمخزون أو سعراً أو موعد توصيل. لا تتوافر في قاعدة المعرفة قائمة أسعار أو سياسة شحن وإرجاع معتمدة. حفظ تصميم افتراضي ليس طلب تصنيع أو شراء. اسأل الشركة لتأكيد هذه التفاصيل.",
+    "content_en": "A displayed catalog listing does not confirm inventory, a price or a delivery date. No approved price list or shipping and return policy is available in this knowledge base. Saving a virtual design is not a manufacturing order or purchase. Ask the company to confirm those details.",
+    "allow_generation": false
+  },
+  {
+    "id": "soap-sensitive-skin",
+    "title_ar": "اختيار صابون للبشرة الحساسة",
+    "title_en": "Choosing soap for sensitive skin",
+    "keywords": "sensitive skin sensitivity dry skin gentle cleanser fragrance free suitable recommendation بشرة حساسة الحساسة للبشرة الحساسية جافة لطيف عطر مناسب انسب ترشيح",
+    "content_ar": "للبشرة الحساسة، ابحث عن منظف لطيف خالٍ من العطر؛ توصي الأكاديمية الأمريكية للأمراض الجلدية بذلك للبشرة الجافة والحساسة. لا تتوفر في بيانات مجموعتنا قوائم مكونات كاملة أو فحوص تثبت ملاءمة صنف محدد للبشرة الحساسة، لذلك لا أستطيع ترشيح صابونة بعينها من المجموعة. اطلب من الشركة المكونات وتفاصيل المنتج قبل اختياره. هذا إرشاد عام وليس تشخيصاً أو ضماناً لملاءمة منتج.",
+    "content_en": "For sensitive skin, look for a gentle, fragrance-free cleanser; the American Academy of Dermatology recommends this for dry, sensitive skin. Our catalog does not provide complete ingredient lists or testing that establishes which specific variety suits sensitive skin, so I cannot recommend a particular catalog soap for that purpose. Ask the company for the ingredients and product details before choosing. This is general guidance, not a diagnosis or a guarantee of product suitability.",
+    "url": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin",
+    "allow_generation": false
+  }
+]

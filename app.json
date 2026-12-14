@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Nablus Soap Studio",
+    "slug": "nablus-soap-studio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": { "backgroundColor": "#f6f1e7" },
+    "web": { "bundler": "metro", "name": "Nablus Soap Studio" }
+  }
+}

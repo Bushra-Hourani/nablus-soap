@@ -1,0 +1,103 @@
+[
+  {
+    "id": "soap-oxidation",
+    "title_ar": "صلاحية الصابون وتزنخ الزيوت",
+    "title_en": "Soap quality, shelf life and rancidity",
+    "content_ar": "قد يتغير الصابون الحرفي مع الزمن؛ الزيوت المتبقية يمكن أن تتأكسد وتتزنخ، وقد تظهر بقع برتقالية أو رائحة غير معتادة. ظروف التخزين ونوع الزيوت يؤثران في ذلك. ليس لكل الصابون مدة صلاحية واحدة، ولا تتوافر هنا مدة معتمدة لمنتجات الشركة. هذه معلومات عامة وليست شهادة بصلاحية قطعة محددة.",
+    "content_en": "Handcrafted soap can deteriorate over time. Remaining oils can oxidize and become rancid, sometimes causing orange spots or an unusual odor. Oils and storage conditions affect this. There is no single shelf life for every soap, and no approved shelf life for this company's products is supplied here. These are general quality facts, not a safety certification for a particular bar.",
+    "keywords": "soap expire expires expiry expired expiration shelf life rancid rancidity oxidation go bad صلاحية انتهاء ينتهي بنتهي بيخرب يتزنخ زنخ اكسدة",
+    "topics": ["storage", "chemistry"],
+    "url": "https://soapqueen.com/bath-and-body-tutorials/tips-and-tricks/dreaded-orange-spots/"
+  },
+  {
+    "id": "soap-saponification",
+    "title_ar": "ما هو التصبن؟",
+    "title_en": "What saponification means",
+    "content_ar": "التصبن عملية كيميائية تتفاعل فيها الدهون أو الزيوت مع قاعدة مثل هيدروكسيد الصوديوم أو البوتاسيوم، فتنتج أملاح الأحماض الدهنية (الصابون) والجليسرول. التصبن اسم العملية، وليس مادة تضاف للصابون.",
+    "content_en": "Saponification is the base-driven breakdown of fats or oils into fatty-acid salts (soap) and glycerol. Sodium or potassium hydroxide supplies the alkali. It is a chemical process, not an added ingredient.",
+    "keywords": "saponification alkali chemistry lye sodium hydroxide التصبن تصبن كيمياء صودا قلوية",
+    "topics": [
+      "chemistry",
+      "ingredients"
+    ],
+    "url": "https://chem.libretexts.org/Courses/American_River_College/CHEM_309%3A_Applied_Chemistry_for_the_Health_Sciences/11%3A_Lipids_-_An_Introduction/11.05%3A_Neutralization_of_Fatty_Acids_and_Hydrolysis_of_Triglycerides"
+  },
+  {
+    "id": "soap-hard-water",
+    "title_ar": "الصابون والماء العسر",
+    "title_en": "Soap and hard water",
+    "content_ar": "يتفاعل الصابون مع الكالسيوم والمغنيسيوم في الماء العسر فيكوّن رواسب غير ذائبة. قد تقل الرغوة ويُستهلك بعض الصابون في تكوين هذه الرواسب بدلاً من التنظيف.",
+    "content_en": "Calcium and magnesium in hard water react with soap to form insoluble deposits. This uses up some soap and can reduce lather; synthetic detergents can behave differently.",
+    "keywords": "hard water soft water lather scum calcium magnesium ماء عسر مياه عسرة رغوة رواسب",
+    "topics": [
+      "chemistry",
+      "cleaning"
+    ],
+    "url": "https://chem.libretexts.org/Courses/American_River_College/CHEM_309%3A_Applied_Chemistry_for_the_Health_Sciences/11%3A_Lipids_-_An_Introduction/11.05%3A_Neutralization_of_Fatty_Acids_and_Hydrolysis_of_Triglycerides"
+  },
+  {
+    "id": "soap-storage",
+    "title_ar": "إطالة عمر الصابونة بين الاستخدامات",
+    "title_en": "Helping a bar last between uses",
+    "content_ar": "اترك الصابونة تجف في الهواء بين الاستخدامات بدلاً من إبقائها مبتلة داخل علبة مغلقة. إغلاق الصابونة وهي رطبة يحبس الماء، فيجعلها لينة ويزيد سرعة ذوبانها.",
+    "content_en": "Let the bar air-dry between uses. Closing a container around a wet bar traps moisture, making the soap softer and causing it to dissolve faster.",
+    "keywords": "soap storage store storing lasts longer melt dissolve drain dry تخزين اخزن أحفظ يذوب ذوبان رطوبة علبة تجف",
+    "topics": [
+      "storage"
+    ],
+    "url": "https://www.cleaninginstitute.org/cleaning-tips/clean-home/ask-aci/ask-aci-longer-lasting-bar-soap"
+  },
+  {
+    "id": "soap-cleaning-micelles",
+    "title_ar": "كيف يزيل الصابون الدهون؟",
+    "title_en": "How soap lifts grease",
+    "content_ar": "لجزيئات الصابون جزء ينجذب للماء وجزء ينجذب للزيوت. تتجمع حول الأوساخ الدهنية في مذيلات، فتبقي الدهون معلقة في الماء لتخرج مع الشطف. الماء وحده لا يختلط جيداً بالدهون؛ الصابون يساعد على حملها مع ماء الشطف.",
+    "content_en": "Surfactants have water-attracting and oil-attracting parts. Their micelles can hold oily dirt inside while remaining suspended in water, allowing the dirt to rinse away.",
+    "keywords": "grease oil micelle hydrophilic hydrophobic surfactant تنظيف دهون مذيلات ماء",
+    "topics": [
+      "cleaning",
+      "chemistry",
+      "grease"
+    ],
+    "url": "https://www.cleaninginstitute.org/understanding-products/science-soap/chemistry-cleaning"
+  },
+  {
+    "id": "soap-forms",
+    "title_ar": "الصابون الصلب والسائل",
+    "title_en": "Solid and liquid soap",
+    "content_ar": "يُستخدم هيدروكسيد الصوديوم عادة للصابون الصلب، وهيدروكسيد البوتاسيوم مع ماء أكثر للصابون السائل التقليدي. بعض المنظفات المسماة صابوناً تحتوي مواد فعالة سطحياً صناعية بدلاً من الصابون التقليدي.",
+    "content_en": "Traditional bars commonly use sodium hydroxide; traditional liquid soap uses potassium hydroxide and additional water. Some cleansers labeled soap instead use synthetic surfactants.",
+    "keywords": "bar soap liquid soap solid soap difference sodium potassium صابون صلب سائل الفرق",
+    "topics": [
+      "forms",
+      "chemistry"
+    ],
+    "url": "https://www.soapguild.org/buy-handcrafted/benefits/types-of-soap/"
+  },
+  {
+    "id": "soap-methods",
+    "title_ar": "الطرق الباردة والساخنة والصب",
+    "title_en": "Cold process, hot process and melt-and-pour",
+    "content_ar": "الطريقة الباردة تعتمد على حرارة التفاعل نفسه؛ الطريقة الساخنة تضيف حرارة لتسريعه. الصهر والصب يبدأ بقاعدة جاهزة صُنعت مسبقاً، وليس بتفاعل الزيوت والقلويات من البداية.",
+    "content_en": "Cold process relies on the reaction’s own heat; hot process adds heat to accelerate it. Melt-and-pour begins with a pre-made base rather than starting the oil-and-alkali reaction from scratch.",
+    "keywords": "cold process hot process melt pour method صناعة بارد ساخن صهر صب طرق",
+    "topics": [
+      "process",
+      "chemistry"
+    ],
+    "url": "https://www.soapguild.org/buy-handcrafted/benefits/types-of-soap/"
+  },
+  {
+    "id": "soap-glycerin-drying",
+    "title_ar": "الجليسرين وجفاف الصابون",
+    "title_en": "Glycerin and drying",
+    "content_ar": "الجليسرين ينتج أثناء التصبن وغالباً يبقى في الصابون الحرفي. صلابة الصابونة تتأثر بالوصفة وجفافها مع تبخر الماء. زمن التجفيف القصير في اللعبة محاكاة تعليمية فقط.",
+    "content_en": "Glycerin forms during saponification and commonly remains in handcrafted soap. Recipe and water evaporation affect bar hardness. The game’s short drying stage is only an educational simulation.",
+    "keywords": "glycerin glycerol curing hardness drying جليسرين جليسرول تصلب تجفيف",
+    "topics": [
+      "process",
+      "chemistry"
+    ],
+    "url": "https://www.soapguild.org/buy-handcrafted/benefits/types-of-soap/"
+  }
+]

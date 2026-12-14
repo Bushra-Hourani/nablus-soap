@@ -1,0 +1,10 @@
+import {useEffect,useRef,useState} from 'react';
+import {Drag,Point,Simulation,collectionItems,ingredientPosition,mixingIngredientPosition,recipe,TOWER_SLOTS,BAR_CENTERS} from './soapSimulation';
+import {useReducedMotion} from './useReducedMotion';
+type Drop={drag:Drag;to:Point;progress:number;ok:boolean};
+export default function useFactoryDrop(run:Simulation,drag:Drag|null){const lastDrag=useRef<Drag|null>(drag),previous=useRef<{drag:Drag|null;stage:number}>({drag:null,stage:run.stage}),[drop,setDrop]=useState<Drop|null>(null),reduced=useReducedMotion();if(drag)lastDrag.current=drag;useEffect(()=>{const before=previous.current;previous.current={drag,stage:run.stage};if(drag||!before.drag||before.stage!==run.stage||run.phase!=='active'||reduced)return;const d=lastDrag.current!;let to=d.point,ok=false;
+ if(d.kind==='ingredient'){ok=run.stage===0?run.collected.includes(d.item!):run.mixAdded.includes(d.item!);to=ok?(run.stage===0?{x:400,y:505}:{x:400,y:410}):run.stage===0?ingredientPosition(collectionItems(run).indexOf(d.item!)):mixingIngredientPosition(recipe(run).indexOf(d.item!),recipe(run).length);}
+ else if(d.kind==='bar'){if(run.stage===4&&run.stacked.length===6&&d.travel<18)return;const index=TOWER_SLOTS.findIndex(slot=>Math.abs(d.point.x-slot.x)<65&&Math.abs(d.point.y-slot.y)<48);ok=run.stage===4?index>=0&&run.stacked.includes(index):run.inserted;to=ok?(run.stage===4?TOWER_SLOTS[index]:{x:400,y:360}):{x:run.stage===4?105:110,y:run.stage===4?565:510};}
+ else if(d.kind==='stamp'){const index=BAR_CENTERS.findIndex(c=>Math.abs(d.point.x-c.x)<75&&Math.abs(d.point.y-c.y)<62);ok=index>=0&&run.stamped.includes(index);to=d.point;}
+ else return;
+ const start=Date.now();let frame:ReturnType<typeof setTimeout>;const animate=()=>{const progress=Math.min(1,(Date.now()-start)/320);setDrop(progress===1?null:{drag:d,to,progress,ok});if(progress<1)frame=setTimeout(animate,20);};animate();return()=>{clearTimeout(frame);setDrop(null);};},[drag===null,run.stage,reduced]);return drop;}
