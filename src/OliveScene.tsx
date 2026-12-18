@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import {View,Text,Image,Animated,StyleSheet,useWindowDimensions} from 'react-native';
+import {View,Text,Image,Animated,StyleSheet,useWindowDimensions} from './localizedNative';
 import {useGentleMotion} from './useGentleMotion';
 import {C,Icon} from './ui';
 export default function OliveScene({compact=false,ar=false}:{compact?:boolean;ar?:boolean}){

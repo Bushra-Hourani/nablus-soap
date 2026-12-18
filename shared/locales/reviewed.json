@@ -1,0 +1,2965 @@
+{
+  "Close film": {
+    "tr": "Filmi kapat",
+    "ja": "映像を閉じる",
+    "fi": "Sulje filmi"
+  },
+  "Pause": {
+    "tr": "Duraklat",
+    "ja": "一時停止",
+    "fi": "Tauko"
+  },
+  "Play film": {
+    "tr": "Filmi oynat",
+    "ja": "映像を再生",
+    "fi": "Toista filmi",
+    "id": "Putar film"
+  },
+  "FROM NABLUS, THE STORY BEGINS": {
+    "tr": "HİKÂYE NABLUS'TA BAŞLAR",
+    "ja": "ナブルスから、物語が始まる",
+    "fi": "TARINA ALKAA NABLUSISTA"
+  },
+  "A craft remembered. A story carried forward.": {
+    "tr": "Hatırlanan bir zanaat. Geleceğe taşınan bir hikâye.",
+    "ja": "受け継がれる手仕事。未来へつながる物語。",
+    "fi": "Muistettu käsityö. Eteenpäin kulkeva tarina."
+  },
+  "Not listed here: {0}.": {
+    "tr": "Burada listelenmeyenler: {0}.",
+    "ja": "当サイト未掲載：{0}。",
+    "fi": "Ei valikoimassamme: {0}."
+  },
+  "none currently": {
+    "tr": "şu anda yok",
+    "ja": "現在なし",
+    "fi": "ei tällä hetkellä"
+  },
+  "Behind the {0} bar is a story worth discovering.": {
+    "tr": "{0} sabununun ardında keşfedilmeye değer bir hikâye var.",
+    "ja": "{0}の石けんの向こうに、知りたくなる物語があります。",
+    "fi": "{0}-saippuan takana on tutustumisen arvoinen tarina."
+  },
+  "Meet {0} from the Nablus collection and explore a craft connected with olive oil. Open the product page to begin.": {
+    "tr": "Nablus koleksiyonundan {0} ile tanışın; zeytinyağıyla bağlantılı bir zanaatı keşfedin. Başlamak için ürün sayfasını açın.",
+    "ja": "Nablusのコレクションの{0}と出会い、オリーブオイルにゆかりのある手仕事を知りましょう。商品ページから始めてみませんか。",
+    "fi": "Tutustu Nablusin valikoiman tuotteeseen {0} ja oliiviöljyyn liittyvään käsityöperinteeseen. Aloita avaamalla tuotesivu."
+  },
+  "{0} reviews are available in this period. Topics below use keyword rules; customer review text is not sent to the model provider.": {
+    "tr": "Bu dönemde {0} değerlendirme var. Aşağıdaki konular anahtar kelime kurallarına dayanır; müşteri yorumları model sağlayıcısına gönderilmez.",
+    "ja": "この期間のレビューは{0}件です。以下のテーマはキーワード規則で抽出しています。お客様のレビュー本文はモデル提供者に送信されません。",
+    "fi": "Tällä ajanjaksolla on {0} arviota. Alla olevat aiheet perustuvat avainsanasääntöihin; asiakasarvioiden tekstiä ei lähetetä mallin tarjoajalle."
+  },
+  "Explore {0}": {
+    "tr": "{0} keşfedin",
+    "ja": "{0}を見る",
+    "fi": "Tutustu: {0}"
+  },
+  "workshop": {
+    "tr": "atölye katılımı",
+    "ja": "アトリエ体験",
+    "fi": "pajaan osallistuminen"
+  },
+  "awareness": {
+    "tr": "bilinirlik",
+    "ja": "認知度",
+    "fi": "tunnettuus",
+    "ar": "الوعي بالعلامة",
+    "nl": "bekendheid",
+    "de": "Bekanntheit",
+    "zh": "品牌认知度",
+    "ko": "브랜드 인지도",
+    "es": "reconocimiento",
+    "id": "kesadaran merek",
+    "ms": "kesedaran jenama"
+  },
+  "product_discovery": {
+    "tr": "ürün keşfi",
+    "ja": "商品発見",
+    "fi": "tuotteisiin tutustuminen"
+  },
+  "NABLUS ATELIER / {0}": {
+    "tr": "NABLUS ATÖLYESİ / {0}",
+    "ja": "NABLUS 石けん工房 / {0}",
+    "fi": "NABLUS-SAIPPUAPAJA / {0}",
+    "ar": "مصبنة نابلس / {0}",
+    "nl": "NABLUS ZEEPATELIER / {0}",
+    "de": "NABLUS SEIFENWERKSTATT / {0}",
+    "zh": "NABLUS 香皂工坊 / {0}",
+    "ko": "NABLUS 비누 공방 / {0}",
+    "es": "TALLER NABLUS / {0}",
+    "id": "BENGKEL SABUN NABLUS / {0}",
+    "ms": "BENGKEL SABUN NABLUS / {0}"
+  },
+  "{0} published": {
+    "tr": "{0} yayımlandı",
+    "ja": "{0}件を公開中",
+    "fi": "{0} julkaistu"
+  },
+  "Moment {0}": {
+    "tr": "An {0}",
+    "ja": "ひととき {0}",
+    "fi": "Hetki {0}"
+  },
+  "AI favorite {0}": {
+    "tr": "AI favorisi {0}",
+    "ja": "AIのお気に入り {0}",
+    "fi": "Tekoälyn suosikki {0}"
+  },
+  "Request failed ({0})": {
+    "tr": "İstek başarısız ({0})",
+    "ja": "リクエストに失敗しました（{0}）",
+    "fi": "Pyyntö epäonnistui ({0})"
+  },
+  "{0} earlier designs and {1} gift designs in this period. Retained separately from the new factory statistics.": {
+    "tr": "Bu dönemde {0} önceki tasarım ve {1} hediye tasarımı. Yeni atölye istatistiklerinden ayrı tutulur.",
+    "ja": "この期間の以前のデザインは{0}件、ギフトデザインは{1}件です。新しい工房の統計とは分けて記録しています。",
+    "fi": "Tällä ajanjaksolla {0} aiempaa mallia ja {1} lahjamallia. Ne säilytetään erillään uuden pajan tilastoista."
+  },
+  "Carried-forward opening balance: {0} points. Recorded redemptions since tracking: {1} points. Existing balances are retained; earlier lifetime earnings and spend cannot be reconstructed exactly.": {
+    "tr": "Devreden başlangıç bakiyesi: {0} puan. Takip başlangıcından beri kaydedilen kullanımlar: {1} puan. Mevcut bakiyeler korunur; önceki toplam kazanç ve harcamalar tam olarak yeniden oluşturulamaz.",
+    "ja": "繰越開始残高：{0}ポイント。追跡開始後に記録された交換：{1}ポイント。既存の残高は保持されますが、それ以前の累計獲得・使用ポイントは正確に再現できません。",
+    "fi": "Siirretty alkusaldo: {0} pistettä. Seurannan alusta kirjatut lunastukset: {1} pistettä. Nykyiset saldot säilyvät; aiempia kokonaisansioita ja käyttöä ei voida palauttaa tarkasti."
+  },
+  "“{0}” appears in {1} of {2} designs. Try highlighting it in a campaign message and compare link activity over the same period.": {
+    "tr": "“{0}”, {2} tasarımın {1} tanesinde yer alıyor. Bir kampanya mesajında öne çıkarıp aynı dönemdeki bağlantı etkileşimlerini karşılaştırmayı deneyin.",
+    "ja": "「{0}」は{2}件中{1}件のデザインに使われています。キャンペーンで紹介し、同じ期間のリンク反応を比較してみましょう。",
+    "fi": "”{0}” esiintyy {1} mallissa yhteensä {2} mallista. Kokeile sen korostamista kampanjaviestissä ja vertaa linkin toimintaa samalla ajanjaksolla."
+  },
+  "Create Your Own Soap →": {
+    "tr": "Kendi Sabununu Yap →",
+    "ja": "自分だけの石けんを作る →",
+    "fi": "Luo oma saippuasi →",
+    "ar": "اصنع صابونتك ←",
+    "nl": "Maak je eigen zeep →",
+    "de": "Gestalte deine eigene Seife →",
+    "zh": "制作专属香皂 →",
+    "ko": "나만의 비누 만들기 →",
+    "es": "Crea tu propio jabón →",
+    "id": "Buat Sabunmu Sendiri →",
+    "ms": "Cipta Sabun Anda Sendiri →"
+  },
+  "A gift design pairing {0} with a coordinated palette, {1} wrapping and a dedication card. Ready to save and download.": {
+    "tr": "{0} çeşitlerini uyumlu renkler, {1} ambalaj ve bir not kartıyla birleştiren hediye tasarımı. Kaydetmeye ve indirmeye hazır.",
+    "ja": "{0}を、調和した配色、{1}の包装、メッセージカードと組み合わせたギフトデザイン。保存・ダウンロードできます。",
+    "fi": "Lahjamalli, jossa yhdistyvät {0}, yhteensopivat värit, {1} pakkaus ja omistuskortti. Valmis tallennettavaksi ja ladattavaksi."
+  },
+  "botanical": {
+    "tr": "bitkisel desenli",
+    "ja": "植物柄",
+    "fi": "kasviaiheinen"
+  },
+  "heritage": {
+    "tr": "geleneksel",
+    "ja": "伝統柄",
+    "fi": "perinteinen"
+  },
+  "minimal": {
+    "tr": "sade",
+    "ja": "ミニマル",
+    "fi": "pelkistetty"
+  },
+  "Language {0}": {
+    "tr": "Dil: {0}",
+    "ja": "言語：{0}",
+    "fi": "Kieli: {0}"
+  },
+  "Move {0} down": {
+    "tr": "{0} aşağı taşı",
+    "ja": "{0}を下に移動",
+    "fi": "Siirrä {0} alas"
+  },
+  "Move {0} up": {
+    "tr": "{0} yukarı taşı",
+    "ja": "{0}を上に移動",
+    "fi": "Siirrä {0} ylös"
+  },
+  "Discover {0}": {
+    "tr": "{0} keşfet",
+    "ja": "{0}を見る",
+    "fi": "Tutustu: {0}"
+  },
+  "Edit country {0}": {
+    "tr": "Ülkeyi düzenle: {0}",
+    "ja": "国を編集：{0}",
+    "fi": "Muokkaa maata: {0}"
+  },
+  "Master Soap Maker · {0} craft points": {
+    "tr": "Usta Sabuncu · {0} ustalık puanı",
+    "ja": "石けん作りの達人 · 技能ポイント {0}",
+    "fi": "Saippuamestari · {0} taitopistettä",
+    "ms": "Pembuat Sabun Mahir · {0} mata kraf"
+  },
+  "Saved · {0} reward points": {
+    "tr": "Kaydedildi · {0} ödül puanı",
+    "ja": "保存済み · 特典ポイント {0}",
+    "fi": "Tallennettu · {0} palkintopistettä"
+  },
+  "{0} more points to reach the prototype reward.": {
+    "tr": "Deneme ödülüne ulaşmak için {0} puan daha gerekiyor.",
+    "ja": "試作特典まであと{0}ポイントです。",
+    "fi": "Kokeilupalkintoon tarvitaan vielä {0} pistettä."
+  },
+  "{0} points for saving a soap or gift once · {1} per product review.": {
+    "tr": "Sabun veya hediyeyi ilk kaydetmede {0} puan · ürün başına bir değerlendirme için {1} puan.",
+    "ja": "石けん・ギフトの初回保存で{0}ポイント · 各商品のレビューで{1}ポイント。",
+    "fi": "Saippuan tai lahjan ensimmäisestä tallennuksesta {0} pistettä · tuotearviosta {1} pistettä."
+  },
+  "{0} reward points for saving a soap or gift once · {1} per product review.": {
+    "tr": "Sabun veya hediyeyi ilk kaydetmede {0} ödül puanı · ürün başına bir değerlendirme için {1} puan.",
+    "ja": "石けん・ギフトの初回保存で特典ポイント{0} · 各商品のレビューで{1}ポイント。",
+    "fi": "Saippuan tai lahjan ensimmäisestä tallennuksesta {0} palkintopistettä · tuotearviosta {1} pistettä."
+  },
+  "{0} stars": {
+    "tr": "{0} yıldız",
+    "ja": "星{0}つ",
+    "fi": "{0} tähteä"
+  },
+  "{0} soap preview": {
+    "tr": "{0} sabun önizlemesi",
+    "ja": "{0}の石けんプレビュー",
+    "fi": "Saippuan esikatselu: {0}"
+  },
+  "{0} mold {1}": {
+    "tr": "{0} kalıp {1}",
+    "ja": "{0} 型 {1}",
+    "fi": "{0} muotti {1}",
+    "ar": "قالب {0} {1}",
+    "nl": "{0} vorm {1}",
+    "de": "{0} Form {1}",
+    "zh": "{0} 模具 {1}",
+    "ko": "{0} 틀 {1}",
+    "es": "Molde {0} {1}",
+    "id": "Cetakan {0} {1}",
+    "ms": "Acuan {0} {1}"
+  },
+  "Story step {0}": {
+    "tr": "Hikâye adımı {0}",
+    "ja": "物語のステップ {0}",
+    "fi": "Tarinan vaihe {0}"
+  },
+  "Craft chapter {0}": {
+    "tr": "Ustalık bölümü {0}",
+    "ja": "手仕事の章 {0}",
+    "fi": "Käsityön luku {0}"
+  },
+  "Olive oil pour: {0}": {
+    "tr": "Zeytinyağı dökümü: {0}",
+    "ja": "オリーブオイルの注ぎ具合：{0}",
+    "fi": "Oliiviöljyn kaato: {0}"
+  },
+  "Soap variety: {0}.": {
+    "tr": "Sabun çeşidi: {0}.",
+    "ja": "石けんの種類：{0}。",
+    "fi": "Saippualaji: {0}."
+  },
+  "enabled": {
+    "tr": "etkin",
+    "ja": "有効",
+    "fi": "käytössä"
+  },
+  "paused": {
+    "tr": "duraklatıldı",
+    "ja": "一時停止中",
+    "fi": "keskeytetty"
+  },
+  "Rewards are {0}. When enabled, saving a soap or gift earns {1} points once; a review earns {2} points once per product. A prototype reward costs {3} points. The demonstration code requires company approval; it is not a confirmed commercial discount. Saving the same design again does not repeat the award.": {
+    "tr": "Ödüllerin durumu: {0}. Etkinken, bir sabun veya hediyeyi kaydetmek bir kez {1} puan; değerlendirme ise ürün başına bir kez {2} puan kazandırır. Deneme ödülü {3} puandır. Tanıtım kodu şirket onayı gerektirir; onaylanmış ticari indirim değildir. Aynı tasarımı yeniden kaydetmek tekrar puan kazandırmaz.",
+    "ja": "特典の状態：{0}。有効な場合、石けんやギフトの初回保存で{1}ポイント、各商品の初回レビューで{2}ポイントが得られます。試作特典の交換には{3}ポイントが必要です。デモ用コードには会社の承認が必要で、確定した商用割引ではありません。同じデザインを再保存してもポイントは重複しません。",
+    "fi": "Palkintojen tila: {0}. Kun ne ovat käytössä, saippuan tai lahjan tallennuksesta saa kerran {1} pistettä ja tuotearviosta kerran {2} pistettä tuotetta kohden. Kokeilupalkinto maksaa {3} pistettä. Esittelykoodi edellyttää yrityksen hyväksyntää; se ei ole vahvistettu kaupallinen alennus. Saman mallin uudelleentallennus ei anna lisäpisteitä."
+  },
+  "Nablus Soap Company suggestions under {0}: {1}. Listed in our catalog: {2}.": {
+    "tr": "Nablus Soap Company'nin {0} başlığı altındaki önerileri: {1}. Kataloğumuzda bulunanlar: {2}.",
+    "ja": "「{0}」に関するNablus Soap Companyの提案：{1}。当サイト掲載品：{2}。",
+    "fi": "Nablus Soap Companyn ehdotukset aiheeseen {0}: {1}. Valikoimassamme olevat tuotteet: {2}."
+  },
+  "Which products does Nablus Soap Company suggest under {0}? Explain the company suggestions available in our catalog, without medical treatment claims.": {
+    "tr": "Nablus Soap Company, {0} için hangi ürünleri öneriyor? Kataloğumuzdaki şirket önerilerini tıbbi tedavi iddiası olmadan açıkla.",
+    "ja": "Nablus Soap Companyは「{0}」についてどの商品を提案していますか。当サイトに掲載された会社の提案を、治療効果を主張せずに説明してください。",
+    "fi": "Mitä tuotteita Nablus Soap Company ehdottaa aiheeseen {0}? Kerro valikoimassamme olevista yrityksen ehdotuksista ilman hoitoväitteitä."
+  },
+  "Choose one to three varieties. Gather ingredients in the basket and bowl, then stir five full circles. Pour into the gold zone and smooth the surface, then follow the cutting guides. Tap one bar to stamp all six. Tap the bar beside the tower to place all remaining pieces and begin educational drying. Customize and fold the package, then save, share or download the result. This is a digital educational experience, not a manufacturing recipe.": {
+    "tr": "Bir ila üç çeşit seç. Malzemeleri sepete, ardından kaba topla ve beş tam daire karıştır. Altın bölgeye kadar döküp yüzeyi düzleştir, ardından kesim çizgilerini izle. Tek sabuna dokunarak altısını da damgala. Kulenin yanındaki sabuna dokunarak kalan parçaları yerleştir ve eğitici kurutmayı başlat. Ambalajı kişiselleştirip katla; sonucu kaydet, paylaş veya indir. Bu, üretim tarifi değil, dijital bir eğitim deneyimidir.",
+    "ja": "1～3種類を選びます。材料をかご、次にボウルに集め、スプーンを5周回します。金色の範囲まで注いで表面をならし、切断ガイドに沿って切ります。1個をタップすると6個すべてに刻印されます。塔の横の石けんをタップして残りを配置し、学習用の乾燥を始めます。包装を選んで折り、保存・共有・ダウンロードできます。これはデジタル学習体験で、製造レシピではありません。",
+    "fi": "Valitse yhdestä kolmeen lajia. Kerää ainekset koriin ja kulhoon ja sekoita viisi täyttä kierrosta. Kaada kultaiselle alueelle, tasoita pinta ja seuraa leikkausohjeita. Leimaa kaikki kuusi palaa napauttamalla yhtä. Aseta loput palat ja aloita opetuksellinen kuivaus napauttamalla tornin vieressä olevaa saippuaa. Muokkaa ja taita pakkaus; tallenna, jaa tai lataa tulos. Tämä on digitaalinen oppimiskokemus, ei valmistusohje."
+  },
+  "Drag and hold the bowl over the mold. Release when the fill is in the gold zone between 72% and 86%. Sweep the smoothing tool across the entire mold in two rows.": {
+    "tr": "Kabı kalıbın üzerine sürükleyip tut. Doluluk %72 ile %86 arasındaki altın bölgedeyken bırak. Düzleştirme aletini iki sıra boyunca tüm kalıp üzerinde gezdir.",
+    "ja": "ボウルを型の上へドラッグして保持します。充填率が72%～86%の金色の範囲に達したら離します。ならし道具を2列に動かし、型の表面全体をならします。",
+    "fi": "Vedä kulho muotin päälle ja pidä sitä siinä. Vapauta, kun täyttö on kultaisella alueella 72–86 %. Tasoita koko muotti työkalulla kahdessa rivissä."
+  },
+  "Trace all three cutting guides from either end. After cutting, choose NABLUS, an olive branch or your initials. Tap any bar once to stamp all six, or drag the stamp onto one bar. No long press or repeated individual stamping is needed.": {
+    "tr": "Üç kesim çizgisinin tamamını herhangi bir uçtan başlayarak izle. Ardından NABLUS, zeytin dalı veya baş harflerini seç. Altı sabunun tümünü damgalamak için birine bir kez dokun veya damgayı tek sabuna sürükle. Uzun basmak ya da her sabunu ayrı ayrı damgalamak gerekmez.",
+    "ja": "3本すべての切断ガイドを、どちらかの端からなぞります。切断後、NABLUS、オリーブの枝、またはイニシャルを選びます。どれか1個を1回タップするか、スタンプを1個にドラッグすると、6個すべてに刻印されます。長押しや個別の刻印は不要です。",
+    "fi": "Seuraa kaikkia kolmea leikkausviivaa kummasta päästä tahansa. Valitse sitten NABLUS, oliivinoksa tai nimikirjaimesi. Leimaa kaikki kuusi palaa napauttamalla yhtä kerran tai vetämällä leimasin sen päälle. Pitkää painallusta tai jokaisen palan erillistä leimaamista ei tarvita."
+  },
+  "Tap the soap bar beside the tower once to place every remaining piece automatically, including a partially completed saved tower. A 4.5-second educational drying time then leads to wrapping. You do not need to drag each bar individually. Game drying time does not represent real soap curing time.": {
+    "tr": "Kulenin yanındaki sabuna bir kez dokunarak kalan tüm parçaları otomatik yerleştir; bu, kısmen tamamlanmış kayıtlı kule için de geçerlidir. Ardından 4,5 saniyelik eğitici kurutma başlar ve ambalajlamaya geçilir. Her sabunu tek tek sürüklemen gerekmez. Oyundaki kurutma süresi gerçek sabunun kuruma süresini temsil etmez.",
+    "ja": "塔の横の石けんを1回タップすると、途中保存した塔も含め、残りのすべてのピースが自動配置されます。4.5秒の学習用乾燥の後、包装に進みます。1個ずつドラッグする必要はありません。ゲームの乾燥時間は、実際の石けんの熟成時間を表しません。",
+    "fi": "Napauta tornin vieressä olevaa saippuaa kerran, niin kaikki jäljellä olevat palat asettuvat automaattisesti myös osittain tallennetussa tornissa. Sen jälkeen 4,5 sekunnin opetuksellinen kuivaus johtaa pakkaamiseen. Paloja ei tarvitse vetää yksitellen. Pelin kuivausaika ei vastaa oikean saippuan kypsymisaikaa."
+  },
+  "Choose Nablus original, traditional, modern or premium packaging, plus color and name. Available patterns are olive, tiles or plain; ribbon choices are linen, gold or none. Drag the soap into the paper, fold four flaps in order, then add the label and ribbon. Your saved creation keeps these choices.": {
+    "tr": "Nablus özgün, geleneksel, modern veya özel ambalajını; renk ve adını seç. Desenler zeytin, çini veya sade; kurdele seçenekleri keten, altın veya kurdelesizdir. Sabunu kâğıda sürükle, dört kapağı sırayla katla, ardından etiket ve kurdeleyi ekle. Kaydettiğin tasarım bu seçimleri korur.",
+    "ja": "Nablusオリジナル、伝統、モダン、プレミアムの包装と、色・名前を選びます。柄はオリーブ、タイル、無地、リボンはリネン、金色、なしから選べます。石けんを紙にドラッグし、4つの折り返しを順に折って、ラベルとリボンを付けます。保存した作品には選択内容が残ります。",
+    "fi": "Valitse Nablus-alkuperäispakkaus, perinteinen, moderni tai premium sekä väri ja nimi. Kuvio on oliivi, laatta tai yksivärinen; nauha on pellavainen, kultainen tai ei nauhaa. Vedä saippua paperille, taita neljä läppää järjestyksessä ja lisää etiketti ja nauha. Tallennettu työ säilyttää valintasi."
+  },
+  "From the heart of Palestine,\namong its age-old olive trees,": {
+    "tr": "Filistin'in kalbinde,\nasırlık zeytin ağaçları arasında,",
+    "ja": "パレスチナの中心、\n古くからのオリーブの木々の間で、",
+    "fi": "Palestiinan sydämessä,\nikivanhojen oliivipuiden keskellä,"
+  },
+  "a story began, passed down through generations.": {
+    "tr": "nesilden nesile aktarılan bir hikâye başladı.",
+    "ja": "世代から世代へ受け継がれる物語が始まりました。",
+    "fi": "alkoi sukupolvelta toiselle siirtyvä tarina."
+  },
+  "In the city of Nablus,": {
+    "tr": "Nablus şehrinde,",
+    "ja": "ナブルスの街で、",
+    "fi": "Nablusin kaupungissa"
+  },
+  "soapmaking became more than a craft—": {
+    "tr": "sabunculuk bir zanaatten fazlasına dönüştü;",
+    "ja": "石けん作りは、単なる手仕事を超え、",
+    "fi": "saippuanvalmistuksesta tuli enemmän kuin käsityötä —"
+  },
+  "it became part of our identity and heritage.": {
+    "tr": "kimliğimizin ve mirasımızın bir parçası oldu.",
+    "ja": "私たちのアイデンティティと伝統の一部になりました。",
+    "fi": "siitä tuli osa identiteettiämme ja perintöämme."
+  },
+  "From olive oil and generations of expertise,": {
+    "tr": "Zeytinyağı ve nesillerin birikimiyle,",
+    "ja": "オリーブオイルと何世代もの知恵から、",
+    "fi": "Oliiviöljystä ja sukupolvien osaamisesta"
+  },
+  "Nabulsi soap is born,": {
+    "tr": "Nablus sabunu doğar,",
+    "ja": "ナブルスの石けんが生まれ、",
+    "fi": "syntyy Nablusin saippua,"
+  },
+  "carrying a story of authenticity.": {
+    "tr": "özgünlüğün hikâyesini taşır.",
+    "ja": "本物の伝統の物語を伝えます。",
+    "fi": "joka kantaa aitouden tarinaa."
+  },
+  "Today, Nablus Soap Company\ncarries this story forward,": {
+    "tr": "Bugün Nablus Soap Company\nbu hikâyeyi geleceğe taşıyor,",
+    "ja": "今日、Nablus Soap Companyは\nこの物語を未来へつなぎます。",
+    "fi": "Tänään Nablus Soap Company\nvie tätä tarinaa eteenpäin"
+  },
+  "with products that unite the past’s authenticity\nand the present’s innovation.": {
+    "tr": "geçmişin özgünlüğünü bugünün yenilikleriyle\nbuluşturan ürünleriyle.",
+    "ja": "過去の伝統と現代の革新を\nひとつにする製品とともに。",
+    "fi": "tuotteilla, jotka yhdistävät menneisyyden aitouden\nja nykyajan innovaatiot."
+  },
+  "Nablus. Every bar has a story.": {
+    "tr": "Nablus. Her sabunun bir hikâyesi var.",
+    "ja": "ナブルス。すべての石けんに、物語がある。",
+    "fi": "Nablus. Jokaisella saippualla on tarina."
+  },
+  "And now, it is your turn to create your story.": {
+    "tr": "Şimdi kendi hikâyeni yaratma sırası sende.",
+    "ja": "さあ、次はあなたが自分の物語を作る番です。",
+    "fi": "Ja nyt on sinun vuorosi luoda oma tarinasi."
+  },
+  "Create Your Own Soap": {
+    "tr": "Kendi Sabununu Yap",
+    "ja": "自分だけの石けんを作る",
+    "fi": "Luo oma saippuasi",
+    "ar": "اصنع صابونتك",
+    "nl": "Maak je eigen zeep",
+    "de": "Gestalte deine eigene Seife",
+    "zh": "制作专属香皂",
+    "ko": "나만의 비누 만들기",
+    "es": "Crea tu propio jabón",
+    "id": "Buat Sabunmu Sendiri",
+    "ms": "Cipta Sabun Anda Sendiri"
+  },
+  "Make your soap": {
+    "ar": "اصنع صابونتك",
+    "nl": "Maak je eigen zeep",
+    "de": "Gestalte deine eigene Seife",
+    "zh": "制作专属香皂",
+    "ko": "나만의 비누 만들기",
+    "es": "Crea tu propio jabón",
+    "id": "Buat Sabunmu Sendiri",
+    "ms": "Cipta Sabun Anda Sendiri",
+    "tr": "Kendi Sabununu Yap",
+    "ja": "自分だけの石けんを作る",
+    "fi": "Luo oma saippuasi"
+  },
+  "NABLUS": {
+    "tr": "NABLUS",
+    "ja": "NABLUS",
+    "fi": "NABLUS"
+  },
+  "Zaytouna AI": {
+    "tr": "Zaytouna AI",
+    "ja": "Zaytouna AI",
+    "fi": "Zaytouna AI"
+  },
+  "Nablus": {
+    "tr": "Nablus",
+    "ja": "ナブルス",
+    "fi": "Nablus"
+  },
+  "SOAP & STORIES": {
+    "tr": "SOAP & STORIES",
+    "ja": "SOAP & STORIES",
+    "fi": "SOAP & STORIES"
+  },
+  "Discover": {
+    "tr": "Keşfedin",
+    "ja": "見つける",
+    "fi": "Tutustu"
+  },
+  "Collection": {
+    "tr": "Koleksiyon",
+    "ja": "商品一覧",
+    "fi": "Valikoima"
+  },
+  "Our story": {
+    "tr": "Hikâyemiz",
+    "ja": "私たちの物語",
+    "fi": "Tarinamme"
+  },
+  "My rewards": {
+    "tr": "Ödüllerim",
+    "ja": "マイ特典",
+    "fi": "Omat palkintoni"
+  },
+  "Find your match": {
+    "tr": "Size Uygun Sabun",
+    "ja": "ぴったりの石けん",
+    "fi": "Löydä sopiva saippua"
+  },
+  "A little Nablus.\nA lot of you.": {
+    "tr": "Biraz Nablus.\nBolca siz.",
+    "ja": "ナブルスの伝統を少し。\nあなたらしさを、たっぷり。",
+    "fi": "Hieman Nablusia.\nPaljon sinua."
+  },
+  "Every bar begins with a story": {
+    "tr": "Her sabun bir hikâyeyle başlar",
+    "ja": "一つひとつの石けんに物語がある",
+    "fi": "Jokainen saippua alkaa tarinasta"
+  },
+  "A story in every bar.": {
+    "tr": "Her sabunda bir hikâye.",
+    "ja": "一つひとつの石けんに物語を。",
+    "fi": "Jokaisessa saippuassa on tarina."
+  },
+  "Dead Sea mud": {
+    "tr": "Ölü Deniz çamuru",
+    "ja": "死海の泥",
+    "fi": "Kuolleenmeren muta"
+  },
+  "Dead Sea Mud": {
+    "tr": "Ölü Deniz Çamuru",
+    "ja": "死海の泥",
+    "fi": "Kuolleenmeren muta"
+  },
+  "Donkey milk": {
+    "tr": "Eşek sütü",
+    "ja": "ロバミルク",
+    "fi": "Aasinmaito"
+  },
+  "Cinnamon": {
+    "tr": "Tarçın",
+    "ja": "シナモン",
+    "fi": "Kaneli"
+  },
+  "Date": {
+    "tr": "Hurma",
+    "ja": "デーツ",
+    "fi": "Taateli",
+    "ar": "تمر",
+    "nl": "Dadel",
+    "de": "Dattel",
+    "zh": "椰枣",
+    "ko": "대추야자",
+    "es": "Dátil",
+    "id": "Kurma",
+    "ms": "Kurma"
+  },
+  "Dates": {
+    "tr": "Hurma",
+    "ja": "デーツ",
+    "fi": "Taatelit",
+    "id": "Kurma"
+  },
+  "Goat milk": {
+    "tr": "Keçi sütü",
+    "ja": "ヤギミルク",
+    "fi": "Vuohenmaito"
+  },
+  "Goat Milk": {
+    "tr": "Keçi Sütü",
+    "ja": "ヤギミルク",
+    "fi": "Vuohenmaito"
+  },
+  "Saffron": {
+    "tr": "Safran",
+    "ja": "サフラン",
+    "fi": "Sahrami"
+  },
+  "Tea tree oil": {
+    "tr": "Çay ağacı yağı",
+    "ja": "ティーツリーオイル",
+    "fi": "Teepuuöljy"
+  },
+  "Black seed": {
+    "tr": "Çörek otu",
+    "ja": "ブラックシード",
+    "fi": "Mustakumina"
+  },
+  "Black Cumin / Black Seed": {
+    "tr": "Çörek Otu",
+    "ja": "ブラックシード（ニゲラ）",
+    "fi": "Mustakumina"
+  },
+  "Aloe vera": {
+    "tr": "Aloe vera",
+    "ja": "アロエベラ",
+    "fi": "Aloe vera"
+  },
+  "Avocado": {
+    "tr": "Avokado",
+    "ja": "アボカド",
+    "fi": "Avokado"
+  },
+  "Pomegranate": {
+    "tr": "Nar",
+    "ja": "ザクロ",
+    "fi": "Granaattiomena"
+  },
+  "Sage": {
+    "tr": "Adaçayı",
+    "ja": "セージ",
+    "fi": "Salvia"
+  },
+  "Honey": {
+    "tr": "Bal",
+    "ja": "はちみつ",
+    "fi": "Hunaja"
+  },
+  "Lavender": {
+    "tr": "Lavanta",
+    "ja": "ラベンダー",
+    "fi": "Laventeli"
+  },
+  "Thyme": {
+    "tr": "Kekik",
+    "ja": "タイム",
+    "fi": "Timjami"
+  },
+  "Lemon": {
+    "tr": "Limon",
+    "ja": "レモン",
+    "fi": "Sitruuna"
+  },
+  "Mint": {
+    "tr": "Nane",
+    "ja": "ミント",
+    "fi": "Minttu"
+  },
+  "Fig": {
+    "tr": "İncir",
+    "ja": "イチジク",
+    "fi": "Viikuna"
+  },
+  "Olive oil": {
+    "tr": "Zeytinyağı",
+    "ja": "オリーブオイル",
+    "fi": "Oliiviöljy"
+  },
+  "Olive Oil": {
+    "tr": "Zeytinyağı",
+    "ja": "オリーブオイル",
+    "fi": "Oliiviöljy"
+  },
+  "Water": {
+    "tr": "Su",
+    "ja": "水",
+    "fi": "Vesi"
+  },
+  "Soap base": {
+    "tr": "Sabun bazı",
+    "ja": "石けん素地",
+    "fi": "Saippuapohja"
+  },
+  "Rose (liquid soap)": {
+    "tr": "Gül (sıvı sabun)",
+    "ja": "ローズ（液体石けん）",
+    "fi": "Ruusu (nestesaippua)"
+  },
+  "Grapes": {
+    "tr": "Üzüm",
+    "ja": "ブドウ",
+    "fi": "Viinirypäleet"
+  },
+  "Camel Milk": {
+    "tr": "Deve Sütü",
+    "ja": "ラクダミルク",
+    "fi": "Kamelinmaito"
+  },
+  "Acne": {
+    "tr": "Akne",
+    "ja": "ニキビ",
+    "fi": "Akne",
+    "id": "Jerawat"
+  },
+  "Wrinkles & Aging": {
+    "tr": "Kırışıklıklar ve Yaşlanma",
+    "ja": "しわ・エイジング",
+    "fi": "Rypyt ja ikääntyminen",
+    "id": "Kerutan dan Penuaan"
+  },
+  "Blackheads & Dark Spots": {
+    "tr": "Siyah Noktalar ve Koyu Lekeler",
+    "ja": "毛穴の黒ずみ・シミ",
+    "fi": "Mustapäät ja tummat läiskät",
+    "ms": "Komedo dan Bintik Gelap",
+    "id": "Komedo dan Flek Hitam"
+  },
+  "Dry Skin": {
+    "tr": "Kuru Cilt",
+    "ja": "乾燥肌",
+    "fi": "Kuiva iho",
+    "id": "Kulit Kering"
+  },
+  "Find Your Perfect Soap": {
+    "tr": "Cildinize Uygun Sabunu Keşfedin",
+    "ja": "肌に合う石けんを見つける",
+    "fi": "Löydä ihollesi sopiva saippua"
+  },
+  "Find your perfect soap": {
+    "tr": "Cildinize uygun sabunu keşfedin",
+    "ja": "肌に合う石けんを見つける",
+    "fi": "Löydä ihollesi sopiva saippua"
+  },
+  "Choose up to 3 varieties for your soap": {
+    "tr": "Sabununuz için en fazla 3 çeşit seçin",
+    "ja": "石けんの種類を3つまで選べます",
+    "fi": "Valitse saippuaasi enintään 3 lajiketta"
+  },
+  "Choose one to three varieties. Tap a selected variety to remove it. Olive oil is your soap base; your choices stay with you through the final creation.": {
+    "tr": "Bir, iki veya üç çeşit seçin. Seçimi kaldırmak için seçili çeşide dokunun. Zeytinyağı sabununuzun bazıdır; seçimleriniz son tasarımınıza kadar korunur.",
+    "ja": "1〜3種類を選んでください。選択済みの種類を押すと解除できます。ベースはオリーブオイルです。選んだ種類は完成する石けんにも反映されます。",
+    "fi": "Valitse yksi, kaksi tai kolme lajiketta. Poista valinta napauttamalla valittua lajiketta. Oliiviöljy on saippuan pohja, ja valintasi säilyvät valmiiseen luomukseen asti."
+  },
+  "Choose up to 3 varieties. Remove one to add another.": {
+    "tr": "En fazla 3 çeşit seçebilirsiniz. Yeni bir çeşit eklemek için bir seçimi kaldırın.",
+    "ja": "選べるのは3種類までです。別の種類を追加するには、いずれかの選択を解除してください。",
+    "fi": "Voit valita enintään 3 lajiketta. Poista yksi valinta lisätäksesi toisen."
+  },
+  "Ingredients": {
+    "tr": "Malzemeler",
+    "ja": "材料",
+    "fi": "Ainesosat"
+  },
+  "Mixing": {
+    "tr": "Karıştırma",
+    "ja": "混ぜる",
+    "fi": "Sekoittaminen"
+  },
+  "Pour & smooth": {
+    "tr": "Dökme ve Düzleştirme",
+    "ja": "注いでならす",
+    "fi": "Kaato ja tasoitus",
+    "id": "Tuang dan ratakan"
+  },
+  "Cut & stamp": {
+    "tr": "Kesme ve Damgalama",
+    "ja": "切って刻印する",
+    "fi": "Leikkaus ja leimaus"
+  },
+  "Drying tower": {
+    "tr": "Kurutma Kulesi",
+    "ja": "乾燥タワー",
+    "fi": "Kuivaustorni"
+  },
+  "Wrapping": {
+    "tr": "Paketleme",
+    "ja": "包装",
+    "fi": "Pakkaaminen"
+  },
+  "Your creation": {
+    "tr": "Eseriniz",
+    "ja": "完成した作品",
+    "fi": "Oma luomuksesi"
+  },
+  "Gather your ingredients": {
+    "tr": "Malzemelerinizi Toplayın",
+    "ja": "材料を集める",
+    "fi": "Kerää ainesosat"
+  },
+  "Drag the required ingredients into the basket. Other ingredients return to their places.": {
+    "tr": "Gerekli malzemeleri sepete sürükleyin. Diğer malzemeler yerlerine geri döner.",
+    "ja": "必要な材料をかごにドラッグしてください。それ以外の材料は元の場所に戻ります。",
+    "fi": "Vedä tarvittavat ainesosat koriin. Muut ainesosat palaavat paikoilleen."
+  },
+  "Stir the copper bowl": {
+    "tr": "Bakır Kaptaki Karışımı Karıştırın",
+    "ja": "銅のボウルで混ぜる",
+    "fi": "Sekoita kuparikulhossa"
+  },
+  "First, drag your ingredients into the copper bowl.": {
+    "tr": "Önce malzemelerinizi bakır kaba sürükleyin.",
+    "ja": "まず、材料を銅のボウルにドラッグしてください。",
+    "fi": "Vedä ensin ainesosat kuparikulhoon."
+  },
+  "Pick up the spoon and trace five circles around the center. Watch the mixture become smooth.": {
+    "tr": "Kaşığı tutup kabın ortası etrafında beş tam daire çizin. Karışımın pürüzsüzleşmesini izleyin.",
+    "ja": "スプーンをつかみ、中央の周りに円を5回描いてください。混ぜると生地がなめらかになります。",
+    "fi": "Tartu lusikkaan ja tee viisi täyttä kierrosta kulhon keskikohdan ympäri. Seos muuttuu tasaiseksi."
+  },
+  "Pour with care": {
+    "tr": "Dikkatle Dökün",
+    "ja": "慎重に注ぐ",
+    "fi": "Kaada varovasti",
+    "id": "Tuang dengan hati-hati"
+  },
+  "Drag the bowl above the mold and hold it there. Release when the fill gauge enters the gold zone.": {
+    "tr": "Kabı kalıbın üzerine sürükleyip orada tutun. Dolum göstergesi altın renkli bölgeye geldiğinde bırakın.",
+    "ja": "ボウルを型の上にドラッグして、そのまま保持してください。量のメーターが金色の範囲に入ったら離します。",
+    "fi": "Vedä kulho muotin yläpuolelle ja pidä sitä paikallaan. Vapauta, kun täyttömittari on kultaisella alueella."
+  },
+  "Smooth the surface": {
+    "tr": "Yüzeyi Düzleştirin",
+    "ja": "表面をならす",
+    "fi": "Tasoita pinta"
+  },
+  "Pick up the smoother. Sweep across the entire mold in two rows.": {
+    "tr": "Düzleştirme aletini tutun. Kalıbın tüm yüzeyini iki sıra halinde tarayın.",
+    "ja": "ならし道具をつかみ、型の表面全体を2列に分けてなぞってください。",
+    "fi": "Tartu tasoitustyökaluun. Käy koko muotin pinta läpi kahdessa rivissä."
+  },
+  "Follow the cutting guides": {
+    "tr": "Kesim Çizgilerini İzleyin",
+    "ja": "ガイドに沿って切る",
+    "fi": "Seuraa leikkausohjeita"
+  },
+  "Start on either circle at the ends of a guide, or drag the knife there. Follow the line to the opposite end. Either direction works.": {
+    "tr": "Çizginin uçlarındaki dairelerden birinden başlayın veya bıçağı oraya sürükleyin. Çizgiyi diğer uca kadar izleyin. Her iki yönden de kesebilirsiniz.",
+    "ja": "ガイドの両端にある円のどちらかから始めるか、そこにナイフをドラッグします。線を反対側の端までなぞってください。どちらの向きでも切れます。",
+    "fi": "Aloita kummasta tahansa ohjeviivan päässä olevasta ympyrästä tai vedä veitsi siihen. Seuraa viivaa toiseen päähän. Voit leikata kumpaankin suuntaan."
+  },
+  "Stamp your bars": {
+    "tr": "Sabunlarınızı Damgalayın",
+    "ja": "石けんに刻印する",
+    "fi": "Leimaa saippuat"
+  },
+  "Choose a stamp, then tap any bar once to stamp all six. You can also drag the stamp onto one bar.": {
+    "tr": "Bir damga seçin. Herhangi bir sabuna bir kez dokunarak altı parçanın tamamını damgalayın. Damgayı tek bir sabunun üzerine sürüklemek de yeterlidir.",
+    "ja": "スタンプを選び、どれか1個の石けんを1回押すと6個すべてに刻印できます。スタンプを1個の石けんにドラッグしても同じ操作ができます。",
+    "fi": "Valitse leima ja napauta mitä tahansa saippuaa kerran: kaikki kuusi leimataan. Voit myös vetää leiman yhden saippuan päälle."
+  },
+  "Build your drying tower": {
+    "tr": "Kurutma Kulenizi Kurun",
+    "ja": "乾燥タワーを作る",
+    "fi": "Rakenna kuivaustorni"
+  },
+  "Tap the soap bar beside the tower once to place every remaining piece automatically, then drying begins.": {
+    "tr": "Kulenin yanındaki sabuna bir kez dokunun. Kalan tüm parçalar otomatik olarak yerleşir ve kurutma başlar.",
+    "ja": "タワーの横にある石けんを1回押してください。残りの石けんがすべて自動で並び、乾燥が始まります。",
+    "fi": "Napauta tornin vieressä olevaa saippuaa kerran. Kaikki jäljellä olevat palat asettuvat paikoilleen automaattisesti, ja kuivaus alkaa."
+  },
+  "This short time-lapse is educational. Real soap needs much longer to dry and cure.": {
+    "tr": "Bu kısa hızlandırılmış gösterim eğitim amaçlıdır. Gerçek sabunun kuruması ve olgunlaşması çok daha uzun sürer.",
+    "ja": "この短い早送りは学習用の表現です。実際の石けんの乾燥と熟成には、はるかに長い時間が必要です。",
+    "fi": "Tämä lyhyt nopeutettu jakso on opetuksellinen. Oikean saippuan kuivuminen ja kypsyminen vievät paljon kauemmin."
+  },
+  "Wrap your creation": {
+    "tr": "Eserinizi Paketleyin",
+    "ja": "作品を包む",
+    "fi": "Pakkaa luomuksesi"
+  },
+  "Customize the packaging, then drag the soap into the center of the paper.": {
+    "tr": "Ambalajı özelleştirin, ardından sabunu kâğıdın ortasına sürükleyin.",
+    "ja": "包装をカスタマイズし、石けんを紙の中央にドラッグしてください。",
+    "fi": "Muokkaa pakkausta ja vedä sitten saippua paperin keskelle."
+  },
+  "Drag the highlighted paper flap toward the center. Fold all four sides in order.": {
+    "tr": "Vurgulanan kâğıt kenarını ortaya doğru sürükleyin. Dört kenarı sırayla katlayın.",
+    "ja": "光っている紙の端を中央にドラッグしてください。4辺を順番に折ります。",
+    "fi": "Vedä korostettu paperin reuna keskelle. Taita kaikki neljä sivua järjestyksessä."
+  },
+  "Drag the label from the top of the table onto the package.": {
+    "tr": "Masanın üst kısmındaki etiketi paketin üzerine sürükleyin.",
+    "ja": "テーブル上部のラベルを包装にドラッグしてください。",
+    "fi": "Vedä pöydän yläosassa oleva etiketti pakkauksen päälle."
+  },
+  "Drag the ribbon onto the package to finish your gift.": {
+    "tr": "Hediyeyi tamamlamak için kurdeleyi paketin üzerine sürükleyin.",
+    "ja": "リボンを包装にドラッグして、ギフトを仕上げてください。",
+    "fi": "Viimeistele lahja vetämällä nauha pakkauksen päälle."
+  },
+  "Your creation is ready": {
+    "tr": "Eseriniz Hazır",
+    "ja": "作品が完成しました",
+    "fi": "Luomuksesi on valmis"
+  },
+  "Beautifully made!": {
+    "tr": "Harika bir iş çıkardınız!",
+    "ja": "上手にできました！",
+    "fi": "Hienosti tehty!"
+  },
+  "Preparing your next station…": {
+    "tr": "Bir sonraki aşama hazırlanıyor…",
+    "ja": "次の工程を準備しています…",
+    "fi": "Seuraavaa vaihetta valmistellaan…"
+  },
+  "Touch or mouse: hold and drag. Keyboard: Enter to grab, arrows to move, Enter to release.": {
+    "tr": "Dokunmatik veya fare: tutup sürükleyin. Klavye: Enter ile tutun, oklarla hareket ettirin, Enter ile bırakın.",
+    "ja": "タッチやマウスでは、つかんでドラッグします。キーボードではEnterでつかみ、矢印キーで移動し、もう一度Enterで離します。",
+    "fi": "Kosketus tai hiiri: tartu ja vedä. Näppäimistö: tartu Enterillä, siirrä nuolinäppäimillä ja vapauta Enterillä."
+  },
+  "Choose varieties": {
+    "tr": "Çeşitleri Seçin",
+    "ja": "種類を選ぶ",
+    "fi": "Valitse lajikkeet"
+  },
+  "Continue my previous game": {
+    "tr": "Önceki oyunuma devam et",
+    "ja": "前回のゲームを続ける",
+    "fi": "Jatka edellistä peliäni",
+    "ar": "استكمل محاولتي السابقة",
+    "nl": "Verder met mijn vorige spel",
+    "de": "Mein vorheriges Spiel fortsetzen",
+    "zh": "继续上次的游戏",
+    "ko": "이전 게임 이어하기",
+    "es": "Continuar mi partida anterior",
+    "id": "Lanjutkan permainan sebelumnya",
+    "ms": "Sambung permainan sebelumnya"
+  },
+  "View my previous creation": {
+    "tr": "Önceki tasarımımı görüntüle",
+    "ja": "前回の作品を見る",
+    "fi": "Näytä edellinen luomukseni",
+    "ar": "اعرض صابونتي السابقة",
+    "nl": "Mijn vorige creatie bekijken",
+    "de": "Meine vorherige Kreation ansehen",
+    "zh": "查看上次的作品",
+    "ko": "이전 작품 보기",
+    "es": "Ver mi creación anterior",
+    "id": "Lihat karya sebelumnya",
+    "ms": "Lihat ciptaan sebelumnya"
+  },
+  "Add to your selection": {
+    "tr": "Seçimlerinize ekleyin",
+    "ja": "選択に追加",
+    "fi": "Lisää valintoihisi"
+  },
+  "✓ Selected · tap to remove": {
+    "tr": "✓ Seçildi · kaldırmak için dokunun",
+    "ja": "✓ 選択済み・押すと解除",
+    "fi": "✓ Valittu · poista napauttamalla"
+  },
+  "craft points": {
+    "tr": "ustalık puanı",
+    "ja": "技能ポイント",
+    "fi": "taitopistettä"
+  },
+  "points": {
+    "tr": "puan",
+    "ja": "ポイント",
+    "fi": "pistettä"
+  },
+  "Master Soap Maker": {
+    "tr": "Usta Sabuncu",
+    "ja": "石けん作りの達人",
+    "fi": "Saippuamestari"
+  },
+  "Save your creation": {
+    "tr": "Eserinizi Kaydedin",
+    "ja": "作品を保存する",
+    "fi": "Tallenna luomuksesi"
+  },
+  "From Nablus to the World": {
+    "tr": "Nablus'tan Dünyaya",
+    "ja": "ナブルスから世界へ",
+    "fi": "Nablusista maailmalle"
+  },
+  "Explore our reach": {
+    "tr": "Dünyadaki Bağlantılarımız",
+    "ja": "世界とのつながりを見る",
+    "fi": "Tutustu verkostoomme"
+  },
+  "Find our factory": {
+    "tr": "Fabrikamızı Bulun",
+    "ja": "工場の場所を見る",
+    "fi": "Löydä tehtaamme"
+  },
+  "Back to home": {
+    "tr": "Ana sayfaya dön",
+    "ja": "ホームに戻る",
+    "fi": "Takaisin etusivulle"
+  },
+  "Open in Google Maps": {
+    "tr": "Google Haritalar’da aç",
+    "ja": "Google マップで開く",
+    "fi": "Avaa Google Mapsissa",
+    "ar": "افتح في خرائط Google",
+    "nl": "Openen in Google Maps",
+    "de": "In Google Maps öffnen",
+    "zh": "在 Google 地图中打开",
+    "ko": "Google 지도에서 열기",
+    "es": "Abrir en Google Maps",
+    "id": "Buka di Google Maps",
+    "ms": "Buka dalam Google Maps"
+  },
+  "Get Driving Directions": {
+    "tr": "Yol Tarifi Alın",
+    "ja": "車での経路を調べる",
+    "fi": "Hae ajo-ohjeet"
+  },
+  "Beit Furik Industrial Area, Nablus, Palestine": {
+    "tr": "Beyt Furik Sanayi Bölgesi, Nablus, Filistin",
+    "ja": "ベイト・フーリク工業地区、ナブルス、パレスチナ",
+    "fi": "Beit Furikin teollisuusalue, Nablus, Palestiina"
+  },
+  "Become a distributor": {
+    "tr": "Distribütör Olmak İstiyorum",
+    "ja": "販売代理店への申請",
+    "fi": "Hae jälleenmyyjäksi"
+  },
+  "Ask about availability": {
+    "tr": "Ürün Bulunurluğunu Sorun",
+    "ja": "取扱状況を問い合わせる",
+    "fi": "Kysy saatavuudesta"
+  },
+  "Full name *": {
+    "tr": "Ad soyad *",
+    "ja": "氏名 *",
+    "fi": "Koko nimi *"
+  },
+  "Email *": {
+    "tr": "E-posta *",
+    "ja": "メールアドレス *",
+    "fi": "Sähköposti *"
+  },
+  "Your message *": {
+    "tr": "Mesajınız *",
+    "ja": "お問い合わせ内容 *",
+    "fi": "Viestisi *"
+  },
+  "Submit request": {
+    "tr": "Talebi gönder",
+    "ja": "送信する",
+    "fi": "Lähetä pyyntö"
+  },
+  "Company / store": {
+    "tr": "Şirket / mağaza",
+    "ja": "会社・店舗名",
+    "fi": "Yritys / myymälä"
+  },
+  "Design a gift": {
+    "tr": "Hediye Tasarlayın",
+    "ja": "ギフトをデザインする",
+    "fi": "Suunnittele lahja"
+  },
+  "A little gift, with a lot of love.": {
+    "tr": "Küçük bir hediye, kocaman bir sevgi.",
+    "ja": "小さな贈り物に、たくさんの愛を込めて。",
+    "fi": "Pieni lahja, paljon rakkautta."
+  },
+  "For Mum, with love and gratitude.": {
+    "tr": "Anneme, sevgi ve minnetle.",
+    "ja": "お母さんへ、愛と感謝を込めて。",
+    "fi": "Äidille rakkaudella ja kiitollisuudella."
+  },
+  "For a friend who makes every day brighter.": {
+    "tr": "Her günü güzelleştiren bir arkadaşa.",
+    "ja": "毎日を明るくしてくれる友達へ。",
+    "fi": "Ystävälle, joka tekee jokaisesta päivästä valoisamman."
+  },
+  "Nablus original": {
+    "tr": "Nablus Orijinal",
+    "ja": "ナブルス・オリジナル",
+    "fi": "Nablus Original"
+  },
+  "Original": {
+    "tr": "Orijinal",
+    "ja": "オリジナル",
+    "fi": "Alkuperäinen"
+  },
+  "Traditional": {
+    "tr": "Geleneksel",
+    "ja": "伝統的",
+    "fi": "Perinteinen"
+  },
+  "Modern": {
+    "tr": "Modern",
+    "ja": "モダン",
+    "fi": "Moderni"
+  },
+  "Premium": {
+    "tr": "Premium",
+    "ja": "プレミアム",
+    "fi": "Premium"
+  },
+  "Linen": {
+    "tr": "Keten",
+    "ja": "リネン",
+    "fi": "Pellava"
+  },
+  "Gold": {
+    "tr": "Altın",
+    "ja": "ゴールド",
+    "fi": "Kulta"
+  },
+  "None": {
+    "tr": "Yok",
+    "ja": "なし",
+    "fi": "Ei mitään"
+  },
+  "Plain": {
+    "tr": "Düz",
+    "ja": "無地",
+    "fi": "Yksivärinen"
+  },
+  "Tiles": {
+    "tr": "Çini",
+    "ja": "タイル模様",
+    "fi": "Laatat"
+  },
+  "Olive": {
+    "tr": "Zeytin",
+    "ja": "オリーブ",
+    "fi": "Oliivi"
+  },
+  "Pause game": {
+    "tr": "Oyunu duraklat",
+    "ja": "ゲームを一時停止",
+    "fi": "Keskeytä peli",
+    "ar": "إيقاف اللعبة مؤقتاً",
+    "nl": "Spel pauzeren",
+    "de": "Spiel pausieren",
+    "zh": "暂停游戏",
+    "ko": "게임 일시정지",
+    "es": "Pausar el juego",
+    "id": "Jeda permainan",
+    "ms": "Jeda permainan"
+  },
+  "Enable sound": {
+    "tr": "Sesi Aç",
+    "ja": "音声をオン",
+    "fi": "Ota ääni käyttöön"
+  },
+  "Mute sound": {
+    "tr": "Sesi Kapat",
+    "ja": "ミュート",
+    "fi": "Mykistä ääni"
+  },
+  "Choose your language": {
+    "tr": "Dilinizi Seçin",
+    "ja": "言語を選ぶ",
+    "fi": "Valitse kieli"
+  },
+  "Skip intro": {
+    "tr": "Girişi Atla",
+    "ja": "イントロをスキップ",
+    "fi": "Ohita esittely",
+    "nl": "Intro overslaan",
+    "ms": "Langkau pengenalan"
+  },
+  "Replay the story film": {
+    "tr": "Hikâye Filmini Yeniden İzle",
+    "ja": "物語の映像をもう一度見る",
+    "fi": "Katso tarinavideo uudelleen"
+  },
+  "Hello, I’m Zaytouna AI": {
+    "tr": "Merhaba, ben Zaytouna AI",
+    "ja": "こんにちは、Zaytouna AIです",
+    "fi": "Hei, olen Zaytouna AI"
+  },
+  "Your companion in Nablus soap": {
+    "tr": "Nablus sabunu dünyasındaki rehberiniz",
+    "ja": "ナブルスの石けんをご案内します",
+    "fi": "Oppaasi Nablusin saippuoiden maailmaan"
+  },
+  "Your companion in Nablus soap. Ask about soap, its ingredients and craft, or let’s find a gift with your personal touch. I can also help with the soap workshop and rewards, sharing my sources and explaining when I’m unsure.": {
+    "tr": "Nablus sabunu dünyasındaki rehberinizim. Sabun, malzemeleri ve yapımı hakkında sorularınızı yanıtlayabilir veya size özel bir hediye seçmenize yardımcı olabilirim. Sabun atölyesi ve ödüller konusunda da kaynaklarımı paylaşır, emin olmadığım bilgileri açıkça belirtirim.",
+    "ja": "ナブルスの石けんの世界をご案内します。石けんの材料や作り方について質問したり、あなたらしいギフトを一緒に選んだりできます。工房ゲームや特典についても、出典と分からないことを明示してお手伝いします。",
+    "fi": "Olen oppaasi Nablusin saippuoiden maailmaan. Kysy saippuasta, ainesosista ja valmistuksesta tai etsitään yhdessä persoonallinen lahja. Autan myös saippuapajassa ja palkinnoissa, kerron lähteeni ja ilmoitan, jos en ole varma tiedosta."
+  },
+  "I can help only with soap, the Nablus collection, the soap-making game and its rewards. Please ask a question about those topics.": {
+    "tr": "Yalnızca sabun, Nablus koleksiyonu, sabun yapım oyunu ve ödülleri hakkında yardımcı olabilirim. Lütfen bu konulardan birini sorun.",
+    "ja": "石けん、ナブルスの商品、石けん作りゲームとその特典についてのみお手伝いできます。これらの話題について質問してください。",
+    "fi": "Voin auttaa vain saippuaan, Nablusin valikoimaan, saippuapeliin ja sen palkintoihin liittyvissä asioissa. Kysy jotakin näistä aiheista."
+  },
+  "I cannot give a reliable answer to those details. Please clarify, or ask the company if this concerns a specific product.": {
+    "tr": "Bu ayrıntılar hakkında güvenilir bir yanıt veremiyorum. Lütfen sorunuzu açıklayın; belirli bir ürünle ilgiliyse şirkete danışın.",
+    "ja": "その詳細については、確かな情報がありません。質問を詳しくするか、特定の商品のことなら会社にお問い合わせください。",
+    "fi": "En pysty antamaan luotettavaa vastausta näihin yksityiskohtiin. Tarkenna kysymystäsi tai kysy yritykseltä, jos asia koskee tiettyä tuotetta."
+  },
+  "Preparing an answer to your soap question…": {
+    "tr": "Sabunla ilgili sorunuzun yanıtı hazırlanıyor…",
+    "ja": "石けんについての回答を準備しています…",
+    "fi": "Valmistelen vastausta saippuakysymykseesi…"
+  },
+  "Documented website information:": {
+    "tr": "Web sitesinde doğrulanan bilgiler:",
+    "ja": "サイトで確認できる情報：",
+    "fi": "Sivuston dokumentoidut tiedot:"
+  },
+  "The local model could not respond right now. Please retry; this is a model connection issue, not missing soap knowledge.": {
+    "tr": "Yerel model şu anda yanıt veremedi. Lütfen tekrar deneyin. Bu, sabun bilgisinin eksikliği değil, model bağlantısıyla ilgili bir sorundur.",
+    "ja": "現在、ローカルモデルから応答を得られません。もう一度お試しください。これは接続の問題で、石けんの情報が不足しているという意味ではありません。",
+    "fi": "Paikallinen malli ei vastannut juuri nyt. Yritä uudelleen. Kyse on mallin yhteysongelmasta, ei puuttuvasta saippuatiedosta."
+  },
+  "Approved sources": {
+    "tr": "Onaylı Kaynaklar",
+    "ja": "確認済みの出典",
+    "fi": "Hyväksytyt lähteet"
+  },
+  "Open original reference": {
+    "tr": "Asıl Kaynağı Aç",
+    "ja": "元の出典を開く",
+    "fi": "Avaa alkuperäinen lähde"
+  },
+  "Send": {
+    "tr": "Gönder",
+    "ja": "送信",
+    "fi": "Lähetä"
+  },
+  "Ask a question...": {
+    "tr": "Sorunuzu yazın…",
+    "ja": "質問を入力…",
+    "fi": "Kirjoita kysymys…"
+  },
+  "This is the company’s classification, not a medical treatment or guarantee of suitability.": {
+    "tr": "Bu, şirketin sınıflandırmasıdır; tıbbi bir tedavi veya uygunluk garantisi değildir.",
+    "ja": "これは会社の商品分類であり、医学的な治療や適合性の保証ではありません。",
+    "fi": "Tämä on yrityksen tuoteluokitus, ei lääketieteellinen hoito eikä takuu tuotteen sopivuudesta."
+  },
+  "These sources do not establish medical benefits or provide full ingredient lists.": {
+    "tr": "Bu kaynaklar tıbbi yararları kanıtlamaz ve tam içerik listeleri sunmaz.",
+    "ja": "これらの出典は、医学的効果の根拠や全成分表示を提供するものではありません。",
+    "fi": "Nämä lähteet eivät osoita lääketieteellisiä hyötyjä eivätkä sisällä täydellisiä ainesosaluetteloita."
+  },
+  "Craft points measure seven-stage gameplay and the Master Soap Maker achievement. They are separate from reward balances and do not automatically become redeemable points.": {
+    "tr": "Ustalık puanları, yedi aşamalı oyundaki performansı ve Usta Sabuncu başarısını gösterir. Ödül bakiyesinden ayrıdır ve otomatik olarak kullanılabilir ödül puanlarına dönüşmez.",
+    "ja": "クラフトポイントは7工程のプレイと「石けん作りの達人」の達成を表します。特典ポイントの残高とは別で、自動的に交換可能なポイントにはなりません。",
+    "fi": "Taitopisteet kuvaavat suoriutumista seitsemässä pelivaiheessa ja Saippuamestari-saavutusta. Ne ovat erillään palkintopisteiden saldosta eivätkä muutu automaattisesti lunastettaviksi pisteiksi."
+  },
+  "Olive oil is the base. One, two and three varieties are all allowed; three is not required. Tap a selected variety to remove it. Drag the required ingredients into the basket, then the copper bowl. Once all are added, move the spoon through five full circles inside the bowl; clicking alone does not mix.": {
+    "tr": "Baz zeytinyağıdır. Bir, iki veya üç çeşit seçilebilir; üç çeşit seçmek zorunlu değildir. Seçimi kaldırmak için seçili çeşide dokunun. Gerekli malzemeleri önce sepete, sonra bakır kaba sürükleyin. Hepsi eklendiğinde kaşığı kabın içinde beş tam daire hareket ettirin; yalnızca tıklamak karıştırmaz.",
+    "ja": "ベースはオリーブオイルです。1種類、2種類、3種類のどれでもよく、3種類を選ぶ必要はありません。選択済みの種類を押すと解除できます。必要な材料をかごに、次に銅のボウルにドラッグしてください。すべて入れたら、ボウル内でスプーンを5周させます。クリックだけでは混ざりません。",
+    "fi": "Pohjana on oliiviöljy. Voit valita yhden, kaksi tai kolme lajiketta; kolmea ei vaadita. Poista valinta napauttamalla valittua lajiketta. Vedä tarvittavat ainesosat ensin koriin ja sitten kuparikulhoon. Kun kaikki on lisätty, tee lusikalla viisi täyttä kierrosta kulhossa. Pelkkä napsauttaminen ei sekoita."
+  },
+  "NABLUS, PALESTINE · OLIVE OIL & STORIES": {
+    "tr": "NABLUS, FİLİSTİN · ZEYTİNYAĞI VE HİKÂYELER",
+    "ja": "ナブルス、パレスチナ · オリーブオイルと物語",
+    "fi": "NABLUS, PALESTIINA · OLIIVIÖLJYÄ JA TARINOITA",
+    "ms": "NABLUS, PALESTIN · MINYAK ZAITUN DAN KISAH"
+  },
+  "YOUR PERSONAL ATELIER": {
+    "tr": "KİŞİSEL ATÖLYENİZ",
+    "ja": "あなただけのアトリエ",
+    "fi": "OMA ATELJEESI"
+  },
+  "ROOTED IN CRAFT. SHAPED BY YOU.": {
+    "tr": "KÖKLERİ ZANAATTA. SİZİN DOKUNUŞUNUZLA.",
+    "ja": "手仕事を受け継ぎ、あなたらしく。",
+    "fi": "KÄSITYÖN JUURILTA. SINUN NÄKÖISEKSESI.",
+    "id": "BERAKAR PADA KERAJINAN. DIBENTUK OLEH ANDA."
+  },
+  "From the first drop of olive oil to a bar with your signature. Discover the craft, imagine a moment, and make a story of your own.": {
+    "tr": "İlk zeytinyağı damlasından sizin dokunuşunuzu taşıyan sabuna. Zanaatı keşfedin, bir an hayal edin ve kendi hikâyenizi yaratın.",
+    "ja": "最初のオリーブオイルの一滴から、あなたらしさを宿す石けんへ。手仕事に触れ、大切なひとときを思い描き、自分だけの物語を作りましょう。",
+    "fi": "Ensimmäisestä oliiviöljypisarasta sinun näköiseesi saippuaan. Tutustu käsityöhön, kuvittele oma hetkesi ja luo oma tarinasi."
+  },
+  "Olive oil. A craft. Your signature.": {
+    "tr": "Zeytinyağı. Zanaat. Sizin imzanız.",
+    "ja": "オリーブオイル。手仕事。あなたらしさ。",
+    "fi": "Oliiviöljy. Käsityö. Sinun kädenjälkesi."
+  },
+  "01 / THE ORIGIN": {
+    "tr": "01 / KÖKEN",
+    "ja": "01 / はじまり",
+    "fi": "01 / ALKUPERÄ"
+  },
+  "ROOTED IN\nNABLUS": {
+    "tr": "KÖKLERİ\nNABLUS'TA",
+    "ja": "ナブルスに\n根ざして",
+    "fi": "JUURET\nNABLUSISSA"
+  },
+  "AI-GENERATED ART CONCEPT": {
+    "tr": "YAPAY ZEKÂ İLE OLUŞTURULMUŞ GÖRSEL TASARIM",
+    "ja": "AIで生成したイメージ作品",
+    "fi": "TEKOÄLYLLÄ LUOTU KUVAKONSEPTI"
+  },
+  "YOUR ATELIER PASSPORT": {
+    "tr": "ATÖLYE PASAPORTUNUZ",
+    "ja": "アトリエ・パスポート",
+    "fi": "ATELJEESISi PASSI"
+  },
+  "Your next chapter starts here.": {
+    "tr": "Bir sonraki bölümünüz burada başlıyor.",
+    "ja": "あなたの次の章は、ここから。",
+    "fi": "Seuraava lukusi alkaa tästä."
+  },
+  "Your story is taking shape.": {
+    "tr": "Hikâyeniz şekilleniyor.",
+    "ja": "あなたの物語が形になっていきます。",
+    "fi": "Tarinasi saa muodon."
+  },
+  "your designs": {
+    "tr": "Tasarımlarınız",
+    "ja": "あなたのデザイン",
+    "fi": "omat mallisi"
+  },
+  "your points": {
+    "tr": "Puanlarınız",
+    "ja": "あなたのポイント",
+    "fi": "omat pisteesi"
+  },
+  "Open my collection": {
+    "tr": "Koleksiyonumu aç",
+    "ja": "コレクションを開く",
+    "fi": "Avaa oma kokoelma"
+  },
+  "YOUR CREATIVITY. YOUR WAY.": {
+    "tr": "YARATICILIĞINIZ. SİZİN TARZINIZ.",
+    "ja": "あなたの発想を、あなたのやり方で。",
+    "fi": "SINUN LUOVUUTESI. SINUN TAPASI."
+  },
+  "Your idea, from the first touch.": {
+    "tr": "İlk dokunuştan itibaren sizin fikriniz.",
+    "ja": "最初のひと触れから、あなたのアイデアを。",
+    "fi": "Oma ideasi ensimmäisestä kosketuksesta."
+  },
+  "Gather ingredients, stir, pour, cut, stamp, dry and wrap your own soap. Or describe a gift for a complete digital design, ready immediately.": {
+    "tr": "Malzemeleri toplayın, karıştırın, dökün, kesin, damgalayın, kurutun ve kendi sabununuzu sarın. Ya da bir hediye tarif ederek hemen hazır bir dijital tasarım elde edin.",
+    "ja": "材料を集め、混ぜ、注ぎ、切り、刻印し、乾燥させて包装します。ギフトのイメージを言葉で伝えれば、すぐに完成したデジタルデザインも作れます。",
+    "fi": "Kerää ainekset, sekoita, kaada, leikkaa, leimaa, kuivaa ja kääri oma saippuasi. Tai kuvaile lahja ja saat heti valmiin digitaalisen mallin."
+  },
+  "Design a gift from words": {
+    "tr": "Kelimelerle hediye tasarla",
+    "ja": "言葉からギフトをデザイン",
+    "fi": "Suunnittele lahja sanoin"
+  },
+  "AN OLD CRAFT. A NEW CHAPTER.": {
+    "tr": "KÖKLÜ BİR ZANAAT. YENİ BİR BÖLÜM.",
+    "ja": "古くからの手仕事に、新しい章を。",
+    "fi": "VANHA KÄSITYÖTAITO. UUSI LUKU."
+  },
+  "Every bar has\na story to tell.": {
+    "tr": "Her sabunun\nanlatacak bir hikâyesi var.",
+    "ja": "すべての石けんに、\n伝えたい物語がある。",
+    "fi": "Jokaisella saippualla\non tarina kerrottavanaan."
+  },
+  "From the olive tree": {
+    "tr": "Zeytin ağacından",
+    "ja": "オリーブの木から",
+    "fi": "Oliivipuusta"
+  },
+  "A story carried by hands": {
+    "tr": "Ellerle aktarılan bir hikâye",
+    "ja": "手から手へと受け継ぐ物語",
+    "fi": "Käsistä toisiin siirtyvä tarina"
+  },
+  "You are the next chapter": {
+    "tr": "Sıradaki bölüm sensin",
+    "ja": "次の章はあなたから",
+    "fi": "Sinä olet seuraava luku",
+    "ar": "وأنت، الفصل التالي",
+    "nl": "Jij bent het volgende hoofdstuk",
+    "de": "Du bist das nächste Kapitel",
+    "zh": "下一个篇章，由你续写",
+    "ko": "다음 이야기는 당신이 만듭니다",
+    "es": "Tú eres el próximo capítulo",
+    "id": "Andalah bab selanjutnya",
+    "ms": "Anda ialah bab seterusnya"
+  },
+  "The Nablus story begins with olive oil. Explore ingredients connected with the craft, then choose a touch of your own.": {
+    "tr": "Nablus'un hikâyesi zeytinyağıyla başlar. Zanaatla bağlantılı malzemeleri keşfedin, ardından kendi dokunuşunuzu seçin.",
+    "ja": "ナブルスの物語はオリーブオイルから始まります。手仕事にゆかりのある材料を知り、自分らしい一工夫を選びましょう。",
+    "fi": "Nablusin tarina alkaa oliiviöljystä. Tutustu käsityöperinteeseen liittyviin aineksiin ja valitse oma lisäsi."
+  },
+  "Meet the soap craft of Nablus through blending, molding, cutting, curing and wrapping.": {
+    "tr": "Karıştırmadan kalıplamaya, kesmeden kurutma ve ambalajlamaya Nablus sabunculuğunu tanıyın.",
+    "ja": "混合、型入れ、切断、熟成、包装を通して、ナブルスの石けん作りに触れましょう。",
+    "fi": "Tutustu Nablusin saippuaperinteeseen sekoituksen, muottiin valamisen, leikkaamisen, kypsyttämisen ja pakkaamisen kautta."
+  },
+  "Turn your description into a gift design with your signature. Describe the ingredients and colors your favorite person loves and see a complete design ready to save.": {
+    "tr": "Tarifinizi sizin dokunuşunuzu taşıyan bir hediye tasarımına dönüştürün. Sevdiğiniz kişinin tercih ettiği malzemeleri ve renkleri anlatın; kaydedilmeye hazır tasarımı görün.",
+    "ja": "言葉で伝えたイメージを、あなたらしいギフトに。大切な人の好きな材料や色を伝えると、保存できる完成デザインが生まれます。",
+    "fi": "Muuta kuvauksesi omannäköiseksi lahjamalliksi. Kerro läheisesi suosikkiainekset ja -värit, niin näet valmiin tallennettavan mallin."
+  },
+  "Read our story": {
+    "tr": "Hikâyemizi okuyun",
+    "ja": "私たちの物語を読む",
+    "fi": "Lue tarinamme",
+    "id": "Baca kisah kami"
+  },
+  "REAL PHOTOGRAPHS. THE FACTORY COLLECTION.": {
+    "tr": "GERÇEK FOTOĞRAFLAR. FABRİKA KOLEKSİYONU.",
+    "ja": "実際の写真。工場のコレクション。",
+    "fi": "AITOJA VALOKUVIA. TEHTAAN KOKOELMA.",
+    "id": "FOTO ASLI. KOLEKSI PABRIK."
+  },
+  "Close to nature.\nCloser to your taste.": {
+    "tr": "Doğaya yakın.\nZevkinize daha yakın.",
+    "ja": "自然のそばに。\nあなたの好みの、もっとそばに。",
+    "fi": "Lähellä luontoa.\nVielä lähempänä makuasi."
+  },
+  "A LITTLE GUIDANCE. YOUR OWN CHOICE.": {
+    "tr": "BİRAZ REHBERLİK. SEÇİM SİZİN.",
+    "ja": "少しのヒントで、自分らしく選ぶ。",
+    "fi": "HIEMAN OPASTUSTA. OMA VALINTASI."
+  },
+  "Choose a concern to explore the varieties listed under that category on the official Nablus Soap website.": {
+    "tr": "Resmî Nablus Soap sitesinde ilgili başlık altında listelenen çeşitleri görmek için bir konu seçin.",
+    "ja": "気になる項目を選ぶと、Nablus Soap公式サイトの該当カテゴリーに掲載されている種類を確認できます。",
+    "fi": "Valitse aihe ja tutustu Nablus Soap -yrityksen virallisella sivustolla siihen luokiteltuihin saippualajeihin."
+  },
+  "Clear selection": {
+    "tr": "Seçimi temizle",
+    "ja": "選択を解除",
+    "fi": "Tyhjennä valinta"
+  },
+  "varieties shown from our catalog": {
+    "tr": "kataloğumuzda bulunan çeşit",
+    "ja": "当サイト掲載の種類",
+    "fi": "lajia omassa valikoimassamme"
+  },
+  "Listed in company suggestions": {
+    "tr": "Şirket önerileri arasında",
+    "ja": "会社の提案に掲載",
+    "fi": "Yrityksen ehdotuksissa"
+  },
+  "The company’s list also includes varieties not listed here:": {
+    "tr": "Şirketin listesinde burada bulunmayan şu çeşitler de var:",
+    "ja": "会社の一覧には、当サイト未掲載の次の種類も含まれます：",
+    "fi": "Yrityksen listalla ovat myös nämä meiltä puuttuvat lajit:"
+  },
+  "Select one of the four concerns to see the company’s suggestions.": {
+    "tr": "Şirket önerilerini görmek için dört konudan birini seçin.",
+    "ja": "4つの項目から1つ選び、会社の提案を見てみましょう。",
+    "fi": "Näet yrityksen ehdotukset valitsemalla yhden neljästä aiheesta."
+  },
+  "SO​AP FACTORY · THE NEXT CHAPTER": {
+    "tr": "SABUN ATÖLYESİ · SONRAKİ BÖLÜM",
+    "ja": "石けん工房 · 次の章へ",
+    "fi": "SAIPPUAPAJA · SEURAAVA LUKU"
+  },
+  "SOAP FACTORY · THE NEXT CHAPTER": {
+    "tr": "SABUN ATÖLYESİ · SONRAKİ BÖLÜM",
+    "ja": "石けん工房 · 次の章へ",
+    "fi": "SAIPPUAPAJA · SEURAAVA LUKU"
+  },
+  "From your first choice.\nTo your own signature bar.": {
+    "tr": "İlk seçiminizden.\nSize özel sabununuza.",
+    "ja": "最初の選択から、\nあなたらしい石けんへ。",
+    "fi": "Ensimmäisestä valinnastasi.\nOmannäköiseesi saippuaan."
+  },
+  "Choose one variety, or combine two or three. Explore seven making stages, stamp the bars with one press, then choose your wrapping and save your soap.": {
+    "tr": "Bir çeşit seçin veya iki ya da üç çeşidi birleştirin. Yedi yapım aşamasını keşfedin, sabunları tek dokunuşla damgalayın, ardından ambalajınızı seçip sabununuzu kaydedin.",
+    "ja": "1種類を選ぶか、2～3種類を組み合わせましょう。7つの制作工程を体験し、ワンタップで刻印して、包装を選び、作品を保存できます。",
+    "fi": "Valitse yksi laji tai yhdistä kaksi tai kolme. Tutustu seitsemään valmistusvaiheeseen, leimaa palat yhdellä painalluksella, valitse kääre ja tallenna saippuasi."
+  },
+  "Try the soap factory": {
+    "tr": "Sabun atölyesini dene",
+    "ja": "石けん工房を体験する",
+    "fi": "Kokeile saippuapajaa"
+  },
+  "Explore the products": {
+    "tr": "Ürünleri keşfedin",
+    "ja": "商品を見る",
+    "fi": "Tutustu tuotteisiin"
+  },
+  "A GLIMPSE OF THE NEW FACTORY": {
+    "tr": "YENİ ATÖLYEDEN BİR GÖRÜNÜM",
+    "ja": "新しい工房を少しだけ",
+    "fi": "VILAHDUS UUDESTA PAJASTA"
+  },
+  "YOUR MOLD. YOUR PACKAGE. YOUR SIGNATURE.": {
+    "tr": "KALIBINIZ. AMBALAJINIZ. İMZANIZ.",
+    "ja": "あなたの型。あなたの包装。あなたらしさ。",
+    "fi": "OMA MUOTTI. OMA PAKKAUS. OMA KÄDENJÄLKI."
+  },
+  "ONE STORY · SEVEN TOUCHES": {
+    "tr": "BİR HİKÂYE · YEDİ DOKUNUŞ",
+    "ja": "ひとつの物語、7つの手仕事",
+    "fi": "YKSI TARINA · SEITSEMÄN KOSKETUSTA"
+  },
+  "Your factory achievements": {
+    "tr": "Atölye başarılarınız",
+    "ja": "工房での達成記録",
+    "fi": "Pajasi saavutukset"
+  },
+  "Craft points measure your game performance and are separate from reward balances.": {
+    "tr": "Ustalık puanları oyun performansınızı ölçer ve ödül bakiyesinden ayrıdır.",
+    "ja": "技能ポイントはゲームの達成度を表し、特典ポイントの残高とは別です。",
+    "fi": "Taitopisteet mittaavat pelisuoritustasi ja ovat erillään palkintopistesaldosta."
+  },
+  "finished soaps": {
+    "tr": "Tamamlanan sabunlar",
+    "ja": "完成した石けん",
+    "fi": "valmista saippuaa"
+  },
+  "Reward balance": {
+    "tr": "Ödül bakiyesi",
+    "ja": "特典ポイント残高",
+    "fi": "Palkintopistesaldo"
+  },
+  "View rewards & my collection": {
+    "tr": "Ödüllerimi ve koleksiyonumu gör",
+    "ja": "特典とマイコレクションを見る",
+    "fi": "Näytä palkinnot ja oma kokoelma"
+  },
+  "Allow optional preference analytics": {
+    "tr": "İsteğe bağlı tercih analizine izin ver",
+    "ja": "任意の好み分析を許可する",
+    "fi": "Salli vapaaehtoinen mieltymysten analysointi"
+  },
+  "Allow": {
+    "tr": "İzin ver",
+    "ja": "許可する",
+    "fi": "Salli"
+  },
+  "Later": {
+    "tr": "Daha sonra",
+    "ja": "後で",
+    "fi": "Myöhemmin"
+  },
+  "PALESTINIAN ROOTS. WORLDWIDE CONNECTIONS.": {
+    "tr": "FİLİSTİNLİ KÖKLER. DÜNYA ÇAPINDA BAĞLANTILAR.",
+    "ja": "パレスチナに根ざし、世界へつながる。",
+    "fi": "PALESTIINALAISET JUURET. YHTEYKSIÄ MAAILMALLE.",
+    "id": "AKAR PALESTINA. HUBUNGAN KE SELURUH DUNIA."
+  },
+  "Explore our connections and find where the story begins.": {
+    "tr": "Dünyadaki bağlantılarımızı ve hikâyenin başladığı yeri keşfedin.",
+    "ja": "世界とのつながりと、物語が始まる場所を訪ねましょう。",
+    "fi": "Tutustu yhteyksiimme ja löydä paikka, josta tarina alkaa."
+  },
+  "© 2026 NABLUS SOAP STUDIO · INTERACTIVE PROTOTYPE": {
+    "tr": "© 2026 NABLUS SOAP STUDIO · ETKİLEŞİMLİ PROTOTİP",
+    "ja": "© 2026 NABLUS SOAP STUDIO · インタラクティブ試作サイト",
+    "fi": "© 2026 NABLUS SOAP STUDIO · VUOROVAIKUTTEINEN PROTOTYYPPI"
+  },
+  "NABLUS / THE COLLECTION": {
+    "tr": "NABLUS / KOLEKSİYON",
+    "ja": "NABLUS / コレクション",
+    "fi": "NABLUS / VALIKOIMA",
+    "id": "NABLUS / KOLEKSI",
+    "ms": "NABLUS / KOLEKSI"
+  },
+  "The Nablus story.\nIn every form.": {
+    "tr": "Nablus'un hikâyesi.\nHer biçimde.",
+    "ja": "ナブルスの物語。\nさまざまな形で。",
+    "fi": "Nablusin tarina.\nKaikissa muodoissa."
+  },
+  "From a traditional olive-oil bar to a gift with your signature. Watch the collection, then find a soap that feels like you.": {
+    "tr": "Geleneksel zeytinyağı sabunundan sizin imzanızı taşıyan hediyeye. Koleksiyonu izleyin, ardından size hitap eden sabunu bulun.",
+    "ja": "伝統のオリーブオイル石けんから、あなたらしいギフトまで。コレクションを見て、自分に合う一品を探しましょう。",
+    "fi": "Perinteisestä oliiviöljysaippuasta omannäköiseen lahjaan. Katso valikoimaa ja löydä itseltäsi tuntuva saippua."
+  },
+  "11 collections · one craft": {
+    "tr": "11 koleksiyon · tek zanaat",
+    "ja": "11のコレクション、ひとつの手仕事",
+    "fi": "11 kokoelmaa · yksi käsityöperinne"
+  },
+  "THE COLLECTION · SOUND OFF": {
+    "tr": "KOLEKSİYON · SES KAPALI",
+    "ja": "コレクション映像 · 音声なし",
+    "fi": "VALIKOIMA · ÄÄNI POIS"
+  },
+  "ORIGINAL PRODUCT PHOTO": {
+    "tr": "ORİJİNAL ÜRÜN FOTOĞRAFI",
+    "ja": "実際の商品写真",
+    "fi": "ALKUPERÄINEN TUOTEKUVA"
+  },
+  "INGREDIENT COLLECTION": {
+    "tr": "MALZEME KOLEKSİYONU",
+    "ja": "素材のコレクション",
+    "fi": "AINESKOKOELMA"
+  },
+  "FACTORY PHOTO": {
+    "tr": "FABRİKA FOTOĞRAFI",
+    "ja": "工場写真",
+    "fi": "TEHDASKUVA"
+  },
+  "Product photo": {
+    "tr": "Ürün fotoğrafı",
+    "ja": "商品写真",
+    "fi": "Tuotekuva",
+    "id": "Foto produk"
+  },
+  "Collection photo": {
+    "tr": "Koleksiyon fotoğrafı",
+    "ja": "コレクション写真",
+    "fi": "Kokoelmakuva"
+  },
+  "DIGITAL CONCEPT": {
+    "tr": "DİJİTAL TASARIM",
+    "ja": "デジタルイメージ",
+    "fi": "DIGITAALINEN KONSEPTI"
+  },
+  "Company suggestions": {
+    "tr": "Şirket önerileri",
+    "ja": "会社からの提案",
+    "fi": "Yrityksen ehdotukset"
+  },
+  "Ask Zaytouna AI about these suggestions": {
+    "tr": "Bu önerileri Zaytouna AI'ye sor",
+    "ja": "この提案についてZaytouna AIに聞く",
+    "fi": "Kysy ehdotuksista Zaytouna AI:lta"
+  },
+  "Points": {
+    "tr": "Puan",
+    "ja": "ポイント",
+    "fi": "Pisteet"
+  },
+  "pts": {
+    "tr": "puan",
+    "ja": "ポイント",
+    "fi": "p.",
+    "ar": "نقطة",
+    "nl": "pt.",
+    "de": "Pkt.",
+    "zh": "积分",
+    "ko": "점",
+    "es": "ptos.",
+    "id": "poin",
+    "ms": "mata"
+  },
+  "Open my passport": {
+    "tr": "Atölye pasaportumu aç",
+    "ja": "アトリエ・パスポートを開く",
+    "fi": "Avaa oma ateljeepassi"
+  },
+  "Open gift designer": {
+    "tr": "Hediye tasarımını aç",
+    "ja": "ギフトデザイナーを開く",
+    "fi": "Avaa lahjasuunnittelija"
+  },
+  "Choose language": {
+    "tr": "Dil seç",
+    "ja": "言語を選ぶ",
+    "fi": "Valitse kieli"
+  },
+  "Close languages": {
+    "tr": "Dil seçimini kapat",
+    "ja": "言語選択を閉じる",
+    "fi": "Sulje kielivalinta"
+  },
+  "Close guide": {
+    "tr": "Rehberi kapat",
+    "ja": "ガイドを閉じる",
+    "fi": "Sulje opas"
+  },
+  "Nablus home": {
+    "tr": "Nablus ana sayfa",
+    "ja": "Nablus ホーム",
+    "fi": "Nablusin etusivu"
+  },
+  "Explore the collection": {
+    "tr": "Koleksiyonu keşfet",
+    "ja": "コレクションを見る",
+    "fi": "Tutustu valikoimaan"
+  },
+  "View collection": {
+    "tr": "Koleksiyonu gör",
+    "ja": "コレクションを見る",
+    "fi": "Näytä valikoima"
+  },
+  "How do I play the soap challenge?": {
+    "tr": "Sabun yapma oyunu nasıl oynanır?",
+    "ja": "石けん作りゲームの遊び方は？",
+    "fi": "Miten pelaan saippuapeliä?"
+  },
+  "How can I customize the wrapping?": {
+    "tr": "Ambalajı nasıl kişiselleştirebilirim?",
+    "ja": "包装はどうやってカスタマイズできますか？",
+    "fi": "Miten muokkaan pakkausta?"
+  },
+  "How do I earn points?": {
+    "tr": "Nasıl puan kazanırım?",
+    "ja": "ポイントはどうやって獲得できますか？",
+    "fi": "Miten ansaitsen pisteitä?"
+  },
+  "THE SOAP FACTORY · YOUR NEXT CHAPTER": {
+    "tr": "SABUN ATÖLYESİ · SIRADAKİ BÖLÜMÜNÜZ",
+    "ja": "石けん工房 · あなたの次の章",
+    "fi": "SAIPPUAPAJA · SEURAAVA LUKUSI"
+  },
+  "From your first choice\nto your own signature bar.": {
+    "tr": "İlk seçiminizden\nsize özel sabununuza.",
+    "ja": "最初の選択から、\nあなたらしい石けんへ。",
+    "fi": "Ensimmäisestä valinnastasi\nomannäköiseesi saippuaan."
+  },
+  "Choose one variety, or combine two or three. Explore seven making stages, stamp the bars with one press, then choose your packaging and save your soap.": {
+    "tr": "Bir çeşit seçin veya iki ya da üç çeşidi birleştirin. Yedi yapım aşamasını keşfedin, sabunları tek dokunuşla damgalayın, ambalajınızı seçip sabununuzu kaydedin.",
+    "ja": "1種類を選ぶか、2～3種類を組み合わせます。7つの制作工程を体験し、ワンタップで刻印して、包装を選び、作品を保存しましょう。",
+    "fi": "Valitse yksi laji tai yhdistä kaksi tai kolme. Tutustu seitsemään valmistusvaiheeseen, leimaa palat yhdellä painalluksella, valitse pakkaus ja tallenna saippuasi."
+  },
+  "Your stamp. Your packaging. Your signature.": {
+    "tr": "Damganız. Ambalajınız. İmzanız.",
+    "ja": "あなたの刻印。あなたの包装。あなたらしさ。",
+    "fi": "Oma leima. Oma pakkaus. Oma kädenjälki."
+  },
+  "ONE STORY · SEVEN STAGES": {
+    "tr": "BİR HİKÂYE · YEDİ AŞAMA",
+    "ja": "ひとつの物語、7つの工程",
+    "fi": "YKSI TARINA · SEITSEMÄN VAIHETTA"
+  },
+  "Pouring & leveling": {
+    "tr": "Dökme ve düzleştirme",
+    "ja": "注ぎ入れ・ならし",
+    "fi": "Kaataminen ja tasoittaminen"
+  },
+  "Cutting & stamping": {
+    "tr": "Kesme ve damgalama",
+    "ja": "切断・刻印",
+    "fi": "Leikkaus ja leimaus"
+  },
+  "saved soap": {
+    "tr": "kaydedilen sabun",
+    "ja": "保存した石けん",
+    "fi": "tallennettu saippua"
+  },
+  "saved soaps": {
+    "tr": "kaydedilen sabun",
+    "ja": "保存した石けん",
+    "fi": "tallennettua saippuaa"
+  },
+  "Craft points measure your gameplay and are separate from your reward balance.": {
+    "tr": "Ustalık puanları oyun performansınızı ölçer ve ödül bakiyenizden ayrıdır.",
+    "ja": "技能ポイントはゲームの達成度を表し、特典ポイント残高とは別です。",
+    "fi": "Taitopisteet mittaavat pelisuoritustasi ja ovat erillään palkintopistesaldostasi."
+  },
+  "NABLUS / THE LIVING SOAP FACTORY": {
+    "tr": "NABLUS / CANLI SABUN ATÖLYESİ",
+    "ja": "NABLUS / 体験する石けん工房",
+    "fi": "NABLUS / ELÄVÄ SAIPPUAPAJA"
+  },
+  "Make your soap. Feel the craft.": {
+    "tr": "Sabununuzu yapın. Zanaatı hissedin.",
+    "ja": "石けんを作り、手仕事を感じる。",
+    "fi": "Tee oma saippuasi. Tunne käsityö."
+  },
+  "Drag, stir, pour and leave your mark. Seven stages turn your chosen ingredients into your own soap and package.": {
+    "tr": "Sürükleyin, karıştırın, dökün ve izinizi bırakın. Yedi aşama, seçtiğiniz malzemeleri size özel sabun ve ambalaja dönüştürür.",
+    "ja": "ドラッグし、混ぜ、注ぎ、あなたの印を残しましょう。7つの工程で、選んだ材料が自分だけの石けんと包装になります。",
+    "fi": "Vedä, sekoita, kaada ja jätä oma jälkesi. Seitsemän vaihetta muuttavat valitsemasi ainekset omaksi saippuaksesi ja pakkaukseksesi."
+  },
+  "Combine the varieties you enjoy.": {
+    "tr": "Sevdiğiniz çeşitleri birleştirin.",
+    "ja": "好きな種類を組み合わせましょう。",
+    "fi": "Yhdistä suosikkilajejasi."
+  },
+  "NABLUS / MANAGE": {
+    "tr": "NABLUS / YÖNETİM",
+    "ja": "NABLUS / 管理",
+    "fi": "NABLUS / HALLINTA",
+    "de": "NABLUS / VERWALTUNG",
+    "id": "NABLUS / PENGELOLAAN",
+    "ms": "NABLUS / PENGURUSAN"
+  },
+  "AI MODEL DRAFT": {
+    "tr": "YAPAY ZEKÂ TASLAĞI",
+    "ja": "AIによる下書き",
+    "fi": "TEKOÄLYN LUONNOS"
+  },
+  "02 / THE BLEND": {
+    "tr": "02 / KARIŞIM",
+    "ja": "02 / ブレンド",
+    "fi": "02 / SEKOITUS",
+    "id": "02 / CAMPURAN",
+    "ms": "02 / CAMPURAN"
+  },
+  "03 / THE MOLD": {
+    "tr": "03 / KALIP",
+    "ja": "03 / 型入れ",
+    "fi": "03 / MUOTTI",
+    "id": "03 / CETAKAN",
+    "ms": "03 / ACUAN"
+  },
+  "04 / THE CUT": {
+    "tr": "04 / KESİM",
+    "ja": "04 / 切断",
+    "fi": "04 / LEIKKAUS",
+    "id": "04 / PEMOTONGAN",
+    "ms": "04 / PEMOTONGAN"
+  },
+  "NABLUS / YOUR CATALOG MATCH": {
+    "tr": "NABLUS / KATALOĞUNUZDAN SEÇİM",
+    "ja": "NABLUS / あなたに合う商品",
+    "fi": "NABLUS / VALIKOIMASI OSUMA"
+  },
+  "collections": {
+    "tr": "koleksiyonlar",
+    "ja": "コレクション",
+    "fi": "kokoelmat",
+    "ar": "مجموعة",
+    "nl": "collecties",
+    "de": "Kollektionen",
+    "zh": "产品系列",
+    "ko": "컬렉션",
+    "es": "colecciones",
+    "id": "koleksi",
+    "ms": "koleksi"
+  },
+  "varieties": {
+    "tr": "çeşitler",
+    "ja": "種類",
+    "fi": "lajit",
+    "ar": "صنف",
+    "nl": "varianten",
+    "de": "Sorten",
+    "zh": "种类",
+    "ko": "종류",
+    "es": "variedades",
+    "id": "jenis",
+    "ms": "jenis"
+  },
+  "Read source": {
+    "tr": "Kaynağı oku",
+    "ja": "出典を読む",
+    "fi": "Lue lähde",
+    "id": "Baca sumber"
+  },
+  "Source": {
+    "tr": "Kaynak",
+    "ja": "出典",
+    "fi": "Lähde"
+  },
+  "checked": {
+    "tr": "kontrol edildi",
+    "ja": "確認済み",
+    "fi": "tarkistettu",
+    "ar": "تم التحقق",
+    "nl": "gecontroleerd",
+    "de": "überprüft",
+    "zh": "已检查",
+    "ko": "확인됨",
+    "es": "revisado",
+    "id": "diperiksa",
+    "ms": "disemak"
+  },
+  "Fax": {
+    "tr": "Faks",
+    "ja": "FAX",
+    "fi": "Faksi"
+  },
+  "PALESTINIAN ROOTS. NEW HORIZONS.": {
+    "tr": "FİLİSTİNLİ KÖKLER. YENİ UFUKLAR.",
+    "ja": "パレスチナのルーツから、新たな地平へ。",
+    "fi": "PALESTIINALAISET JUURET. UUSIA NÄKÖALOJA.",
+    "id": "AKAR PALESTINA. CAKRAWALA BARU."
+  },
+  "Choose a country to explore verified partner links, or ask about availability and distribution opportunities.": {
+    "tr": "Doğrulanmış ortak bağlantıları görmek için bir ülke seçin veya ürün bulunurluğu ve distribütörlük fırsatlarını sorun.",
+    "ja": "国を選んで確認済みのパートナーリンクを見るか、取扱状況や販売パートナーについてお問い合わせください。",
+    "fi": "Valitse maa ja tutustu tarkistettuihin kumppanilinkkeihin tai kysy saatavuudesta ja jälleenmyyntimahdollisuuksista."
+  },
+  "Connections for discovery, not shipping routes or confirmation of availability.": {
+    "tr": "Bu bağlantılar keşif içindir; nakliye rotası veya ürün bulunurluğu garantisi değildir.",
+    "ja": "これらは各地とのつながりを示し、配送経路や取扱いの保証ではありません。",
+    "fi": "Yhteydet ovat tutustumista varten, eivät toimitusreittejä tai saatavuusvahvistuksia."
+  },
+  "A brand representation or distribution link checked against the cited source. Confirm current availability and shipping directly.": {
+    "tr": "Belirtilen kaynakla karşılaştırılarak kontrol edilmiş marka temsilciliği veya distribütör bağlantısı. Güncel ürün bulunurluğunu ve gönderimi doğrudan ilgili yerden doğrulayın.",
+    "ja": "記載の出典で確認したブランド代理店・販売先のリンクです。現在の取扱状況や配送については、直接お問い合わせください。",
+    "fi": "Mainitusta lähteestä tarkistettu brändin edustajan tai jakelijan linkki. Vahvista ajantasainen saatavuus ja toimitukset suoraan toimijalta."
+  },
+  "Phone / WhatsApp": {
+    "tr": "Telefon / WhatsApp",
+    "ja": "電話番号・WhatsApp",
+    "fi": "Puhelin / WhatsApp"
+  },
+  "Cancel": {
+    "tr": "İptal",
+    "ja": "キャンセル",
+    "fi": "Peruuta"
+  },
+  "Availability inquiry": {
+    "tr": "Ürün bulunurluğu talebi",
+    "ja": "取扱状況のお問い合わせ",
+    "fi": "Saatavuuskysely"
+  },
+  "Distributor request": {
+    "tr": "Distribütörlük talebi",
+    "ja": "販売パートナー申請",
+    "fi": "Jälleenmyyntipyyntö"
+  },
+  "NABLUS, PALESTINE · OUR STORY": {
+    "tr": "NABLUS, FİLİSTİN · HİKÂYEMİZ",
+    "ja": "ナブルス、パレスチナ · 私たちの物語",
+    "fi": "NABLUS, PALESTIINA · TARINAMME",
+    "ms": "NABLUS, PALESTIN · KISAH KAMI"
+  },
+  "NABLUS / SOAP & STORIES": {
+    "tr": "NABLUS / SOAP & STORIES",
+    "ja": "NABLUS / SOAP & STORIES",
+    "fi": "NABLUS / SOAP & STORIES"
+  },
+  "01 / PLACE & MEMORY": {
+    "tr": "01 / YER VE HAFIZA",
+    "ja": "01 / 場所と記憶",
+    "fi": "01 / PAIKKA JA MUISTOT",
+    "ar": "٠١ / المكان والذاكرة",
+    "nl": "01 / PLAATS EN HERINNERING",
+    "de": "01 / ORT UND ERINNERUNG",
+    "zh": "01 / 地点与记忆",
+    "ko": "01 / 장소와 기억",
+    "es": "01 / LUGAR Y MEMORIA",
+    "id": "01 / TEMPAT DAN KENANGAN",
+    "ms": "01 / TEMPAT DAN KENANGAN"
+  },
+  "02 / A THREAD THROUGH TIME": {
+    "tr": "02 / ZAMANDA BİR BAĞ",
+    "ja": "02 / 時をつなぐ糸",
+    "fi": "02 / LANKA AJAN HALKI"
+  },
+  "03 / MEET THE CRAFT": {
+    "tr": "03 / ZANAATI TANIYIN",
+    "ja": "03 / 手仕事に触れる",
+    "fi": "03 / TUTUSTU KÄSITYÖHÖN"
+  },
+  "From the olive tree.\nA story carried forward.": {
+    "tr": "Zeytin ağacından.\nGeleceğe taşınan bir hikâye.",
+    "ja": "オリーブの木から。\n未来へつなぐ物語。",
+    "fi": "Oliivipuusta.\nEteenpäin kulkeva tarina."
+  },
+  "The Palestinian craft joins UNESCO’s list": {
+    "tr": "Filistin zanaatı UNESCO listesine giriyor",
+    "ja": "パレスチナの手仕事がユネスコの一覧に登録",
+    "fi": "Palestiinalainen käsityöperinne pääsee Unescon luetteloon"
+  },
+  "The Palestinian craft joined UNESCO’s list": {
+    "tr": "Filistin zanaatı UNESCO listesine girdi",
+    "ja": "パレスチナの手仕事がユネスコの一覧に登録",
+    "fi": "Palestiinalainen käsityöperinne pääsi Unescon luetteloon"
+  },
+  "AI-generated artwork inspired by the craft": {
+    "tr": "Zanaattan ilham alan, yapay zekâyla oluşturulmuş görsel",
+    "ja": "手仕事に着想を得たAI生成イメージ",
+    "fi": "Käsityön innoittama tekoälykuva"
+  },
+  "A city’s story.\nPassed from bar to bar.": {
+    "tr": "Bir şehrin hikâyesi.\nSabundan sabuna aktarılır.",
+    "ja": "街の物語を、\nひとつひとつの石けんへ。",
+    "fi": "Kaupungin tarina.\nSaippuasta toiseen."
+  },
+  "Roots that keep growing.": {
+    "tr": "Büyümeye devam eden kökler.",
+    "ja": "育ち続けるルーツ。",
+    "fi": "Juuret, jotka jatkavat kasvuaan."
+  },
+  "Choose a moment. Read its chapter.": {
+    "tr": "Bir dönem seçin. Hikâyesini okuyun.",
+    "ja": "時代を選び、その章を読む。",
+    "fi": "Valitse hetki. Lue sen tarina."
+  },
+  "From the first ingredient to the final fold.": {
+    "tr": "İlk malzemeden son katlamaya.",
+    "ja": "最初の材料から、包装の最後のひと折りまで。",
+    "fi": "Ensimmäisestä aineksesta viimeiseen taitokseen."
+  },
+  "Six glimpses of the craft before you try it yourself in the virtual soap factory.": {
+    "tr": "Sanal sabun atölyesinde kendiniz denemeden önce zanaata altı bakış.",
+    "ja": "バーチャル工房で体験する前に、6つの工程で手仕事を知りましょう。",
+    "fi": "Kuusi välähdystä käsityöstä ennen kuin kokeilet itse virtuaalisessa saippuapajassa."
+  },
+  "Curing": {
+    "tr": "Kurutma ve olgunlaştırma",
+    "ja": "乾燥・熟成",
+    "fi": "Kypsytys"
+  },
+  "Molding": {
+    "tr": "Kalıplama",
+    "ja": "型入れ",
+    "fi": "Muottiin valaminen"
+  },
+  "Rewards are {0}.": {
+    "tr": "Ödüllerin durumu: {0}.",
+    "ja": "特典の状態：{0}。",
+    "fi": "Palkintojen tila: {0}."
+  },
+  "When enabled, saving a soap or gift earns {1} points once; a review earns {2} points once per product.": {
+    "tr": "Etkinken, sabun veya hediyeyi kaydetmek bir kez {1} puan; değerlendirme ise ürün başına bir kez {2} puan kazandırır.",
+    "ja": "有効な場合、石けん・ギフトの初回保存で{1}ポイント、各商品の初回レビューで{2}ポイントが得られます。",
+    "fi": "Kun käytössä, saippuan tai lahjan tallennuksesta saa kerran {1} pistettä ja tuotearviosta kerran {2} pistettä tuotetta kohti."
+  },
+  "Continue with the next step.": {
+    "tr": "Sonraki adımla devam edin.",
+    "ja": "次のステップに進みましょう。",
+    "fi": "Jatka seuraavaan vaiheeseen."
+  },
+  "A fresh attempt. Your choices are safe.": {
+    "tr": "Yeni bir deneme. Seçimleriniz korunuyor.",
+    "ja": "新しく挑戦しましょう。選択内容は保持されます。",
+    "fi": "Uusi yritys. Valintasi säilyvät."
+  },
+  "Made in my virtual Nablus factory": {
+    "tr": "Sanal Nablus atölyemde yapıldı",
+    "ja": "私のバーチャルNablus工房で制作",
+    "fi": "Tehty virtuaalisessa Nablus-pajassani"
+  },
+  "Your creation details were shared or copied.": {
+    "tr": "Tasarımınızın ayrıntıları paylaşıldı veya kopyalandı.",
+    "ja": "作品の詳細を共有またはコピーしました。",
+    "fi": "Työsi tiedot jaettiin tai kopioitiin."
+  },
+  "Sharing is unavailable. You can download your creation card.": {
+    "tr": "Paylaşım kullanılamıyor. Tasarım kartınızı indirebilirsiniz.",
+    "ja": "共有できません。作品カードをダウンロードできます。",
+    "fi": "Jakaminen ei ole käytettävissä. Voit ladata työsi kortin."
+  },
+  "A new creation?": {
+    "tr": "Yeni bir tasarım mı?",
+    "ja": "新しい作品を作りますか？",
+    "fi": "Uusi työ?"
+  },
+  "A fresh attempt at this stage?": {
+    "tr": "Bu aşamayı yeniden denemek ister misiniz?",
+    "ja": "この工程に再挑戦しますか？",
+    "fi": "Yritetäänkö tätä vaihetta uudelleen?"
+  },
+  "Your atelier can wait": {
+    "tr": "Atölyeniz sizi bekler",
+    "ja": "アトリエは待っています",
+    "fi": "Pajasi voi odottaa"
+  },
+  "A new journey will replace the current progress.": {
+    "tr": "Yeni yolculuk mevcut ilerlemenin yerini alır.",
+    "ja": "新しく始めると、現在の進行状況が置き換わります。",
+    "fi": "Uusi matka korvaa nykyisen edistymisen."
+  },
+  "Your choices and progress are safe. Play time stops while you pause.": {
+    "tr": "Seçimleriniz ve ilerlemeniz korunur. Duraklatırken oyun süresi işlemez.",
+    "ja": "選択内容と進行状況は保持されます。一時停止中はプレイ時間も止まります。",
+    "fi": "Valintasi ja edistymisesi säilyvät. Peliaika pysähtyy tauon ajaksi."
+  },
+  "Start again": {
+    "tr": "Yeniden başla",
+    "ja": "最初から始める",
+    "fi": "Aloita alusta"
+  },
+  "Retry current stage": {
+    "tr": "Mevcut aşamayı yeniden dene",
+    "ja": "現在の段階をやり直す",
+    "fi": "Yritä nykyistä vaihetta uudelleen",
+    "ar": "أعد المرحلة الحالية",
+    "nl": "Huidige fase opnieuw proberen",
+    "de": "Aktuelle Phase erneut versuchen",
+    "zh": "重试当前阶段",
+    "ko": "현재 단계 다시 시도",
+    "es": "Reintentar la etapa actual",
+    "id": "Ulangi tahap saat ini",
+    "ms": "Cuba semula peringkat semasa"
+  },
+  "Resume crafting": {
+    "tr": "Tasarıma devam et",
+    "ja": "制作を再開",
+    "fi": "Jatka tekemistä",
+    "ar": "أكمل الصنعة",
+    "nl": "Verder met maken",
+    "de": "Weitergestalten",
+    "zh": "继续制作",
+    "ko": "만들기 계속하기",
+    "es": "Continuar la creación",
+    "id": "Lanjutkan pembuatan",
+    "ms": "Sambung pembuatan"
+  },
+  "Retry this stage": {
+    "tr": "Bu aşamayı yeniden dene",
+    "ja": "この段階をやり直す",
+    "fi": "Yritä tätä vaihetta uudelleen",
+    "ar": "أعد هذه المرحلة",
+    "nl": "Deze fase opnieuw proberen",
+    "de": "Diese Phase erneut versuchen",
+    "zh": "重试此阶段",
+    "ko": "이 단계 다시 시도",
+    "es": "Reintentar esta etapa",
+    "id": "Ulangi tahap ini",
+    "ms": "Cuba semula peringkat ini"
+  },
+  "New soap": {
+    "tr": "Yeni sabun",
+    "ja": "新しい石けん",
+    "fi": "Uusi saippua"
+  },
+  "From the first drop… to your own creation.": {
+    "tr": "İlk damladan… kendi eserinize.",
+    "ja": "最初の一滴から、あなたの作品へ。",
+    "fi": "Ensimmäisestä pisarasta… omaksi työksesi."
+  },
+  "Soap": {
+    "tr": "Sabun",
+    "ja": "石けん",
+    "fi": "Saippua"
+  },
+  "Chosen ingredients": {
+    "tr": "Seçilen malzemeler",
+    "ja": "選んだ材料",
+    "fi": "Valitut ainekset"
+  },
+  "Your stamp, color and ribbon choices are all kept in this creation.": {
+    "tr": "Damga, renk ve kurdele seçimleriniz bu tasarımda korunur.",
+    "ja": "刻印・色・リボンの選択内容が、この作品に保存されます。",
+    "fi": "Leima-, väri- ja nauhavalintasi säilyvät tässä työssä."
+  },
+  "active play time": {
+    "tr": "aktif oyun süresi",
+    "ja": "実際のプレイ時間",
+    "fi": "aktiivinen peliaika"
+  },
+  "stages completed": {
+    "tr": "tamamlanan aşama",
+    "ja": "完了した工程",
+    "fi": "suoritettua vaihetta"
+  },
+  "Craft points measure your gameplay. Reward points are added once on saving, according to company settings. This educational digital creation is not a manufacturing order.": {
+    "tr": "Ustalık puanları oyununuzu ölçer. Şirket ayarlarına göre ödül puanları kaydetme sırasında bir kez eklenir. Bu eğitici dijital tasarım bir üretim siparişi değildir.",
+    "ja": "技能ポイントはゲームの達成度を表します。特典ポイントは会社の設定に従い、保存時に一度だけ付与されます。この学習用デジタル作品は製造注文ではありません。",
+    "fi": "Taitopisteet mittaavat pelisuoritustasi. Palkintopisteet lisätään kerran tallennettaessa yrityksen asetusten mukaan. Tämä opetuksellinen digitaalinen työ ei ole valmistustilaus."
+  },
+  "Saving…": {
+    "tr": "Kaydediliyor…",
+    "ja": "保存中…",
+    "fi": "Tallennetaan…"
+  },
+  "Save my creation": {
+    "tr": "Tasarımımı kaydet",
+    "ja": "作品を保存",
+    "fi": "Tallenna luomukseni",
+    "ar": "احفظ صابونتي",
+    "nl": "Mijn creatie opslaan",
+    "de": "Meine Kreation speichern",
+    "zh": "保存我的作品",
+    "ko": "내 작품 저장",
+    "es": "Guardar mi creación",
+    "id": "Simpan karyaku",
+    "ms": "Simpan ciptaan saya"
+  },
+  "Download my complete design ↓": {
+    "tr": "Tam tasarımımı indir ↓",
+    "ja": "デザイン全体をダウンロード ↓",
+    "fi": "Lataa koko suunnitelmani ↓",
+    "ar": "نزّل تصميمي الكامل ↓",
+    "nl": "Mijn volledige ontwerp downloaden ↓",
+    "de": "Meinen vollständigen Entwurf herunterladen ↓",
+    "zh": "下载我的完整设计 ↓",
+    "ko": "전체 디자인 다운로드 ↓",
+    "es": "Descargar mi diseño completo ↓",
+    "id": "Unduh desain lengkapku ↓",
+    "ms": "Muat turun reka bentuk lengkap saya ↓"
+  },
+  "Copied or shared ✓": {
+    "tr": "Kopyalandı veya paylaşıldı ✓",
+    "ja": "コピー・共有しました ✓",
+    "fi": "Kopioitu tai jaettu ✓"
+  },
+  "Share my creation": {
+    "tr": "Tasarımımı paylaş",
+    "ja": "作品を共有する",
+    "fi": "Jaa työni"
+  },
+  "My saved collection": {
+    "tr": "Kayıtlı koleksiyonum",
+    "ja": "保存したコレクション",
+    "fi": "Tallennettu kokoelmani"
+  },
+  "Make another soap": {
+    "tr": "Başka bir sabun yap",
+    "ja": "別の石けんを作る",
+    "fi": "Tee toinen saippua",
+    "ar": "اصنع صابونة جديدة",
+    "nl": "Nog een zeep maken",
+    "de": "Eine weitere Seife gestalten",
+    "zh": "再做一块香皂",
+    "ko": "다른 비누 만들기",
+    "es": "Crear otro jabón",
+    "id": "Buat sabun lainnya",
+    "ms": "Cipta sabun lain"
+  },
+  "From your creation to the Nablus collection": {
+    "tr": "Tasarımınızdan Nablus koleksiyonuna",
+    "ja": "あなたの作品からNablusのコレクションへ",
+    "fi": "Omasta työstäsi Nablusin valikoimaan"
+  },
+  "The variety you made virtually": {
+    "tr": "Sanal olarak yaptığınız çeşit",
+    "ja": "バーチャルで作った種類",
+    "fi": "Virtuaalisesti tekemäsi laji"
+  },
+  "Explore another variety": {
+    "tr": "Başka bir çeşit keşfet",
+    "ja": "別の種類を見る",
+    "fi": "Tutustu toiseen lajiin"
+  },
+  "Explore product ↗": {
+    "tr": "Ürünü keşfet ↗",
+    "ja": "商品を見る ↗",
+    "fi": "Tutustu tuotteeseen ↗"
+  },
+  "Show featured varieties": {
+    "tr": "Öne çıkan çeşitleri göster",
+    "ja": "おすすめの種類を表示",
+    "fi": "Näytä nostetut lajit"
+  },
+  "Explore all varieties": {
+    "tr": "Tüm çeşitleri keşfet",
+    "ja": "すべての種類を見る",
+    "fi": "Tutustu kaikkiin lajeihin",
+    "ar": "استكشف جميع الأصناف",
+    "nl": "Alle varianten bekijken",
+    "de": "Alle Sorten entdecken",
+    "zh": "探索所有种类",
+    "ko": "모든 종류 둘러보기",
+    "es": "Explorar todas las variedades",
+    "id": "Jelajahi semua jenis",
+    "ms": "Terokai semua jenis"
+  },
+  "Choose your varieties above to start a new soap, or return to your previous creation.": {
+    "tr": "Yeni bir sabun için yukarıdan çeşitlerinizi seçin veya önceki tasarımınıza dönün.",
+    "ja": "上で種類を選んで新しい石けんを作るか、前の作品に戻れます。",
+    "fi": "Aloita uusi saippua valitsemalla lajit yllä tai palaa aiempaan työhösi."
+  },
+  "Your mark on every bar": {
+    "tr": "Her sabunda sizin iziniz",
+    "ja": "すべての石けんに、あなたの印を",
+    "fi": "Oma jälkesi jokaiseen saippuaan"
+  },
+  "Stamp": {
+    "tr": "Damga",
+    "ja": "刻印",
+    "fi": "Leima"
+  },
+  "Olive branch": {
+    "tr": "Zeytin dalı",
+    "ja": "オリーブの枝",
+    "fi": "Oliivinoksa"
+  },
+  "Your initials": {
+    "tr": "Baş harfleriniz",
+    "ja": "あなたのイニシャル",
+    "fi": "Nimikirjaimesi"
+  },
+  "Stamp initials": {
+    "tr": "Damga baş harfleri",
+    "ja": "刻印のイニシャル",
+    "fi": "Leiman nimikirjaimet"
+  },
+  "Changing the stamp clears the impressions so you can apply it again.": {
+    "tr": "Damgayı değiştirmek mevcut izleri temizler; böylece yeniden uygulayabilirsiniz.",
+    "ja": "刻印を変更すると現在の印が消え、新しい印を付けられます。",
+    "fi": "Leiman vaihtaminen poistaa vanhat jäljet, jotta voit leimata uudelleen."
+  },
+  "Details that feel like you": {
+    "tr": "Sizi yansıtan ayrıntılar",
+    "ja": "あなたらしいディテール",
+    "fi": "Sinun näköisiäsi yksityiskohtia"
+  },
+  "Packaging color": {
+    "tr": "Ambalaj rengi",
+    "ja": "包装の色",
+    "fi": "Pakkauksen väri",
+    "id": "Warna kemasan"
+  },
+  "Pattern": {
+    "tr": "Desen",
+    "ja": "柄",
+    "fi": "Kuvio"
+  },
+  "Label": {
+    "tr": "Etiket",
+    "ja": "ラベル",
+    "fi": "Etiketti"
+  },
+  "Classic": {
+    "tr": "Klasik",
+    "ja": "クラシック",
+    "fi": "Klassinen"
+  },
+  "Arched": {
+    "tr": "Kemerli",
+    "ja": "アーチ型",
+    "fi": "Kaareva"
+  },
+  "Band": {
+    "tr": "Şerit",
+    "ja": "帯",
+    "fi": "Vyöte"
+  },
+  "Ribbon": {
+    "tr": "Kurdele",
+    "ja": "リボン",
+    "fi": "Nauha"
+  },
+  "Name on the package (optional)": {
+    "tr": "Ambalaj üzerindeki ad (isteğe bağlı)",
+    "ja": "包装に入れる名前（任意）",
+    "fi": "Nimi pakkaukseen (valinnainen)"
+  },
+  "Package name": {
+    "tr": "Ambalaj adı",
+    "ja": "包装に入れる名前",
+    "fi": "Pakkauksen nimi",
+    "id": "Nama pada kemasan"
+  },
+  "Made with love": {
+    "tr": "Sevgiyle yapıldı",
+    "ja": "心を込めて作りました",
+    "fi": "Rakkaudella tehty"
+  },
+  "See your choices on the paper, then fold it yourself.": {
+    "tr": "Seçimlerinizi kâğıt üzerinde görün, ardından kendiniz katlayın.",
+    "ja": "選んだデザインを包装紙で確認し、自分で折りましょう。",
+    "fi": "Katso valintojasi paperilla ja taita se sitten itse."
+  },
+  "Try the atelier": {
+    "tr": "Atölyeyi dene",
+    "ja": "アトリエを体験する",
+    "fi": "Kokeile pajaa"
+  },
+  "NABLUS SOAP COMPANY": {
+    "tr": "NABLUS SOAP COMPANY",
+    "ja": "NABLUS SOAP COMPANY",
+    "fi": "NABLUS SOAP COMPANY"
+  },
+  "An identity rooted in Nablus. A story shared across generations.": {
+    "tr": "Nablus'a kök salmış bir kimlik. Nesiller boyunca paylaşılan bir hikâye.",
+    "ja": "ナブルスに根ざすアイデンティティ。世代を超えて受け継ぐ物語。",
+    "fi": "Nablusiin juurtunut identiteetti. Sukupolvelta toiselle jaettu tarina."
+  },
+  "THE COMPANY BEGINS": {
+    "tr": "ŞİRKETİN BAŞLANGICI",
+    "ja": "会社のはじまり",
+    "fi": "YRITYKSEN ALKU"
+  },
+  "AI-created artwork inspired by the craft": {
+    "tr": "Zanaattan ilham alan yapay zekâ görseli",
+    "ja": "手仕事に着想を得たAI生成イメージ",
+    "fi": "Käsityön innoittama tekoälykuva"
+  },
+  "The company’s founding": {
+    "tr": "Şirketin kuruluşu",
+    "ja": "会社の設立",
+    "fi": "Yrityksen perustaminen"
+  },
+  "Years of family heritage, as told by the company": {
+    "tr": "Şirketin anlattığı aile mirasının yılı",
+    "ja": "会社が伝える一族の伝統の年数",
+    "fi": "Perheen perinnettä vuosina yrityksen kertoman mukaan"
+  },
+  "A city’s story.\nBar by bar.": {
+    "tr": "Bir şehrin hikâyesi.\nSabundan sabuna.",
+    "ja": "街の物語を、\nひとつひとつの石けんに。",
+    "fi": "Kaupungin tarina.\nSaippua kerrallaan."
+  },
+  "Some stories are written in ink. This one is also told in olive oil, and in hands that learned how to turn a simple material into something lasting.": {
+    "tr": "Bazı hikâyeler mürekkeple yazılır. Bu hikâye ise zeytinyağında ve basit bir malzemeyi kalıcı bir şeye dönüştürmeyi öğrenen ellerde de anlatılır.",
+    "ja": "インクで書かれる物語もあれば、オリーブオイルと、素朴な材料を長く残るものへ変えることを学んだ手で語られる物語もあります。",
+    "fi": "Jotkin tarinat kirjoitetaan musteella. Tätä kerrotaan myös oliiviöljyllä ja käsillä, jotka oppivat muuttamaan yksinkertaisen aineksen joksikin kestäväksi."
+  },
+  "Soap workshops became part of the city’s life and memory, their knowledge passed between families and workshops. Here, we follow Nablus Soap Company’s roots: the Tbeleh family, the company’s beginnings, and a craft that continues to find a place in daily life.": {
+    "tr": "Sabun atölyeleri şehrin yaşamının ve hafızasının bir parçası oldu; bilgiler aileler ve atölyeler arasında aktarıldı. Burada Nablus Soap Company'nin köklerini izliyoruz: Tbeleh ailesi, şirketin başlangıcı ve günlük yaşamda yerini koruyan bir zanaat.",
+    "ja": "石けん工房は街の暮らしと記憶の一部となり、その知恵は家族や工房の間で受け継がれました。ここではNablus Soap CompanyのルーツであるTbeleh家、会社のはじまり、今も日常に息づく手仕事をたどります。",
+    "fi": "Saippuapajoista tuli osa kaupungin elämää ja muistia, ja tieto siirtyi perheiden ja pajojen välillä. Seuraamme Nablus Soap Companyn juuria: Tbelehin perhettä, yrityksen alkua ja yhä arkeen kuuluvaa käsityöperinnettä."
+  },
+  "The roots keep growing.": {
+    "tr": "Kökler büyümeye devam ediyor.",
+    "ja": "ルーツは育ち続ける。",
+    "fi": "Juuret jatkavat kasvuaan."
+  },
+  "History chapters": {
+    "tr": "Tarih bölümleri",
+    "ja": "歴史の各章",
+    "fi": "Historian luvut"
+  },
+  "History": {
+    "tr": "Tarih",
+    "ja": "歴史",
+    "fi": "Historia"
+  },
+  "Read this chapter’s source": {
+    "tr": "Bu bölümün kaynağını oku",
+    "ja": "この章の出典を読む",
+    "fi": "Lue tämän luvun lähde"
+  },
+  "Nablus Soap Company": {
+    "tr": "Nablus Soap Company",
+    "ja": "Nablus Soap Company",
+    "fi": "Nablus Soap Company"
+  },
+  "PHOTOGRAPH FROM THE COMPANY WEBSITE": {
+    "tr": "ŞİRKETİN WEB SİTESİNDEN FOTOĞRAF",
+    "ja": "会社の公式サイト掲載写真",
+    "fi": "VALOKUVA YRITYKSEN VERKKOSIVULTA"
+  },
+  "THE STORY FILM · 45 SECONDS": {
+    "tr": "HİKÂYE FİLMİ · 45 SANİYE",
+    "ja": "物語の映像 · 45秒",
+    "fi": "TARINAFILMI · 45 SEKUNTIA"
+  },
+  "Every bar has a story.": {
+    "tr": "Her sabunun bir hikâyesi var.",
+    "ja": "すべての石けんに、物語がある。",
+    "fi": "Jokaisella saippualla on tarina."
+  },
+  "Watch the film again ↗": {
+    "tr": "Filmi yeniden izle ↗",
+    "ja": "映像をもう一度見る ↗",
+    "fi": "Katso filmi uudelleen ↗"
+  },
+  "Six glimpses of the craft, before you try it yourself in the virtual soap factory.": {
+    "tr": "Sanal sabun atölyesinde kendiniz denemeden önce zanaata altı bakış.",
+    "ja": "バーチャル工房で体験する前に、6つの工程で手仕事を知りましょう。",
+    "fi": "Kuusi välähdystä käsityöstä ennen kuin kokeilet itse virtuaalisessa saippuapajassa."
+  },
+  "CHAPTER": {
+    "tr": "BÖLÜM",
+    "ja": "章",
+    "fi": "LUKU"
+  },
+  "An illustrated introduction to the craft and a virtual learning experience.": {
+    "tr": "Zanaata görsel bir giriş ve sanal öğrenme deneyimi.",
+    "ja": "イラストで知る手仕事と、バーチャル学習体験。",
+    "fi": "Kuvitettu johdanto käsityöhön ja virtuaalinen oppimiskokemus."
+  },
+  "Start your experience": {
+    "tr": "Deneyime başla",
+    "ja": "体験を始める",
+    "fi": "Aloita kokemuksesi"
+  },
+  "Watch the company’s story.": {
+    "tr": "Şirketin hikâyesini izle.",
+    "ja": "会社の物語を見る。",
+    "fi": "Katso yrityksen tarina."
+  },
+  "04 / THE NEXT CHAPTER": {
+    "tr": "04 / SONRAKİ BÖLÜM",
+    "ja": "04 / 次の章",
+    "fi": "04 / SEURAAVA LUKU"
+  },
+  "Now, make a little history of your own.": {
+    "tr": "Şimdi kendi hikâyenizi yazın.",
+    "ja": "さあ、あなた自身の物語を作りましょう。",
+    "fi": "Luo nyt oma pieni palasi historiaa."
+  },
+  "Browse the products": {
+    "tr": "Ürünlere göz at",
+    "ja": "商品を探す",
+    "fi": "Selaa tuotteita"
+  },
+  "From an olive tree.\nA story lives on.": {
+    "tr": "Bir zeytin ağacından.\nYaşamaya devam eden bir hikâye.",
+    "ja": "オリーブの木から。\n物語は生き続ける。",
+    "fi": "Oliivipuusta.\nTarina elää edelleen."
+  },
+  "In Nablus, olive oil became a craft, and that craft became part of the city’s memory. Nablus Soap Company carries the story into the present: knowledge passed from hand to hand, made part of everyday life.": {
+    "tr": "Nablus'ta zeytinyağı bir zanaata dönüştü ve bu zanaat şehrin hafızasının parçası oldu. Nablus Soap Company, elden ele aktarılan bilgiyi günlük yaşama katarak bu hikâyeyi bugüne taşıyor.",
+    "ja": "ナブルスでオリーブオイルは手仕事へと姿を変え、街の記憶の一部となりました。Nablus Soap Companyは、手から手へと受け継がれた知恵を日々の暮らしに届け、その物語を今につないでいます。",
+    "fi": "Nablusissa oliiviöljystä syntyi käsityöperinne, josta tuli osa kaupungin muistia. Nablus Soap Company tuo tarinan nykypäivään: kädestä käteen siirtynyttä tietoa osaksi jokapäiväistä elämää."
+  },
+  "The roots": {
+    "tr": "Kökler",
+    "ja": "ルーツ",
+    "fi": "Juuret"
+  },
+  "Knowledge carried by a family.": {
+    "tr": "Bir ailenin taşıdığı bilgi.",
+    "ja": "一族が受け継ぐ知恵。",
+    "fi": "Perheen kantama tietotaito."
+  },
+  "Old roots. A new chapter.": {
+    "tr": "Eski kökler. Yeni bir bölüm.",
+    "ja": "古くからのルーツに、新しい章。",
+    "fi": "Vanhat juuret. Uusi luku."
+  },
+  "In 1971, Mojtaba Adnan Tbeleh founded Nablus Soap Company. The company carried the family’s knowledge forward, developing its products while keeping its connection to the craft.": {
+    "tr": "1971'de Mojtaba Adnan Tbeleh, Nablus Soap Company'yi kurdu. Şirket, zanaatla bağını koruyarak ürünlerini geliştirdi ve ailenin bilgisini geleceğe taşıdı.",
+    "ja": "1971年、Mojtaba Adnan TbelehがNablus Soap Companyを設立しました。会社は手仕事とのつながりを保ちながら製品を発展させ、一族の知恵を受け継いできました。",
+    "fi": "Vuonna 1971 Mojtaba Adnan Tbeleh perusti Nablus Soap Companyn. Yritys vei perheen osaamista eteenpäin ja kehitti tuotteitaan säilyttäen yhteyden käsityöhön."
+  },
+  "A Palestinian craft. A shared human story.": {
+    "tr": "Bir Filistin zanaatı. Ortak bir insanlık hikâyesi.",
+    "ja": "パレスチナの手仕事、人類共通の物語。",
+    "fi": "Palestiinalainen käsityö. Yhteinen inhimillinen tarina."
+  },
+  "In 2024, the tradition of Nabulsi soap making in Palestine was inscribed on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity: a living craft passed on within families and communities.": {
+    "tr": "2024'te Filistin'de Nablus sabunu yapım geleneği, UNESCO İnsanlığın Somut Olmayan Kültürel Mirası Temsili Listesi'ne alındı: aileler ve topluluklar içinde aktarılan yaşayan bir zanaat.",
+    "ja": "2024年、パレスチナのナブルス石けん作りの伝統が、ユネスコの人類の無形文化遺産の代表的な一覧表に記載されました。家族や地域社会で受け継がれる、生きた手仕事です。",
+    "fi": "Vuonna 2024 palestiinalainen Nablusin saippuanvalmistusperinne kirjattiin Unescon ihmiskunnan aineettoman kulttuuriperinnön luetteloon: elävä käsityö, joka siirtyy perheissä ja yhteisöissä."
+  },
+  "Today": {
+    "tr": "Bugün",
+    "ja": "今日",
+    "fi": "Nykyään"
+  },
+  "The story continues. The next touch is yours.": {
+    "tr": "Hikâye devam ediyor. Sıradaki dokunuş sizin.",
+    "ja": "物語は続きます。次のひと工夫は、あなたから。",
+    "fi": "Tarina jatkuu. Seuraava kosketus on sinun."
+  },
+  "The company continues to present soap in different varieties and wrapping styles. Here, you can meet that craft in another way: explore the collection, then try making and wrapping your own bar in our virtual experience.": {
+    "tr": "Şirket, farklı çeşit ve ambalaj stilleriyle sabun sunmaya devam ediyor. Burada zanaatı farklı bir yoldan tanıyabilirsiniz: koleksiyonu keşfedin, ardından sanal deneyimimizde kendi sabununuzu yapıp sarın.",
+    "ja": "会社は今も、さまざまな種類と包装の石けんを届けています。ここでは別の方法で手仕事に出会えます。コレクションを見てから、バーチャル体験で自分の石けんを作り、包んでみましょう。",
+    "fi": "Yritys esittelee yhä erilaisia saippualajeja ja pakkaustyylejä. Täällä voit tutustua käsityöhön toisin: tutki valikoimaa ja kokeile sitten oman saippuan tekemistä ja pakkaamista virtuaalisessa kokemuksessamme."
+  },
+  "Traditional Soap": {
+    "tr": "Geleneksel Sabun",
+    "ja": "伝統の石けん",
+    "fi": "Perinteinen saippua"
+  },
+  "Arabisc Design Soap": {
+    "tr": "Arabesk Desenli Sabun",
+    "ja": "アラベスク柄の石けん",
+    "fi": "Arabeskikuvioitu saippua"
+  },
+  "Herbal & Ingredient Soap": {
+    "tr": "Bitki ve Malzeme Sabunları",
+    "ja": "ハーブ・素材の石けん",
+    "fi": "Yrtti- ja ainessaippuat"
+  },
+  "Toilet & Hotel Soap": {
+    "tr": "Konaklama ve Otel Sabunu",
+    "ja": "ホテル・ゲスト用石けん",
+    "fi": "Hotelli- ja vierassaippua"
+  },
+  "Liquid Soap": {
+    "tr": "Sıvı Sabun",
+    "ja": "液体石けん",
+    "fi": "Nestesaippua"
+  },
+  "Ghar Soap": {
+    "tr": "Defne Sabunu",
+    "ja": "ローレル石けん",
+    "fi": "Laakerisaippua"
+  },
+  "Ball Soap": {
+    "tr": "Küre Sabun",
+    "ja": "ボール型石けん",
+    "fi": "Pallosaippua"
+  },
+  "Fine Granules Soap": {
+    "tr": "İnce Sabun Tanecikleri",
+    "ja": "細粒石けん",
+    "fi": "Hienorakeinen saippua"
+  },
+  "Embroidery Boxes": {
+    "tr": "Nakışlı Kutular",
+    "ja": "刺繍のボックス",
+    "fi": "Kirjontarasiat"
+  },
+  "Private Labeling": {
+    "tr": "Özel Marka",
+    "ja": "プライベートブランド",
+    "fi": "Oma tuotemerkki",
+    "de": "Eigenmarkenfertigung",
+    "id": "Produksi merek pribadi"
+  },
+  "Soap Gifts": {
+    "tr": "Sabun Hediyeleri",
+    "ja": "石けんのギフト",
+    "fi": "Saippualahjat"
+  },
+  "Luxury Wrapped Soap": {
+    "tr": "Lüks Ambalajlı Sabun",
+    "ja": "高級包装の石けん",
+    "fi": "Ylellisesti pakattu saippua"
+  },
+  "Traditionally Wrapped Soap": {
+    "tr": "Geleneksel Ambalajlı Sabun",
+    "ja": "伝統の紙包装の石けん",
+    "fi": "Perinteiseen kääreeseen pakattu saippua"
+  },
+  "Carton Box Soap": {
+    "tr": "Karton Kutulu Sabun",
+    "ja": "紙箱入り石けん",
+    "fi": "Saippua kartonkirasiassa"
+  },
+  "Let the air do its work": {
+    "tr": "Hava işini yapsın",
+    "ja": "空気に任せましょう",
+    "fi": "Anna ilman tehdä työnsä"
+  },
+  "Your journey and choices, brought together in one design.": {
+    "tr": "Yolculuğunuz ve seçimleriniz tek tasarımda buluştu.",
+    "ja": "体験と選択を、ひとつの作品に。",
+    "fi": "Matkasi ja valintasi yhdessä mallissa."
+  },
+  "full circles": {
+    "tr": "tam daire",
+    "ja": "周",
+    "fi": "täyttä kierrosta"
+  },
+  "surface sections": {
+    "tr": "yüzey bölümü",
+    "ja": "表面の区画",
+    "fi": "pinnan osiota"
+  },
+  "target": {
+    "tr": "hedef",
+    "ja": "目標",
+    "fi": "tavoite",
+    "ar": "الهدف",
+    "nl": "doel",
+    "de": "Ziel",
+    "zh": "目标",
+    "ko": "목표",
+    "es": "objetivo",
+    "id": "target",
+    "ms": "sasaran"
+  },
+  "cuts": {
+    "tr": "kesimler",
+    "ja": "切り目",
+    "fi": "leikkaukset",
+    "ar": "قطع",
+    "nl": "sneden",
+    "de": "Schnitte",
+    "zh": "切割",
+    "ko": "절단",
+    "es": "cortes",
+    "id": "potongan",
+    "ms": "potongan"
+  },
+  "stamps": {
+    "tr": "damgalar",
+    "ja": "スタンプ",
+    "fi": "leimat",
+    "ar": "ختم",
+    "nl": "stempels",
+    "de": "Stempel",
+    "zh": "印章",
+    "ko": "도장",
+    "es": "sellos",
+    "id": "cap",
+    "ms": "cap"
+  },
+  "folds": {
+    "tr": "katlama",
+    "ja": "折り目",
+    "fi": "taitokset",
+    "ar": "طيّات",
+    "nl": "vouwen",
+    "de": "Faltungen",
+    "zh": "折叠",
+    "ko": "접기",
+    "es": "pliegues",
+    "id": "lipatan",
+    "ms": "lipatan"
+  },
+  "label placed": {
+    "tr": "etiket yerleştirildi",
+    "ja": "ラベル配置済み",
+    "fi": "etiketti asetettu"
+  },
+  "label pending": {
+    "tr": "etiket bekleniyor",
+    "ja": "ラベル待ち",
+    "fi": "etikettiä odotetaan",
+    "id": "label belum dipasang"
+  },
+  "A drop. A story.": {
+    "tr": "Bir damla. Bir hikâye.",
+    "ja": "一滴から、物語へ。",
+    "fi": "Pisara. Tarina."
+  },
+  "ONE DROP. ONE STORY.": {
+    "tr": "BİR DAMLA. BİR HİKÂYE.",
+    "ja": "一滴から、ひとつの物語。",
+    "fi": "YKSI PISARA. YKSI TARINA."
+  },
+  "A drop, a story.": {
+    "tr": "Bir damla, bir hikâye.",
+    "ja": "一滴から、物語へ。",
+    "fi": "Pisara, tarina."
+  },
+  "A place that gives the craft its identity": {
+    "tr": "Zanaata kimliğini veren bir yer",
+    "ja": "手仕事に個性を与える土地",
+    "fi": "Paikka, joka antaa käsityölle identiteetin"
+  },
+  "Nabulsi soap-making connects olive oil with the identity of Nablus. The company carries that connection into the way it presents its products and shares their story.": {
+    "tr": "Nablus sabunculuğu, zeytinyağını Nablus'un kimliğiyle birleştirir. Şirket bu bağı ürünlerini sunma ve hikâyelerini paylaşma biçiminde yaşatır.",
+    "ja": "ナブルスの石けん作りは、オリーブオイルと街のアイデンティティを結びつけます。会社は製品の紹介や物語を通して、そのつながりを伝えています。",
+    "fi": "Nablusin saippuanvalmistus yhdistää oliiviöljyn kaupungin identiteettiin. Yritys tuo tämän yhteyden tuotteidensa esittelyyn ja niiden tarinan kertomiseen."
+  },
+  "Olive oil at the heart of the story": {
+    "tr": "Hikâyenin kalbinde zeytinyağı",
+    "ja": "物語の中心にあるオリーブオイル",
+    "fi": "Oliiviöljy tarinan ytimessä"
+  },
+  "Olive oil is central to the company’s soap-making identity. It is also where our atelier begins: discover the ingredients, then explore how an idea takes shape in an educational simulation.": {
+    "tr": "Zeytinyağı şirketin sabunculuk kimliğinin merkezindedir. Atölyemiz de burada başlar: malzemeleri keşfedin, ardından eğitici simülasyonda bir fikrin nasıl şekillendiğini görün.",
+    "ja": "オリーブオイルは会社の石けん作りの中心です。私たちのアトリエもここから始まります。材料を知り、学習用の体験を通してアイデアが形になる過程を見てみましょう。",
+    "fi": "Oliiviöljy on yrityksen saippuaperinteen ytimessä. Siitä myös pajamme alkaa: tutustu aineksiin ja katso, miten idea saa muodon opetuksellisessa simulaatiossa."
+  },
+  "The same roots, new expressions": {
+    "tr": "Aynı kökler, yeni ifadeler",
+    "ja": "同じルーツから、新しい表現へ",
+    "fi": "Samat juuret, uusia ilmaisutapoja"
+  },
+  "The company’s range spans traditional and solid soaps, liquid soaps, and cosmetics. Product and packaging development creates new ways to respond to different customers and markets.": {
+    "tr": "Şirketin ürün yelpazesi geleneksel ve katı sabunları, sıvı sabunları ve kozmetikleri kapsar. Ürün ve ambalaj geliştirme, farklı müşterilere ve pazarlara yanıt vermenin yeni yollarını sunar.",
+    "ja": "会社の製品は伝統的な固形石けんから液体石けん、化粧品まで広がっています。製品や包装の開発により、さまざまなお客様や市場に応える方法を生み出しています。",
+    "fi": "Yrityksen valikoimaan kuuluu perinteisiä ja kiinteitä saippuoita, nestesaippuoita ja kosmetiikkaa. Tuotteiden ja pakkausten kehitys luo uusia tapoja vastata eri asiakkaiden ja markkinoiden tarpeisiin."
+  },
+  "The company traces the Tbeleh family’s soap-making knowledge back more than four centuries. Its account gives a special place to the skill of cutting soap, linking the family name with the traditional cutter, the “Tubeili”.": {
+    "tr": "Şirket, Tbeleh ailesinin sabunculuk bilgisini dört yüzyıldan daha eskiye dayandırır. Anlatısında sabun kesme becerisine özel bir yer verir ve aile adını geleneksel sabun kesicisi “Tubeili” ile ilişkilendirir.",
+    "ja": "会社によると、Tbeleh家の石けん作りの知恵は4世紀以上前にさかのぼります。特に切断の技を大切にし、一族の名を伝統の石けん切り職人「Tubeili」と結びつけて伝えています。",
+    "fi": "Yrityksen mukaan Tbelehin perheen saippuanvalmistustieto ulottuu yli neljän vuosisadan taakse. Kertomuksessa korostuu saippuan leikkaamisen taito ja yhteys perheen nimen sekä perinteisen leikkaajan, ”Tubeilin”, välillä."
+  },
+  "Company history is drawn from its website; the wider craft history from UNESCO. The family’s four-century heritage, as told by the company, is distinct from the company’s founding in 1971.": {
+    "tr": "Şirket tarihi kendi web sitesinden, zanaatın daha geniş tarihi ise UNESCO'dan alınmıştır. Şirketin anlattığı dört yüzyıllık aile mirası, şirketin 1971'de kurulmasından ayrıdır.",
+    "ja": "会社の歴史は公式サイト、手仕事全体の歴史はユネスコを出典としています。会社が伝える一族の約4世紀にわたる伝統と、1971年の会社設立は区別されています。",
+    "fi": "Yrityshistorian lähteenä on yrityksen verkkosivusto ja laajemman käsityöperinteen lähteenä Unesco. Yrityksen kertoma perheen neljän vuosisadan perinne on eri asia kuin yrityksen perustaminen vuonna 1971."
+  },
+  "The story does not end on this page. Choose your ingredients, explore the craft in our virtual soap factory, and add a detail that makes the next bar your own.": {
+    "tr": "Hikâye bu sayfada bitmiyor. Malzemelerinizi seçin, sanal sabun atölyemizde zanaatı keşfedin ve sıradaki sabunu size özel kılan bir ayrıntı ekleyin.",
+    "ja": "物語はこのページで終わりません。材料を選び、バーチャル石けん工房で手仕事を体験し、次の石けんにあなたらしい一工夫を添えましょう。",
+    "fi": "Tarina ei pääty tähän sivuun. Valitse ainekset, tutustu käsityöhön virtuaalisessa saippuapajassamme ja lisää yksityiskohta, joka tekee seuraavasta saippuasta omasi."
+  },
+  "Company history ↗": {
+    "tr": "Şirket tarihi ↗",
+    "ja": "会社の歴史 ↗",
+    "fi": "Yrityksen historia ↗"
+  },
+  "UNESCO: the soap-making tradition ↗": {
+    "tr": "UNESCO: sabunculuk geleneği ↗",
+    "ja": "ユネスコ：石けん作りの伝統 ↗",
+    "fi": "Unesco: saippuanvalmistusperinne ↗"
+  },
+  "03 / FAVORITE INGREDIENTS": {
+    "ar": "٠٣ / المكونات المفضلة",
+    "nl": "03 / FAVORIETE INGREDIËNTEN",
+    "de": "03 / LIEBLINGSZUTATEN",
+    "zh": "03 / 喜爱的原料",
+    "ko": "03 / 좋아하는 재료",
+    "es": "03 / INGREDIENTES FAVORITOS",
+    "id": "03 / BAHAN FAVORIT",
+    "ms": "03 / RAMUAN KEGEMARAN",
+    "tr": "03 / FAVORİ MALZEMELER",
+    "ja": "03 / お気に入りの原料",
+    "fi": "03 / SUOSIKKIAINESOSAT"
+  },
+  "NABLUS / PERSONAL GIFT": {
+    "ar": "نابلس / هدية بلمستك",
+    "nl": "NABLUS / PERSOONLIJK CADEAU",
+    "de": "NABLUS / PERSÖNLICHES GESCHENK",
+    "zh": "NABLUS / 专属礼物",
+    "ko": "NABLUS / 나만의 선물",
+    "es": "NABLUS / REGALO PERSONALIZADO",
+    "id": "NABLUS / HADIAH PERSONAL",
+    "ms": "NABLUS / HADIAH PERIBADI",
+    "tr": "NABLUS / KİŞİSEL HEDİYE",
+    "ja": "NABLUS / あなただけのギフト",
+    "fi": "NABLUS / HENKILÖKOHTAINEN LAHJA"
+  },
+  "These are company suggestions based on its website categories, not medical treatments or a guarantee of suitability. Check the product’s ingredients before choosing.": {
+    "ar": "هذه اقتراحات الشركة حسب تصنيف موقعها، وليست علاجات طبية أو ضماناً لملاءمة المنتج لبشرتك. راجع مكونات المنتج قبل اختياره.",
+    "nl": "Dit zijn suggesties van het bedrijf op basis van de categorieën op zijn website, geen medische behandelingen of garantie dat het product geschikt is. Controleer de ingrediënten voordat je kiest.",
+    "de": "Dies sind Vorschläge des Unternehmens anhand der Kategorien auf seiner Website, keine medizinischen Behandlungen oder Garantie für die Eignung. Prüfen Sie vor der Auswahl die Inhaltsstoffe.",
+    "zh": "这些是根据公司网站分类提供的建议，并非医疗方案，也不保证产品适合您的皮肤。选择前请查看产品成分。",
+    "ko": "회사 웹사이트 분류에 따른 제안이며 의학적 치료나 적합성을 보장하지 않습니다. 선택하기 전에 제품 성분을 확인하세요.",
+    "es": "Estas son sugerencias de la empresa basadas en las categorías de su sitio web, no tratamientos médicos ni una garantía de idoneidad. Consulta los ingredientes antes de elegir.",
+    "id": "Ini adalah saran perusahaan berdasarkan kategori di situs webnya, bukan pengobatan medis atau jaminan kesesuaian. Periksa bahan produk sebelum memilih.",
+    "ms": "Ini ialah cadangan syarikat berdasarkan kategori laman webnya, bukan rawatan perubatan atau jaminan kesesuaian. Semak ramuan produk sebelum memilih.",
+    "tr": "Bunlar şirketin web sitesi kategorilerine dayanan önerileridir; tıbbi tedavi veya uygunluk garantisi değildir. Seçmeden önce ürünün içeriklerini kontrol edin.",
+    "ja": "会社のウェブサイトの分類に基づく提案であり、医療的な治療や適合性の保証ではありません。選ぶ前に製品の成分をご確認ください。",
+    "fi": "Nämä ovat yrityksen verkkosivujen luokitukseen perustuvia ehdotuksia, eivät lääketieteellisiä hoitoja tai takuu sopivuudesta. Tarkista tuotteen ainesosat ennen valintaa."
+  },
+  "Make Your Soap": {
+    "ar": "اصنع صابونتك",
+    "nl": "Maak je eigen zeep",
+    "de": "Gestalte deine eigene Seife",
+    "zh": "制作专属香皂",
+    "ko": "나만의 비누 만들기",
+    "es": "Crea tu propio jabón",
+    "id": "Buat Sabunmu Sendiri",
+    "ms": "Cipta Sabun Anda Sendiri",
+    "tr": "Kendi Sabununu Yap",
+    "ja": "自分だけの石けんを作る",
+    "fi": "Luo oma saippuasi"
+  },
+  "Digital gift design": {
+    "ar": "تصميم هدية رقمي",
+    "nl": "Digitaal cadeauontwerp",
+    "de": "Digitaler Geschenkentwurf",
+    "zh": "数字礼物设计",
+    "ko": "디지털 선물 디자인",
+    "es": "Diseño digital de regalo",
+    "id": "Desain hadiah digital",
+    "ms": "Reka bentuk hadiah digital",
+    "tr": "Dijital hediye tasarımı",
+    "ja": "デジタルギフトデザイン",
+    "fi": "Digitaalinen lahjasuunnitelma"
+  },
+  "Not a manufacturing formula": {
+    "ar": "ليس وصفة تصنيع",
+    "nl": "Geen productieformule",
+    "de": "Keine Herstellungsrezeptur",
+    "zh": "并非生产配方",
+    "ko": "제조법이 아닙니다",
+    "es": "No es una fórmula de fabricación",
+    "id": "Bukan formula produksi",
+    "ms": "Bukan formula pembuatan",
+    "tr": "Üretim formülü değildir",
+    "ja": "製造用の配合ではありません",
+    "fi": "Ei valmistusohje"
+  },
+  "Digital concept · Not a manufacturing recipe": {
+    "ar": "تصور رقمي · ليس وصفة تصنيع",
+    "nl": "Digitaal concept · Geen productierecept",
+    "de": "Digitaler Entwurf · Keine Herstellungsrezeptur",
+    "zh": "数字概念 · 并非生产配方",
+    "ko": "디지털 콘셉트 · 제조법이 아닙니다",
+    "es": "Concepto digital · No es una receta de fabricación",
+    "id": "Konsep digital · Bukan resep produksi",
+    "ms": "Konsep digital · Bukan resipi pembuatan",
+    "tr": "Dijital konsept · Üretim tarifi değildir",
+    "ja": "デジタルコンセプト · 製造レシピではありません",
+    "fi": "Digitaalinen luonnos · Ei valmistusohje"
+  },
+  "NABLUS / MADE BY YOU": {
+    "ar": "نابلس / صنع بيديك",
+    "nl": "NABLUS / DOOR JOU GEMAAKT",
+    "de": "NABLUS / VON DIR GESTALTET",
+    "zh": "NABLUS / 由你创作",
+    "ko": "NABLUS / 나만의 작품",
+    "es": "NABLUS / HECHO POR TI",
+    "id": "NABLUS / BUATANMU",
+    "ms": "NABLUS / HASIL CIPTAAN ANDA",
+    "tr": "NABLUS / SENİN ESERİN",
+    "ja": "NABLUS / あなたの作品",
+    "fi": "NABLUS / SINUN LUOMUKSESI"
+  },
+  "Seven stages completed / Educational digital creation / Not a manufacturing formula": {
+    "ar": "سبع مراحل مكتملة / تصميم رقمي تعليمي / ليس وصفة تصنيع",
+    "nl": "Zeven fasen voltooid / Educatief digitaal ontwerp / Geen productieformule",
+    "de": "Sieben Phasen abgeschlossen / Digitaler Lernentwurf / Keine Herstellungsrezeptur",
+    "zh": "七个阶段已完成 / 教育性数字作品 / 并非生产配方",
+    "ko": "7단계 완료 / 교육용 디지털 작품 / 제조법이 아닙니다",
+    "es": "Siete etapas completadas / Creación digital educativa / No es una fórmula de fabricación",
+    "id": "Tujuh tahap selesai / Karya digital edukatif / Bukan formula produksi",
+    "ms": "Tujuh peringkat selesai / Ciptaan digital pendidikan / Bukan formula pembuatan",
+    "tr": "Yedi aşama tamamlandı / Eğitici dijital tasarım / Üretim formülü değildir",
+    "ja": "7段階完了 / 学習用デジタル作品 / 製造用の配合ではありません",
+    "fi": "Seitsemän vaihetta valmis / Opetuksellinen digitaalinen luomus / Ei valmistusohje"
+  },
+  "NABLUS ATELIER / 0": {
+    "tr": "NABLUS ATÖLYESİ / 0",
+    "ja": "NABLUS 石けん工房 / 0",
+    "fi": "NABLUS-SAIPPUAPAJA / 0",
+    "ar": "مصبنة نابلس / 0",
+    "nl": "NABLUS ZEEPATELIER / 0",
+    "de": "NABLUS SEIFENWERKSTATT / 0",
+    "zh": "NABLUS 香皂工坊 / 0",
+    "ko": "NABLUS 비누 공방 / 0",
+    "es": "TALLER NABLUS / 0",
+    "id": "BENGKEL SABUN NABLUS / 0",
+    "ms": "BENGKEL SABUN NABLUS / 0"
+  },
+  "Create Your Own Soap ←": {
+    "tr": "Kendi Sabununu Yap →",
+    "ja": "自分だけの石けんを作る →",
+    "fi": "Luo oma saippuasi →",
+    "ar": "اصنع صابونتك ←",
+    "nl": "Maak je eigen zeep →",
+    "de": "Gestalte deine eigene Seife →",
+    "zh": "制作专属香皂 →",
+    "ko": "나만의 비누 만들기 →",
+    "es": "Crea tu propio jabón →",
+    "id": "Buat Sabunmu Sendiri →",
+    "ms": "Cipta Sabun Anda Sendiri →"
+  },
+  "Connection unavailable. Check your connection and try again.": {
+    "ar": "الاتصال غير متاح. تحقق من اتصالك وحاول مجدداً.",
+    "nl": "Geen verbinding. Controleer je verbinding en probeer het opnieuw.",
+    "de": "Keine Verbindung. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "zh": "无法连接。请检查网络连接后重试。",
+    "ko": "연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
+    "es": "No hay conexión. Revisa tu conexión e inténtalo de nuevo.",
+    "id": "Koneksi tidak tersedia. Periksa koneksi dan coba lagi.",
+    "ms": "Sambungan tidak tersedia. Semak sambungan dan cuba lagi.",
+    "tr": "Bağlantı yok. Bağlantınızı kontrol edip yeniden deneyin.",
+    "ja": "接続できません。接続を確認して、もう一度お試しください。",
+    "fi": "Yhteyttä ei ole. Tarkista yhteys ja yritä uudelleen."
+  },
+  "The request timed out. Please try again.": {
+    "ar": "انتهت مهلة الطلب. حاول مجدداً.",
+    "nl": "Het verzoek duurde te lang. Probeer het opnieuw.",
+    "de": "Die Anfrage hat zu lange gedauert. Versuchen Sie es erneut.",
+    "zh": "请求超时。请重试。",
+    "ko": "요청 시간이 초과되었습니다. 다시 시도하세요.",
+    "es": "La solicitud tardó demasiado. Inténtalo de nuevo.",
+    "id": "Waktu permintaan habis. Silakan coba lagi.",
+    "ms": "Permintaan tamat masa. Sila cuba lagi.",
+    "tr": "İsteğin süresi doldu. Lütfen yeniden deneyin.",
+    "ja": "リクエストがタイムアウトしました。もう一度お試しください。",
+    "fi": "Pyyntö aikakatkaistiin. Yritä uudelleen."
+  },
+  "AI MODEL DESIGN": {
+    "nl": "ONTWERP MET EEN AI-MODEL"
+  },
+  "CATALOG MATCHING": {
+    "nl": "MATCHEN MET DE COLLECTIE"
+  },
+  "NABLUS / COMPANY": {
+    "es": "NABLUS / LA EMPRESA"
+  },
+  "NABLUS COLLECTION": {
+    "nl": "NABLUS-COLLECTIE",
+    "id": "KOLEKSI NABLUS",
+    "ms": "KOLEKSI NABLUS"
+  },
+  "THE NABLUS COLLECTION": {
+    "ms": "KOLEKSI NABLUS"
+  },
+  "05 / THE CURE": {
+    "ms": "05 / PENGERINGAN",
+    "ar": "٠٥ / التجفيف",
+    "nl": "05 / HET UITHARDEN",
+    "de": "05 / DIE TROCKNUNG",
+    "zh": "05 / 晾干",
+    "ko": "05 / 건조",
+    "es": "05 / EL SECADO",
+    "id": "05 / PENGERINGAN",
+    "tr": "05 / KURUTMA",
+    "ja": "05 / 乾燥",
+    "fi": "05 / KUIVATUS"
+  },
+  "STYLE PREVIEW": {
+    "ja": "スタイルのプレビュー"
+  },
+  "Export CSV": {
+    "fi": "Vie CSV"
+  },
+  "Server offline": {
+    "nl": "Server niet verbonden",
+    "de": "Server nicht verbunden",
+    "id": "Server tidak terhubung",
+    "ms": "Pelayan luar talian"
+  },
+  "This is the company’s classification, not a medical treatment or guarantee of suitability. These sources do not establish medical benefits or provide full ingredient lists.": {
+    "ar": "هذا تصنيف الشركة، وليس علاجاً طبياً أو ضماناً لملاءمة المنتج. لا تثبت هذه المصادر فوائد طبية ولا توفر قوائم مكونات كاملة.",
+    "nl": "Dit is de indeling van het bedrijf, geen medische behandeling of garantie dat het product geschikt is. Deze bronnen onderbouwen geen medische voordelen en bevatten geen volledige ingrediëntenlijsten.",
+    "de": "Dies ist die Einteilung des Unternehmens, keine medizinische Behandlung oder Garantie für die Eignung. Diese Quellen belegen keine medizinischen Vorteile und enthalten keine vollständigen Inhaltsstofflisten.",
+    "zh": "这是公司的产品分类，并非医疗方案，也不保证适用性。这些来源没有证实医疗功效，也未提供完整的成分表。",
+    "ko": "회사의 분류이며 의학적 치료나 적합성을 보장하지 않습니다. 이 자료는 의학적 효능을 입증하거나 전체 성분 목록을 제공하지 않습니다.",
+    "es": "Esta es la clasificación de la empresa, no un tratamiento médico ni una garantía de idoneidad. Estas fuentes no demuestran beneficios médicos ni ofrecen listas completas de ingredientes.",
+    "id": "Ini adalah klasifikasi perusahaan, bukan pengobatan medis atau jaminan kesesuaian. Sumber-sumber ini tidak membuktikan manfaat medis atau menyediakan daftar bahan lengkap.",
+    "ms": "Ini ialah pengelasan syarikat, bukan rawatan perubatan atau jaminan kesesuaian. Sumber ini tidak membuktikan manfaat perubatan atau menyediakan senarai ramuan lengkap.",
+    "tr": "Bu, şirketin sınıflandırmasıdır; tıbbi tedavi veya uygunluk garantisi değildir. Bu kaynaklar tıbbi faydaları kanıtlamaz ve tam içerik listeleri sağlamaz.",
+    "ja": "会社による分類であり、医療的な治療や適合性の保証ではありません。これらの情報源は医学的な効能を立証するものではなく、全成分の一覧も提供していません。",
+    "fi": "Tämä on yrityksen luokitus, ei lääketieteellinen hoito tai takuu sopivuudesta. Nämä lähteet eivät osoita lääketieteellisiä hyötyjä eivätkä sisällä täydellisiä ainesosaluetteloita."
+  },
+  "Our products": {
+    "id": "Produk kami"
+  },
+  "Product review": {
+    "id": "Ulasan produk"
+  },
+  "Project setup": {
+    "id": "Pengaturan proyek"
+  },
+  "QR opens": {
+    "id": "Pembukaan melalui QR"
+  },
+  "Redeemed rewards": {
+    "id": "Hadiah yang ditukarkan"
+  },
+  "Refresh requests": {
+    "id": "Muat ulang permohonan"
+  },
+  "Report target:": {
+    "id": "Target laporan:"
+  },
+  "Donkey Milk": {
+    "fi": "Aasinmaito"
+  },
+  "craft pts": {
+    "fi": "taitop."
+  },
+  "empty": {
+    "ar": "فارغ",
+    "nl": "leeg",
+    "de": "leer",
+    "zh": "空",
+    "ko": "비어 있음",
+    "es": "vacío",
+    "id": "kosong",
+    "ms": "kosong",
+    "tr": "boş",
+    "ja": "空",
+    "fi": "tyhjä"
+  },
+  "filled": {
+    "ar": "ممتلئ",
+    "nl": "gevuld",
+    "de": "gefüllt",
+    "zh": "已填充",
+    "ko": "채워짐",
+    "es": "lleno",
+    "id": "terisi",
+    "ms": "diisi",
+    "tr": "dolu",
+    "ja": "充填済み",
+    "fi": "täytetty"
+  },
+  "still": {
+    "ar": "ساكن",
+    "nl": "stilstaand",
+    "de": "unbewegt",
+    "zh": "静止",
+    "ko": "정지",
+    "es": "estático",
+    "id": "diam",
+    "ms": "pegun",
+    "tr": "hareketsiz",
+    "ja": "静止",
+    "fi": "liikkumaton"
+  },
+  "transactions": {
+    "ar": "عملية",
+    "nl": "transacties",
+    "de": "Transaktionen",
+    "zh": "交易",
+    "ko": "거래",
+    "es": "transacciones",
+    "id": "transaksi",
+    "ms": "transaksi",
+    "tr": "işlemler",
+    "ja": "取引",
+    "fi": "tapahtumat"
+  },
+  "Figs": {
+    "nl": "Vijgen",
+    "id": "Buah tin"
+  },
+  "fig": {
+    "nl": "Vijg",
+    "id": "Tin"
+  },
+  "date": {
+    "id": "Kurma"
+  },
+  "ROOTED IN": {
+    "id": "BERAKAR PADA"
+  },
+  "EDUCATIONAL TIME-LAPSE": {
+    "fi": "OPETUKSELLINEN AIKAVIIVEKUVAUS"
+  },
+  "DIGITAL GIFT DESIGN · NOT A MANUFACTURING FORMULA OR AN ORDER": {
+    "fi": "DIGITAALINEN LAHJASUUNNITELMA · EI VALMISTUSOHJE EIKÄ TILAUS"
+  },
+  ". You may choose up to three for the game. A listing does not confirm stock or medical suitability. Full ingredient lists, prices and scent strength are unavailable; recommendations use your preferences and variety names only.": {
+    "ar": ". يمكنك اختيار ما يصل إلى ثلاثة أصناف للعبة. إدراج المنتج لا يؤكد توفره أو ملاءمته طبياً. لا تتوفر قوائم المكونات الكاملة أو الأسعار أو قوة الرائحة؛ تعتمد الترشيحات على تفضيلاتك وأسماء الأصناف فقط."
+  },
+  "Available catalog varieties": {
+    "ja": "カタログに掲載されている種類"
+  },
+  "Rewards are {1}. When enabled, saving a soap or gift earns {3} points once; a review earns {5} points once per product. A prototype reward costs {7} points. The demonstration code requires company approval; it is not a confirmed commercial discount. Saving the same design again does not repeat the award.": {
+    "ko": "리워드는 {1} 상태입니다. 활성화된 경우 비누나 선물을 저장하면 한 번만 {3}포인트를 받으며, 제품 리뷰는 제품당 한 번만 {5}포인트를 받습니다. 시연용 리워드를 교환하려면 {7}포인트가 필요합니다. 시연 코드는 회사 승인이 필요하며 확정된 상업적 할인이 아닙니다. 같은 디자인을 다시 저장해도 포인트가 다시 지급되지 않습니다."
+  }
+}

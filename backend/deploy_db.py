@@ -8,7 +8,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 from . import store
 
-TABLES=('config','visitors','designs','reviews','events','sessions','ai_runs','reward_ledger','audit')
+TABLES=('config','visitors','designs','reviews','events','sessions','ai_runs','reward_ledger','audit','world_directory','distribution_requests','world_migrations')
 
 def backup(source,directory):
     source=Path(source).resolve()
@@ -37,10 +37,15 @@ def migrate(source,url):
         try:
             target.execute('BEGIN IMMEDIATE')
             for table in TABLES[1:]:
+                if table in ('world_directory','world_migrations'):continue  # Seeded directory and migration markers.
                 if target.execute(f'SELECT count(*) FROM {table}').fetchone()[0]:raise ValueError('Target contains application data; import refused. Use an empty database.')
             seed=json.loads((Path(__file__).parent/'seed.json').read_text(encoding='utf-8-sig'))
             if json.loads(target.execute('SELECT value FROM config WHERE id=1').fetchone()[0])!=seed:raise ValueError('Target has customized settings; import refused.')
+            from .world import DEFAULTS
+            if json.loads(target.execute('SELECT value FROM world_directory WHERE id=1').fetchone()[0])!=DEFAULTS:raise ValueError('Target has a customized world directory; import refused.')
             target.execute('DELETE FROM config')
+            if 'world_directory' in rows:target.execute('DELETE FROM world_directory')
+            target.execute('DELETE FROM world_migrations')  # Import markers, or migrate a genuinely old directory afterward.
             for table,items in rows.items():
                 # Both table and column identifiers are checked against the deployed schema.
                 expected={r['column_name'] for r in target.execute('SELECT column_name FROM information_schema.columns WHERE table_schema=current_schema() AND table_name=?',(table,))}

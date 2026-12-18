@@ -46,12 +46,18 @@ def initialize():
         CREATE TABLE IF NOT EXISTS ai_runs (id TEXT PRIMARY KEY, kind TEXT NOT NULL, mode TEXT NOT NULL, created REAL NOT NULL);
         CREATE TABLE IF NOT EXISTS reward_ledger (id TEXT PRIMARY KEY, visitor TEXT NOT NULL, source TEXT NOT NULL, reference TEXT NOT NULL, delta INTEGER NOT NULL, created REAL NOT NULL, UNIQUE(visitor,source,reference));
         CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY, action TEXT NOT NULL, created REAL NOT NULL);
+        CREATE INDEX IF NOT EXISTS events_report_date ON events(created);
+        CREATE INDEX IF NOT EXISTS designs_report_date ON designs(created);
+        CREATE INDEX IF NOT EXISTS reviews_report_date ON reviews(created);
+        CREATE INDEX IF NOT EXISTS rewards_report_date ON reward_ledger(created);
         ''')
         seed = json.loads((Path(__file__).parent / 'seed.json').read_text(encoding='utf-8-sig'))
         con.execute('INSERT OR IGNORE INTO config VALUES (1, ?)', (json.dumps(seed, ensure_ascii=False),))
         # Carry existing balances forward once, without inventing historical earnings or spend.
         for row in con.execute('SELECT token,points FROM visitors v WHERE NOT EXISTS (SELECT 1 FROM reward_ledger r WHERE r.visitor=v.token)').fetchall():
             con.execute('INSERT OR IGNORE INTO reward_ledger VALUES(?,?,?,?,?,?)',(secrets.token_hex(12),row['token'],'opening_balance','v1',row['points'],time.time()))
+    from .world import initialize as initialize_world
+    initialize_world()
 
 def config():
     with db() as con:

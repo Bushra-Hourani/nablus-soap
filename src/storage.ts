@@ -32,7 +32,8 @@ export async function request(path: string, body?: unknown, token?: string, meth
   try {
     const response = await fetch(`${API}${path}`, {
       method: method || (body === undefined ? 'GET' : 'POST'),
-      headers: {'Content-Type': 'application/json', ...(token ? {Authorization: `Bearer ${token}`} : {})},
+      headers: {'Content-Type': 'application/json', ...(token && token!=='@cookie' ? {Authorization: `Bearer ${token}`} : {})},
+      ...(path.startsWith('/api/admin/') ? {credentials:'include' as const} : {}),
       ...(body === undefined ? {} : {body: JSON.stringify(body)}),
       signal: controller.signal,
       ...(keepalive ? {keepalive:true} : {}),
@@ -43,5 +44,11 @@ export async function request(path: string, body?: unknown, token?: string, meth
       throw new Error(detail);
     }
     return await response.json();
+  } catch(error) {
+    // Stable public messages have bundled translations. Preserve server details
+    // and status semantics used by session recovery and admin authentication.
+    if(error instanceof TypeError)throw new Error('Connection unavailable. Check your connection and try again.');
+    if(error instanceof Error&&error.name==='AbortError')throw new Error('The request timed out. Please try again.');
+    throw error;
   } finally { clearTimeout(timeout); }
 }

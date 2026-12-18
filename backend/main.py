@@ -2,11 +2,12 @@ from __future__ import annotations
 import json
 import os
 import secrets
+import hashlib
 import time
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 from typing import Literal, Annotated
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, ConfigDict, model_validator
 from . import store, soap_rag
@@ -17,7 +18,7 @@ validate_production()
 store.initialize()
 app = FastAPI(title='Nablus Soap Studio API', version='1.0.0')
 origins = [o.strip() for o in os.getenv('ALLOWED_ORIGINS', '' if production() else 'http://localhost:8081,http://localhost:8082').split(',') if o.strip()]
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False, allow_methods=['GET','POST','PUT','PATCH'], allow_headers=['Content-Type','Authorization'])
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, allow_methods=['GET','POST','PUT','PATCH'], allow_headers=['Content-Type','Authorization'])
 agent = SoapAgent()
 login_attempts = defaultdict(deque)
 ai_attempts = defaultdict(deque)
@@ -32,13 +33,38 @@ def visitor(authorization: str | None = Header(default=None)):
         if not con.execute('SELECT 1 FROM visitors WHERE token=?', (token,)).fetchone(): raise HTTPException(401, 'Visitor session expired')
     return token
 
-def admin(authorization: str | None = Header(default=None)):
-    token = bearer(authorization)
+def trusted_origin(request: Request):
+    origin=request.headers.get('origin')
+    if origin and origin not in origins and origin.rstrip('/')!=str(request.base_url).rstrip('/'):
+        raise HTTPException(403, 'This website is not authorized for company access')
+
+def admin(request: Request, authorization: str | None = Header(default=None)):
+    raw=bearer(authorization) if authorization else request.cookies.get('nablus_admin')
+    if not raw: raise HTTPException(401,'Authentication required')
+    if not authorization and request.method not in ('GET','HEAD','OPTIONS'): trusted_origin(request)
+    token=hashlib.sha256(raw.encode()).hexdigest()
     with store.db() as con:
-        if not con.execute('SELECT 1 FROM sessions WHERE token=? AND expires>?', (token,time.time())).fetchone(): raise HTTPException(401, 'Admin session expired')
+        if not con.execute('SELECT 1 FROM sessions WHERE token=? AND expires>?', (token,time.time())).fetchone():
+            # Retain already-issued eight-hour bearer sessions until their original expiry.
+            if authorization and con.execute('SELECT 1 FROM sessions WHERE token=? AND expires>?',(raw,time.time())).fetchone(): return raw
+            raise HTTPException(401, 'Admin session expired')
     return token
 
+from .world import router as world_router
+app.include_router(world_router(admin,visitor))
+from .admin_bi import router as bi_router
+app.include_router(bi_router(admin,agent))
+
+@app.middleware('http')
+async def private_company_responses(request: Request, call_next):
+    response=await call_next(request)
+    if request.url.path.startswith('/api/admin/'):
+        response.headers['Cache-Control']='no-store'
+        response.headers['X-Content-Type-Options']='nosniff'
+    return response
+
 class Product(BaseModel):
+    model_config = ConfigDict(extra='allow')
     id: str = Field(pattern=r'^[a-z0-9-]{1,60}$')
     ar: str = Field(min_length=1,max_length=100)
     en: str = Field(min_length=1,max_length=100)
@@ -48,7 +74,39 @@ class Product(BaseModel):
     featured: bool = False
     description: str = Field(default='',max_length=2000)
     order: int = Field(default=0,ge=0,le=10000)
+    imageUrl: str = Field(default='',max_length=2000)
+    imageKind: Literal['official','concept']='concept'
+    translations: dict[str,dict[str,str]] = Field(default_factory=dict,max_length=12)
+    @model_validator(mode='after')
+    def content_valid(self):
+        if self.imageUrl:
+            from urllib.parse import urlsplit
+            from ipaddress import ip_address
+            url=urlsplit(self.imageUrl)
+            if url.scheme!='https' or not url.netloc or url.username or url.password: raise ValueError('Use a stable HTTPS image URL')
+            host=url.hostname or ''
+            try: private=not ip_address(host).is_global
+            except ValueError: private='.' not in host or host.endswith(('.local','.localhost','.internal'))
+            if private: raise ValueError('Use a public image URL')
+        from .admin_bi import LANGUAGES
+        if any(lang not in LANGUAGES or any(k not in ('name','description') or len(v)>2000 for k,v in content.items()) for lang,content in self.translations.items()): raise ValueError('Check product translations')
+        return self
 class Settings(BaseModel):
+    model_config = ConfigDict(extra='allow')
+    publicSiteUrl: str = Field(default='https://nablus-soap.onrender.com',max_length=2000)
+    contentTranslations: dict[str,dict[str,str]] = Field(default_factory=dict,max_length=12)
+    @model_validator(mode='after')
+    def content_valid(self):
+        from urllib.parse import urlsplit
+        from ipaddress import ip_address
+        from .admin_bi import LANGUAGES
+        url=urlsplit(self.publicSiteUrl)
+        host=url.hostname or ''
+        try: private=not ip_address(host).is_global
+        except ValueError: private=host in ('localhost','localhost.localdomain') or '.' not in host or host.endswith(('.local','.localhost','.internal'))
+        if url.scheme!='https' or not host or private or url.username or url.password or url.query or url.fragment: raise ValueError('Use a public HTTPS website URL')
+        if any(lang not in LANGUAGES or any(k not in ('title','body','storyHeadline','storyLead','storyMission') or len(v)>2000 for k,v in content.items()) for lang,content in self.contentTranslations.items()): raise ValueError('Check content translations')
+        return self
     storyVideoUrl: str = Field(default='', max_length=2000)
     storyHeadlineAr: str = Field(default=store.EXPERIENCE_DEFAULTS['storyHeadlineAr'], max_length=2000)
     storyHeadlineEn: str = Field(default=store.EXPERIENCE_DEFAULTS['storyHeadlineEn'], max_length=2000)
@@ -91,6 +149,7 @@ class Configuration(BaseModel):
     campaigns: list[Campaign] = Field(max_length=100)
 class Login(BaseModel):
     password: str = Field(min_length=1,max_length=250)
+    remember: bool = False
 class Consent(BaseModel):
     consent: bool
 class GiftDetails(BaseModel):
@@ -140,7 +199,8 @@ class Review(BaseModel):
     text: str = Field(min_length=3,max_length=2000)
 class Event(BaseModel):
     id: str = Field(pattern=r'^[a-zA-Z0-9-]{1,80}$')
-    type: Literal['qr_scanned','game_started','stage_completed','design_shared','recommendation_clicked','story_viewed','game_level_completed','game_won','soap_selected','ingredient_collected','game_completed','game_abandoned','game_resumed','game_retry','packaging_selected','stamp_selected','reward_earned']
+    type: Literal['qr_scanned','game_started','stage_completed','design_shared','recommendation_clicked','story_viewed','game_level_completed','game_won','soap_selected','ingredient_collected','game_completed','game_abandoned','game_resumed','game_retry','packaging_selected','stamp_selected','reward_earned','market_viewed']
+    country: str | None = Field(default=None,pattern=r'^[A-Z]{2}$')
     productId: str | None = Field(default=None,max_length=60)
     campaign: str | None = Field(default=None,max_length=60)
     stage: int | None = Field(default=None,ge=0,le=6)
@@ -163,7 +223,7 @@ class AssistantTurn(BaseModel):
     text: str = Field(min_length=1,max_length=1200)
 class AssistantRequest(BaseModel):
     message: str = Field(min_length=1,max_length=1200)
-    language: Literal['ar','en','nl','de','zh','ko','es','id','ms'] = 'ar'
+    language: Literal['ar','en','nl','de','zh','ko','es','id','ms','tr','ja','fi'] = 'ar'
     selected_ingredients: list[str] = Field(default_factory=list,max_length=3)
     generate: bool = True
     use_cache: bool = True
@@ -202,6 +262,9 @@ def consent(data: Consent, token: str = Depends(visitor)):
 def events(data: Event, token: str = Depends(visitor)):
     if not store.visitor_state(token)['consent']: raise HTTPException(403,'Analytics consent is required')
     cfg=store.config()
+    if data.type=='market_viewed':
+        from .world import directory
+        if not data.country or not any(c['code']==data.country and c['active'] for c in directory()['countries']): raise HTTPException(400,'Choose an available country')
     known={p['id'] for p in store.catalog()}
     if data.varietyIds is not None and (len(set(data.varietyIds))!=len(data.varietyIds) or any(i not in known for i in data.varietyIds)): raise HTTPException(400,'Choose available distinct soap varieties')
     if data.ingredients and len(data.ingredients)>3 and not data.gameId: raise HTTPException(400,'Extra base ingredient is only available for factory games')
@@ -261,24 +324,37 @@ def redeem(token: str = Depends(visitor)):
         store.record_reward(con,token,'redemption','reward',-settings['rewardCost'])
     return {'code':settings['rewardLabel'],'prototype_reward':True,**store.visitor_state(token)}
 @app.post('/api/admin/login')
-def login(data: Login, request: Request):
+def login(data: Login, request: Request, response: Response):
+    trusted_origin(request)
     key=request.client.host if request.client else 'local'
     attempts=login_attempts[key]
     while attempts and attempts[0]<time.time()-300: attempts.popleft()
     if len(attempts)>=8: raise HTTPException(429,'Try again in five minutes')
     password=os.getenv('ADMIN_PASSWORD','')
-    if len(password)<12: raise HTTPException(503,'Set ADMIN_PASSWORD to at least 12 characters on the server')
+    if len(password)<12: raise HTTPException(503,'Company access is temporarily unavailable. Contact your administrator.')
     attempts.append(time.time())
     if not secrets.compare_digest(data.password.encode(),password.encode()): raise HTTPException(401,'Incorrect password')
     token=secrets.token_urlsafe(40)
+    duration=24*3600 if data.remember else 8*3600
+    expires=time.time()+duration
     with store.db() as con:
         con.execute('DELETE FROM sessions WHERE expires<?',(time.time(),))
-        con.execute('INSERT INTO sessions VALUES(?,?)',(token,time.time()+8*3600))
+        con.execute('INSERT INTO sessions VALUES(?,?)',(hashlib.sha256(token.encode()).hexdigest(),expires))
     attempts.clear()
-    return {'token':token}
+    if data.remember:
+        response.set_cookie('nablus_admin',token,httponly=True,secure=production() or request.url.scheme=='https',samesite='lax',path='/api/admin',max_age=duration)
+    else: response.delete_cookie('nablus_admin',path='/api/admin')
+    response.headers['Cache-Control']='no-store'
+    return {'token':token,'expiresAt':expires,'remembered':data.remember}
+@app.get('/api/admin/session')
+def admin_session(response: Response, token: str = Depends(admin)):
+    response.headers['Cache-Control']='no-store'
+    with store.db() as con: expires=con.execute('SELECT expires FROM sessions WHERE token=?',(token,)).fetchone()['expires']
+    return {'authenticated':True,'expiresAt':expires}
 @app.post('/api/admin/logout')
-def logout(token: str = Depends(admin)):
+def logout(response: Response, token: str = Depends(admin)):
     with store.db() as con: con.execute('DELETE FROM sessions WHERE token=?',(token,))
+    response.delete_cookie('nablus_admin',path='/api/admin')
     return {'ok':True}
 @app.get('/api/admin/overview')
 def overview(token: str = Depends(admin)):

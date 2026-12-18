@@ -1,0 +1,14 @@
+{
+ "ar":{"name":"العربية","label":"عربي","locale":"ar-PS","direction":"rtl"},
+ "en":{"name":"English","label":"EN","locale":"en-GB","direction":"ltr"},
+ "nl":{"name":"Nederlands","label":"NL","locale":"nl-NL","direction":"ltr"},
+ "de":{"name":"Deutsch","label":"DE","locale":"de-DE","direction":"ltr"},
+ "zh":{"name":"中文","label":"中文","locale":"zh-CN","direction":"ltr"},
+ "ko":{"name":"한국어","label":"KO","locale":"ko-KR","direction":"ltr"},
+ "es":{"name":"Español","label":"ES","locale":"es-ES","direction":"ltr"},
+ "id":{"name":"Bahasa Indonesia","label":"ID","locale":"id-ID","direction":"ltr"},
+ "ms":{"name":"Bahasa Melayu","label":"MS","locale":"ms-MY","direction":"ltr"},
+ "tr":{"name":"Türkçe","label":"Türkçe","locale":"tr-TR","direction":"ltr"},
+ "ja":{"name":"日本語","label":"日本語","locale":"ja-JP","direction":"ltr"},
+ "fi":{"name":"Suomi","label":"Suomi","locale":"fi-FI","direction":"ltr"}
+}

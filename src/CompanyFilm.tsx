@@ -1,5 +1,5 @@
 ﻿import React,{useEffect,useState} from 'react';
-import {ActivityIndicator,Image,Pressable,StyleSheet,Text,View} from 'react-native';
+import {ActivityIndicator,Image,Pressable,StyleSheet,Text,View} from './localizedNative';
 import {useVideoPlayer,VideoView} from 'expo-video';
 import {C,Icon} from './ui';
 import {photos} from './catalog';

@@ -11,6 +11,7 @@ WORKDIR /app
 COPY backend/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home --uid 10001 soap
 COPY --chown=soap:soap backend ./backend
+COPY --chown=soap:soap shared ./shared
 COPY --from=frontend --chown=soap:soap /app/dist ./dist
 USER soap
 EXPOSE 10000

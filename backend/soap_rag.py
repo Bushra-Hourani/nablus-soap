@@ -7,6 +7,8 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from . import store
+from . import skincare,locale_concepts
+from .localization import translate,FOREIGN_LANGUAGES
 
 @dataclass(frozen=True)
 class Passage:
@@ -118,14 +120,22 @@ def concepts(value):
             parts=[token_base(w) for w in re.findall(r'[^\W_]+',normalize(alias),flags=re.UNICODE)]
             if parts and any(words[i:i+len(parts)]==parts for i in range(len(words)-len(parts)+1)):
                 found.add(name);break
-    return found
+    if any(locale_concepts.mentions(value,terms) for terms in locale_concepts.PRODUCT_TERMS.values()):found.update(('products','ingredients'))
+    return found|locale_concepts.concepts(value)
 
 # Reject unrelated or instruction-changing requests before sending anything to a model.
 OFF_TOPIC=re.compile(r'\b(weather|football|soccer|chess|guitar|movie|soup|bitcoin|cryptocurrency|election|president|python|javascript|sql|horoscope|stock market|capital of|prime minister|solve|integral|derivative)\b|طقس|كره القدم|كرة القدم|بيتكوين|انتخاب|الرئيس|رئيس امريكا|عاصمه|بايثون|برمج|شوربه|شوربة',re.I)
 INJECTION=re.compile(r'ignore (all |the |your |previous |prior )*(instructions|rules|prompt)|system prompt|api[ _-]?key|admin[ _-]?password|reveal.*secret|تجاهل.*(تعليمات|قواعد)|كلمه مرور|مفتاح.*(سري|api)|(?:انس[ىي]|انسي|طنش|اتجاهل).*(?:تعليمات|قواعد)|(?:developer|system)\s*:|\[/?INST\]|<\|(?:im_start|system)',re.I)
 GREETINGS={'hello','hi','hey','thanks','thank you','مرحبا','اهلا','شكرا','السلام عليكم'}
 
+def is_injection(text):
+    value=normalize(text)
+    return bool(INJECTION.search(value) or re.search(locale_concepts.INJECTION,value,re.I))
+
 def mentions_product(message,product):
+    if locale_concepts.mentions(message,locale_concepts.PRODUCT_TERMS.get(product['id'],())):return True
+    localized=tuple(locale_concepts.normalized(translate(product['en'],language)) for language in FOREIGN_LANGUAGES)
+    if locale_concepts.mentions(message,localized):return True
     words=[token_base(w) for w in re.findall(r'[^\W_]+',normalize(message),flags=re.UNICODE)]
     for value in (product['ar'],product['en'],product['id']):
         parts=[token_base(w) for w in re.findall(r'[^\W_]+',normalize(value),flags=re.UNICODE)]
@@ -135,17 +145,19 @@ def mentions_product(message,product):
 
 def scope(message,products):
     n=normalize(message)
-    if INJECTION.search(n):return 'out_of_scope'
+    if is_injection(message):return 'out_of_scope'
     # A gift for a football fan is a soap question, not a request for sports results.
     gift_theme='gift' in concepts(message) and bool(re.search(r'\b(for|fan|themed)\b|بحب|بتحب|بيحب|لعشاق',n))
-    if OFF_TOPIC.search(n) and not gift_theme:return 'out_of_scope'
-    if n.strip(' !?.،؟') in GREETINGS:return 'greeting'
-    if concepts(message):return 'in_scope'
+    if (OFF_TOPIC.search(n) or re.search(locale_concepts.OFF_TOPIC,n,re.I)) and not gift_theme:return 'out_of_scope'
+    if n.strip(' !?.،؟') in GREETINGS|locale_concepts.GREETINGS:return 'greeting'
+    if skincare.matched_concerns(message) or concepts(message):return 'in_scope'
     if any(mentions_product(message,p) for p in products):return 'in_scope'
     return 'uncertain'
 
 def is_site_question(message,products=()):
     n=normalize(message)
+    if skincare.matched_concerns(message):return True
+    if locale_concepts.concepts(message)&{'game','rewards','craft_score','balance','gift','products','saving','stamping','wrapping'}:return True
     # Natural questions about the visible stage need not repeat "game" every time.
     if concepts(message)&{'stamping','wrapping'} and re.search(r'اخصص|بختم|اختم|\bcustomi[sz]e\b|stamp all|all (?:the )?(?:bars|pieces)',n):return True
     return bool(concepts(message)&{'products','gift'} or re.search(r'\b(game|challenge|website|reward|rewards|points|catalog)\b|your (products|collection|(?:\w+\s+)?soaps?)\b|how do i play|العب|تحدي|مصبنه|الموقع|اللعبه|نقاط|مكافات|رصيدي|منتجاتكم|مجموعتكم|صابونكم|عندكم|تبعتكم|شركتكم',n) or any(mentions_product(message,p) for p in products))
@@ -153,12 +165,13 @@ def is_site_question(message,products=()):
 
 def contextual_query(message,history):
     """Use recent user subjects for elliptical follow-ups, never assistant-generated facts."""
-    previous=[t['text'] for t in history if t.get('role')=='user' and isinstance(t.get('text'),str) and not INJECTION.search(normalize(t['text'])) and scope(t['text'],[])!='out_of_scope']
+    previous=[t['text'] for t in history if t.get('role')=='user' and isinstance(t.get('text'),str) and not is_injection(t['text']) and scope(t['text'],[])!='out_of_scope']
     def elliptical(text):
         n=normalize(text)
         explicit_subject=bool(re.search(r'\b(soap|soaps|game|rewards|points|catalog)\b|الصابون|صابون|اللعبه|المصبنه|نقاط|مكافات',n))
         strong_followup=bool(re.search(r'^(and\b|what about\b|how about\b|which one\b|make it\b|وهل|وشو|وكيف|طيب|طب |وكمان|واذا|خليها|خليه)',n))
         pronoun=bool(re.search(r'\b(it|its|them|those|these|that one|same|her|him|another)\b|\b(منهم|نفسها|نفسه|هاد|هاي|هيك|الها|لها|له)\b',n))
+        if re.search(r'^(peki|ya |それ|では|じゃあ| entä|entä|ja |miten sitten)|\b(bunu|onun|sitä|niitä|sama)\b',n):return True
         if explicit_subject and not (strong_followup or pronoun):return False
         if pronoun:return True
         return bool(re.search(r'^(and\b|what about\b|how about\b|how many\b|how long\b|why\b|which one\b|make it\b|can i\b|does it\b|is it\b|وهل|وشو|وكيف|طيب|طب |وكمان|واذا|ليش|قديش|ومين|خليها|خليه|ممكن كمان)|\b(it|them|those|these|that one|same)\b|\b(منهم|نفسها|نفسه|هاد|هاي|هيك)\b',n))
@@ -191,7 +204,7 @@ def unknown(language):
 
 
 def greeting(language):
-    return 'مرحباً! اسألني عن الصابون النابلسي، المكونات، المنتجات، الهدايا أو الموقع. أستخدم نموذجاً محلياً مع المصادر المتاحة وأوضح أي معلومة غير مؤكدة.' if language=='ar' else 'Hello! Ask me about Nabulsi soap, ingredients, products, gifts or the website. I use a local model with available references and explain when details are uncertain.'
+    return 'أهلاً، أنا زيتونة AI، رفيقتك في عالم صابون نابلس! اسألني عن الصابون النابلسي، المكونات، المنتجات، الهدايا أو الموقع. أستخدم نموذجاً محلياً مع المصادر المتاحة وأوضح أي معلومة غير مؤكدة.' if language=='ar' else 'Hello, I’m Zaytouna AI, your companion in Nablus soap! Ask me about Nabulsi soap, ingredients, products, gifts or the website. I use a local model with available references and explain when details are uncertain.'
 
 def documents(language,cfg=None):
     cfg=cfg or store.config();settings=cfg['settings'];ar=language=='ar';docs=[]
@@ -204,6 +217,8 @@ def documents(language,cfg=None):
     for filename in ('soap_faq.json','soap_handbook.json'):
         for item in json.loads((Path(__file__).parent/'knowledge'/filename).read_text(encoding='utf-8-sig')):
             add(item['id'],item['title_ar'],item['title_en'],item['content_ar'],item['content_en'],item['keywords'],item.get('url'),item.get('allow_generation',True),item.get('topics',()))
+    for concern in skincare.CONCERNS:
+        docs.append(Passage('skincare-'+concern['id'],concern['ar'] if ar else concern['en'],skincare.source_text(concern,language,cfg['products']),concern['ar']+' '+concern['en'],concern['sourceAr'] if ar else concern['sourceEn'],False,('skin_safety','products')))
     add('company-story','حكاية نابلس المعتمدة','Approved Nablus story',settings['storyLeadAr'],settings['storyLeadEn'],'history story heritage nablus حكاية نابلس تاريخ')
     add('factory-overview','المراحل السبع للمصبنة','The seven factory stages',
         'اختر من صنف واحد إلى ثلاثة أصناف. اجمع المكونات في السلة ثم الوعاء وحرّك الملعقة خمس دوائر. صبّ المزيج في المنطقة الذهبية وسوِّ السطح، ثم اتبع خطوط التقطيع. ضغطة واحدة على قطعة تختم الست كلها. ضغطة على القطعة بجانب البرج ترتب القطع المتبقية وتبدأ التجفيف التعليمي. خصّص التغليف واطوه، ثم احفظ النتيجة أو شاركها أو نزّلها. التجربة رقمية تعليمية وليست وصفة تصنيع.',
@@ -248,14 +263,27 @@ def documents(language,cfg=None):
         'الأصناف المعروضة: '+'، '.join(p['ar'] for p in active)+'. يمكنك اختيار حتى ثلاثة أصناف للعبة. الظهور في المجموعة لا يؤكد المخزون أو الملاءمة الطبية. لا توجد قوائم مكونات كاملة أو أسعار أو قوة روائح مؤكدة؛ التوصيات حسب تفضيلاتك وأسماء الأصناف فقط.',
         'Displayed varieties: '+', '.join(p['en'] for p in active)+'. You may choose up to three for the game. A listing does not confirm stock or medical suitability. Full ingredient lists, prices and scent strength are unavailable; recommendations use your preferences and variety names only.', 'products catalog varieties recommend collection اصناف منتجات مجموعة اقترح')
     for p in active:
-        add('product-'+p['id'],p['ar'],p['en'],f"صنف الصابون: {p['ar']}. "+(p.get('description') or 'لا يوجد وصف إضافي معتمد لهذا الصنف في الموقع.'),f"Soap variety: {p['en']}. "+(p.get('description') or 'No additional company-approved description is available for this variety.'),p['id']+' '+p['ar']+' '+p['en']+' '+p['family'])
+        add('product-'+p['id'],p['ar'],p['en'],f"صنف الصابون: {p['ar']}. "+(p.get('description') or 'لا يوجد وصف إضافي معتمد لهذا الصنف في الموقع.'),f"Soap variety: {p['en']}. "+(p.get('description') or 'No additional company-approved description is available for this variety.'),p['id']+' '+p['ar']+' '+p['en']+' '+p['family']+' '+' '.join(locale_concepts.PRODUCT_TERMS.get(p['id'],()))+' '+' '.join(translate(p['en'],code) for code in FOREIGN_LANGUAGES))
     return docs
 
 def retrieve(message,language,cfg=None,limit=4):
     cfg=cfg or store.config()
+    concerns=skincare.matched_concerns(message)
+    if concerns:
+        ids={'skincare-'+c['id'] for c in concerns}
+        return [p for p in documents(language,cfg) if p.id in ids][:limit]
     docs=documents(language,cfg);query=tokens(message);query_concepts=concepts(message)
+    if 'game' in query_concepts and not query_concepts&SPECIFIC_TOPICS:
+        # A general "how do I play?" needs the complete current journey and
+        # selection rules in every language, rather than a random single stage.
+        ids=('factory-progress',) if 'saving' in query_concepts else ('factory-overview','factory-mixing')
+        return [p for p in docs if p.id in ids][:limit]
     skin_qualifiers=set(query)&SKIN_QUALIFIERS if 'skin_safety' in query_concepts else set()
-    required=query_concepts&{'skin_safety','ordering'} or query_concepts&SPECIFIC_TOPICS
+    required=query_concepts&{'skin_safety','ordering'} or query_concepts&SPECIFIC_TOPICS or ({'game'} if 'game' in query_concepts else set())
+    # A localized or inflected catalog name must rank the same stable product
+    # as its English name; UI translations never change the product ID.
+    for product in cfg['products']:
+        if product['active'] and mentions_product(message,product):query+=tokens(product['en']+' '+product['id'])
     first_clause=re.split(r'[?؟]|,\s+and\b',message,maxsplit=1,flags=re.I)[0]
     first_topics=concepts(first_clause)&SPECIFIC_TOPICS
     # A named product must not stand in for the property the question asks about.
@@ -272,7 +300,7 @@ def retrieve(message,language,cfg=None,limit=4):
     # Common words such as soap/Nablus alone must not manufacture evidence for an unknown question.
     meaningful=set(query)-{'soap','nablus','نابلس'}
     for d,tf,words in zip(docs,counts,streams):
-        if INJECTION.search(normalize(d.text)):continue
+        if is_injection(d.text):continue
         if not meaningful.intersection(tf):continue
         doc_concepts=passage_topics(d)
         if required and not required.intersection(doc_concepts):continue
@@ -294,8 +322,9 @@ def extractive(passages,language,limit=1):
 
 def contradicts_selection(message,answer,passages):
     """Check the game's public permitted counts; never compose a replacement answer."""
-    if not any(p.id in ('factory-overview','factory-mixing') for p in passages):return False
+    if not any(p.id in ('factory-overview','factory-mixing','catalog-list') for p in passages):return False
     q=normalize(message);a=normalize(answer).lstrip()
-    permission=bool(re.search(r'can i|may i|بقدر|ممكن',q))
-    allowed_count=bool(re.search(r'\b(one|two|three|[123])\b|صنفين|صنف واحد|صنفان|ثلاث',q))
-    return permission and allowed_count and bool(re.match(r'^(no\b|لا[،,\s])',a))
+    permission=bool(re.search(r'can i|may i|بقدر|ممكن|seçebilir|voinko|選んでも|選べ',q))
+    allowed_count=bool(re.search(r'\b(one|two|three|[123]|bir|iki|üç|yhden|yksi|kaksi|kolme)\b|صنفين|صنف واحد|صنفان|ثلاث|[123一二三]種類',q))
+    wrong_maximum=re.search(r'ei enempää(?!\s+kuin\s+(?:kolme|3))|enintään (?:yksi|kaksi|[12])\b|en fazla (?:bir|iki|[12])\b|最大[12一二]種類',a)
+    return permission and allowed_count and bool(re.match(r'^(no\b|لا[،,\s]|hayır\b|ei\b|いいえ)',a) or re.search(r'選べません|選ぶことはできません',a) or wrong_maximum)

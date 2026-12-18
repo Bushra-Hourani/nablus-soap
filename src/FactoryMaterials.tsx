@@ -1,5 +1,6 @@
 import React from 'react';
-import {Circle,Defs,Ellipse,G,Line,LinearGradient,Path,Rect,Stop,Text as SText} from 'react-native-svg';
+import {Circle,Defs,Ellipse,G,Line,LinearGradient,Path,Rect,Stop} from 'react-native-svg';
+import {Text as SText} from './localizedSvg';
 export function FactoryDefs(){return <Defs>{[
  ['wood','#edcf9f','#c79a66','#a17447'],['copper','#ffe0a4','#c47d43','#74462e'],['steel','#ffffff','#bbc9c5','#647f7a'],['oil','#fff09a','#d5b343','#81984c'],['stone','#fff8e9','#f0e5d0','#e2cfad'],['ceramic','#ffffff','#e5e6de','#b2b8af'],['leaf','#bfd38c','#779853','#3f6944'],['glass','#e8f6dd','#a3bc80','#5e805a'],['ribbon','#e4c985','#b59650','#947335']
  ].map(([id,a,b,c])=><LinearGradient key={id} id={`factory-${id}`} x1="0" y1="0" x2=".9" y2="1"><Stop offset="0" stopColor={a}/><Stop offset=".5" stopColor={b}/><Stop offset="1" stopColor={c}/></LinearGradient>)}<LinearGradient id="factory-gloss" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#fffdf0" stopOpacity=".55"/><Stop offset=".5" stopColor="#ffffff" stopOpacity=".04"/><Stop offset="1" stopColor="#253b2b" stopOpacity=".2"/></LinearGradient></Defs>;}

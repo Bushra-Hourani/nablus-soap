@@ -1,5 +1,5 @@
 import React,{useEffect,useId,useRef,useState} from 'react';
-import {View,StyleSheet} from 'react-native';
+import {View,StyleSheet} from './localizedNative';
 import Svg,{Defs,Image as SvgImage,Mask,LinearGradient,Stop,Path,Rect,G,ClipPath} from 'react-native-svg';
 import {pourFrame} from './pourTimeline';
 import {useOnScreen} from './useOnScreen';

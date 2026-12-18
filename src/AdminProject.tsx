@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import {View,Text,StyleSheet,useWindowDimensions} from 'react-native';
+import {View,Text,StyleSheet,useWindowDimensions} from './localizedNative';
 import {Product,Settings} from './catalog';
 import {Button,Chip,Field,Icon,C} from './ui';
 type Props={settings:Settings;products:Product[];ar:boolean;busy:boolean;onChange:(key:keyof Settings,value:string|number|boolean)=>void;onSave:()=>void};

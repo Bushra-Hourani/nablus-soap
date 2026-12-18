@@ -1,0 +1,10 @@
+import React,{useState} from 'react';
+import {View,ScrollView,TextInput,Switch,useWindowDimensions} from './localizedNative';
+import {OfficialNablusLogo} from './OfficialNablusBrand';
+import {AText,Action,Row,ak} from './AdminKit';
+import {useAdminCopy} from './adminCopy';
+type Props={password:string;onPassword:(text:string)=>void;busy:boolean;error:string;onLogin:()=>void;onExit:()=>void;remember:boolean;onRemember:(value:boolean)=>void};
+export default function AdminSignIn({password,onPassword,busy,error,onLogin,onExit,remember,onRemember}:Props){
+ const t=useAdminCopy(),[visible,setVisible]=useState(false),small=useWindowDimensions().width<800;
+ return <ScrollView contentContainerStyle={{flexGrow:1,justifyContent:'center',alignItems:'center',padding:small?18:45,backgroundColor:'#f4f3e9'}} keyboardShouldPersistTaps="handled"><View testID="admin-login" style={[ak.panel,{width:'100%',maxWidth:470,padding:small?25:35,gap:20}]}><View style={{alignSelf:'center'}}><OfficialNablusLogo size={100}/></View><AText kind="badge">NABLUS · {t('workspace')}</AText><AText kind="title">{t('login')}</AText><AText>{t('loginHelp')}</AText><AText kind="muted">{t('password')}</AText><TextInput testID="admin-password" accessibilityLabel={t('password')} value={password} onChangeText={onPassword} secureTextEntry={!visible} autoCapitalize="none" autoCorrect={false} onSubmitEditing={()=>{if(password&&!busy)onLogin();}} style={ak.input}/><Row><Switch accessibilityLabel={t('preview')} value={visible} onValueChange={setVisible}/><AText kind="muted">{t('preview')}</AText></Row><Row><Switch testID="admin-remember" accessibilityLabel={t('remember')} value={remember} onValueChange={onRemember}/><View style={{flex:1}}><AText>{t('remember')}</AText></View></Row>{!!error&&<View accessibilityRole="alert"><AText>{error}</AText></View>}<Action testID="admin-sign-in" title={busy?t('loading'):t('login')} onPress={onLogin} disabled={busy||!password.trim()} primary/><Action title={t('back')} onPress={onExit}/></View></ScrollView>;
+}

@@ -66,7 +66,7 @@ let socket;
  await click('Back to studio');
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await click('Choose language');await click('Language عربي');await evaluate(`Array.from(document.querySelectorAll('*')).filter(e=>getComputedStyle(e).overflowY==='auto'||getComputedStyle(e).overflowY==='scroll').forEach(e=>e.scrollTop=0)`);await delay(400);
- const heroLayout=await evaluate(`(()=>{const title=document.querySelector('[data-testid="hero-title"]').getBoundingClientRect();const image=document.querySelector('[data-testid="customer-hero-art"]').getBoundingClientRect();const button=document.querySelector('[aria-label="Start the experience"]').getBoundingClientRect();return {titleTop:title.top,titleBottom:title.bottom,imageTop:image.top,buttonBottom:button.bottom};})()`);
+ const heroLayout=await evaluate(`(()=>{const title=document.querySelector('[data-testid="hero-title"]').getBoundingClientRect();const image=document.querySelector('[data-testid="customer-hero-art"]').getBoundingClientRect();const button=document.querySelector('[data-testid="hero-create-soap"]').getBoundingClientRect();return {titleTop:title.top,titleBottom:title.bottom,imageTop:image.top,buttonBottom:button.bottom};})()`);
  assert(heroLayout.titleTop>=86 && heroLayout.titleBottom<heroLayout.imageTop,JSON.stringify(heroLayout));
  await screenshot('mobile-home-ar.png');
  assert.equal(await evaluate('document.documentElement.scrollWidth>innerWidth'),false,'Mobile horizontal overflow');

@@ -1,6 +1,7 @@
 import React from 'react';
-import {View} from 'react-native';
-import Svg,{Circle,Ellipse,G,Line,Path,Rect,Text as SText} from 'react-native-svg';
+import {View} from './localizedNative';
+import Svg,{Circle,Ellipse,G,Line,Path,Rect} from 'react-native-svg';
+import {Text as SText} from './localizedSvg';
 import {CraftChoices,CUT_LINES,DRY_MS,Drag,FOLD_HANDLES,ingredientPosition,mixingIngredientPosition,POUR_TARGET,recipe,collectionItems,Simulation,TOWER_SLOTS} from './soapSimulation';
 import {FactoryDefs,IngredientArt,OliveBranch,SoapBarArt} from './FactoryMaterials';
 import {BowlArt,SpoonArt,Knife,Stamp} from './FactoryTools';

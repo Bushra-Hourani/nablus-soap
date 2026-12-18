@@ -1,5 +1,7 @@
+import {introSubtitleDescription} from './introSubtitles';
+import {OfficialNablusLogo} from './OfficialNablusBrand';
 import React,{useEffect,useRef,useState} from 'react';
-import {Image,ImageBackground,Linking,Platform,Pressable,StyleSheet,Text,useWindowDimensions,View} from 'react-native';
+import {Image,ImageBackground,Linking,Platform,Pressable,StyleSheet,Text,useWindowDimensions,View} from './localizedNative';
 import {Settings} from './catalog';
 import {Language} from './i18n';
 import {Button,C,Icon,StageArt} from './ui';
@@ -33,14 +35,18 @@ export default function HistoryStory({settings,language,onWorkshop,onCollection,
  const link=(url:string)=>{void Linking.openURL(url);};
  const opening=<View style={[v.heroCopy,{width:mobile?'100%':compact?'58%':'50%',padding:mobile?24:compact?32:44}]}>
   <View style={[row,{alignItems:'center',gap:8}]}><Icon name="map-pin" size={12} color={mobile?C.olive:'#d9dfc5'}/><Text style={[v.kicker,{color:mobile?C.olive:'#d9dfc5'}]}>{t('نابلس، فلسطين · حكايتنا','NABLUS, PALESTINE · OUR STORY')}</Text></View>
-  <Text accessibilityRole="header" testID="story-headline" style={[v.heroTitle,align,{color:mobile?C.green:'#fff9e9',fontSize:mobile?37:compact?39:47,lineHeight:mobile?53:compact?55:64}]}>{ar?copy.storyHeadlineAr:copy.storyHeadlineEn}</Text>
-  <Text style={[v.heroLead,align,{color:mobile?'#65735f':'#f0ecdc'}]}>{ar?copy.storyLeadAr:copy.storyLeadEn}</Text>
+  <Text accessibilityRole="header" testID="story-headline" style={[v.heroTitle,align,{color:mobile?C.green:'#fff9e9',fontSize:mobile?37:compact?39:47,lineHeight:mobile?53:compact?55:64}]}>{settings.contentTranslations?.[language]?.storyHeadline||(ar?copy.storyHeadlineAr:copy.storyHeadlineEn)}</Text>
+  <Text style={[v.heroLead,align,{color:mobile?'#65735f':'#f0ecdc'}]}>{settings.contentTranslations?.[language]?.storyLead||(ar?copy.storyLeadAr:copy.storyLeadEn)}</Text>
   <View style={[row,{gap:14,alignItems:'center',flexWrap:'wrap',marginTop:25}]}>
    <Pressable accessibilityRole="button" accessibilityLabel={t('اكتشف المجموعة','Explore the collection')} onPress={onCollection} style={({pressed})=>[v.heroButton,{opacity:pressed?.8:1}]}><Text style={v.heroButtonText}>{t('اكتشف المجموعة','Explore the collection')}</Text><Icon name={ar?'arrow-left':'arrow-right'} size={16}/></Pressable>
    <Pressable accessibilityRole="button" accessibilityLabel={t('جرّب الحرفة','Try the atelier')} onPress={onWorkshop} style={v.textAction}><Text style={{fontSize:12,color:mobile?C.green:'#fff9e9',textDecorationLine:'underline'}}>{t('جرّب الحرفة','Try the atelier')}</Text></Pressable>
   </View>
  </View>;
  return <View testID="story-page" style={[v.page,{paddingHorizontal:mobile?18:32}]}>
+  <View testID="story-company-brand" style={[row,{alignItems:'center',gap:20,marginBottom:24,paddingBottom:22,borderBottomWidth:1,borderBottomColor:C.line}]}>
+   <OfficialNablusLogo ar={ar} size={mobile?92:112} testID="story-official-logo"/>
+   <View style={{flex:1,gap:7}}><Text style={[v.kicker,align]}>{t('شركة نابلس للصابون','NABLUS SOAP COMPANY')}</Text><Text style={[v.body,align]}>{t('هوية من نابلس. وحكاية تُروى جيلاً بعد جيل.','An identity rooted in Nablus. A story shared across generations.')}</Text></View>
+  </View>
   <View testID="story-photo-frame" style={v.heroFrame}>
    {mobile?<><Image source={hero} testID="story-hero-art" resizeMode="cover" accessibilityLabel={t('تصوّر فني بالذكاء الاصطناعي: صابون زيت الزيتون في مشهد مستوحى من الحرفة','AI-created artwork: olive-oil soap in a scene inspired by the craft')} style={{width:'100%',height:(width-36)*9/16}}/>{opening}</>:<ImageBackground source={hero} testID="story-hero-art" resizeMode="cover" style={[v.heroImage,{minHeight:compact?480:530}]}><View pointerEvents="none" style={v.heroShade}/>{opening}<View pointerEvents="none" style={v.heroStamp}><Text style={v.stampNumber}>1971</Text><Text style={v.stampLabel}>{t('بداية الشركة','THE COMPANY BEGINS')}</Text></View></ImageBackground>}
   </View>
@@ -66,7 +72,7 @@ export default function HistoryStory({settings,language,onWorkshop,onCollection,
 
   {onReplayIntro&&<Pressable testID="history-replay-intro" accessibilityRole="button" accessibilityLabel={t('أعد مشاهدة فيلم الحكاية','Replay the story film')} onPress={onReplayIntro} style={({pressed})=>({marginTop:32,backgroundColor:'#e5eadb',borderRadius:12,overflow:'hidden',opacity:pressed?.85:1,flexDirection:mobile?'column':ar?'row-reverse':'row',alignItems:'center'})}>
    <View style={{width:mobile?'100%':'38%'}}><Image source={require('../assets/intro/poster.jpg')} resizeMode="cover" style={{width:'100%',height:mobile?(width-36)*9/16:200}}/><View pointerEvents="none" style={{...StyleSheet.absoluteFillObject,alignItems:'center',justifyContent:'center'}}><View style={{padding:18,borderRadius:40,backgroundColor:'#244c3ce8',borderWidth:1,borderColor:'#fff8'}}><Icon name="play" size={24} color="#fff9e9"/></View></View></View>
-   <View style={{flex:1,padding:mobile?24:32,gap:10,width:mobile?'100%':undefined}}><Text style={[v.kicker,align]}>{t('فيلم الحكاية · ٤٥ ثانية','THE STORY FILM · 45 SECONDS')}</Text><Text style={[v.heading,align]}>{t('لكل صابونة حكاية','Every bar has a story.')}</Text><Text style={[v.body,align]}>{t('من شجرة الزيتون إلى أيدي الصنّاع. شاهد الحكاية، مع ترجمة إنجليزية وإمكانية تشغيل الصوت.','From the olive tree to the maker’s hands. Watch the story with English subtitles and optional sound.')}</Text><Text style={[v.reference,align]}>{t('شاهد الفيلم من جديد ↗','Watch the film again ↗')}</Text></View>
+   <View style={{flex:1,padding:mobile?24:32,gap:10,width:mobile?'100%':undefined}}><Text style={[v.kicker,align]}>{t('فيلم الحكاية · ٤٥ ثانية','THE STORY FILM · 45 SECONDS')}</Text><Text style={[v.heading,align]}>{t('لكل صابونة حكاية','Every bar has a story.')}</Text><Text style={[v.body,align]}>{introSubtitleDescription[language]}</Text><Text style={[v.reference,align]}>{t('شاهد الفيلم من جديد ↗','Watch the film again ↗')}</Text></View>
   </Pressable>}
   <View style={[v.values,row]}>{[
    {icon:'droplet' as const,ar:'زيت الزيتون أولاً.',en:'Olive oil, first.',bodyAr:'في قلب الصابون التقليدي زيت الزيتون، ومعه الماء والمادة القلوية اللازمة للتصبّن. ثلاث مواد، ومعرفة تمنحها شكلها.',bodyEn:'At the heart of traditional soap: olive oil, water and the alkali needed for saponification. Three ingredients, shaped by knowledge.'},
@@ -82,7 +88,7 @@ export default function HistoryStory({settings,language,onWorkshop,onCollection,
 
   {!!(settings.storyVideoUrl?.trim()||bundledCompanyFilm)&&<View testID="story-company-film" style={{gap:20,marginTop:38}}><Text accessibilityRole="header" style={[v.heading,align]}>{t('شاهد حكاية الشركة.','Watch the company’s story.')}</Text><CompanyFilm url={settings.storyVideoUrl} ar={ar} height={mobile?230:450}/></View>}
 
-  <View style={[v.invitation,{padding:mobile?26:42}]}><Icon name="feather" size={30}/><Text style={v.inviteKicker}>{t('٠٤ / الفصل القادم','04 / THE NEXT CHAPTER')}</Text><Text accessibilityRole="header" style={[v.heading,{textAlign:'center'}]}>{t('والآن، أضف شيئاً منك.','Now, make a little history of your own.')}</Text><Text style={[v.body,{textAlign:'center',maxWidth:630}]}>{ar?copy.storyMissionAr:copy.storyMissionEn}</Text><View style={[row,{flexWrap:'wrap',justifyContent:'center',gap:12}]}><Button title={t('اصنع صابونتك','Make your soap')} icon={ar?'arrow-left':'arrow-right'} onPress={onWorkshop}/><Button title={t('تصفّح المنتجات','Browse the products')} secondary onPress={onCollection}/></View></View>
+  <View style={[v.invitation,{padding:mobile?26:42}]}><Icon name="feather" size={30}/><Text style={v.inviteKicker}>{t('٠٤ / الفصل القادم','04 / THE NEXT CHAPTER')}</Text><Text accessibilityRole="header" style={[v.heading,{textAlign:'center'}]}>{t('والآن، أضف شيئاً منك.','Now, make a little history of your own.')}</Text><Text style={[v.body,{textAlign:'center',maxWidth:630}]}>{settings.contentTranslations?.[language]?.storyMission||(ar?copy.storyMissionAr:copy.storyMissionEn)}</Text><View style={[row,{flexWrap:'wrap',justifyContent:'center',gap:12}]}><Button title={t('اصنع صابونتك','Make your soap')} icon={ar?'arrow-left':'arrow-right'} onPress={onWorkshop}/><Button title={t('تصفّح المنتجات','Browse the products')} secondary onPress={onCollection}/></View></View>
   <View testID="story-sources" style={v.sources}><Text style={[v.caption,align]}>{t('الحكاية موثّقة من موقع الشركة ومصادر اليونسكو. يمتد إرث العائلة، بحسب رواية الشركة، لأكثر من أربعة قرون؛ ويختلف ذلك عن تاريخ تأسيس الشركة عام ١٩٧١.','Company history is drawn from its website; the wider craft history from UNESCO. The family’s four-century heritage, as told by the company, is distinct from the company’s founding in 1971.')}</Text><View style={[row,{gap:22,flexWrap:'wrap'}]}><Pressable accessibilityRole="link" onPress={()=>link(ar?historySources.companyAr:historySources.company)}><Text style={v.reference}>{t('حكاية الشركة ↗','Company history ↗')}</Text></Pressable><Pressable accessibilityRole="link" onPress={()=>link(historySources.heritage)}><Text style={v.reference}>{t('اليونسكو: تقليد صناعة الصابون ↗','UNESCO: the soap-making tradition ↗')}</Text></Pressable></View></View>
  </View>;
 }

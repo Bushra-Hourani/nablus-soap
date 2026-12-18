@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import {Text,View} from 'react-native';
+import {Text,View} from './localizedNative';
 import {API,request} from './storage';
 import {fs} from './factoryStyles';
 type Status={provider:string;model:string;provider_configured:boolean;knowledge_passages:number;local?:boolean;model_loaded?:boolean;state?:string;last_error?:string|null};

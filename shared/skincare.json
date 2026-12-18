@@ -1,0 +1,63 @@
+{
+  "verifiedOn": "2026-12-14",
+  "reference": "https://nablussoap.ps/ar/about-ar/",
+  "concerns": [
+    {
+      "id": "acne",
+      "ar": "حب الشباب",
+      "en": "Acne",
+      "sourceAr": "https://nablussoap.ps/ar/skin-care-ar/acne-ar/",
+      "sourceEn": "https://nablussoap.ps/skin-care/acne/",
+      "products": [
+        {"id":"thyme","ar":"زعتر","en":"Thyme"},
+        {"id":"saffron","ar":"زعفران","en":"Saffron"},
+        {"id":"dead-sea-mud","ar":"طين البحر الميت","en":"Dead Sea Mud"},
+        {"id":"mint","ar":"نعناع","en":"Mint"},
+        {"id":"lavender","ar":"لافندر","en":"Lavender"}
+      ]
+    },
+    {
+      "id": "aging",
+      "ar": "التجاعيد والشيخوخة",
+      "en": "Wrinkles & Aging",
+      "sourceAr": "https://nablussoap.ps/ar/skin-care-ar/wrinkles-and-aging-ar/",
+      "sourceEn": "https://nablussoap.ps/skin-care/wrinkles-and-aging/",
+      "products": [
+        {"id":"pomegranate","ar":"رمان","en":"Pomegranate"},
+        {"id":"date","ar":"تمر","en":"Dates"},
+        {"id":"black-seed","ar":"حبة البركة","en":"Black Cumin / Black Seed"},
+        {"id":"honey","ar":"عسل","en":"Honey"},
+        {"id":"grapes","ar":"عنب","en":"Grapes"},
+        {"id":"thyme","ar":"زعتر","en":"Thyme"},
+        {"id":"liquid-rose","ar":"ورد (الصابون السائل)","en":"Rose (liquid soap)"},
+        {"id":"camel-milk","ar":"حليب الناقة","en":"Camel Milk"},
+        {"id":"lemon","ar":"ليمون","en":"Lemon"}
+      ]
+    },
+    {
+      "id": "blackheads",
+      "ar": "الرؤوس السوداء والبقع الداكنة",
+      "en": "Blackheads & Dark Spots",
+      "sourceAr": "https://nablussoap.ps/ar/skin-care-ar/blackheads-dark-spots-ar/",
+      "sourceEn": "https://nablussoap.ps/skin-care/blackheads-dark-spots/",
+      "products": [
+        {"id":"thyme","ar":"زعتر","en":"Thyme"},
+        {"id":"goat-milk","ar":"حليب الماعز","en":"Goat Milk"},
+        {"id":"mint","ar":"نعناع","en":"Mint"},
+        {"id":"camel-milk","ar":"حليب الناقة","en":"Camel Milk"}
+      ]
+    },
+    {
+      "id": "dry-skin",
+      "ar": "البشرة الجافة",
+      "en": "Dry Skin",
+      "sourceAr": "https://nablussoap.ps/ar/skin-care-ar/dry-skin-ar/",
+      "sourceEn": "https://nablussoap.ps/skin-care/dry-skin/",
+      "products": [
+        {"id":"date","ar":"تمر","en":"Dates"},
+        {"id":"fig","ar":"تين","en":"Figs"},
+        {"id":"donkey-milk","ar":"حليب الأتان","en":"Donkey Milk"}
+      ]
+    }
+  ]
+}

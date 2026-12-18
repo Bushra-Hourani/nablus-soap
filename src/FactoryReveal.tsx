@@ -1,5 +1,5 @@
 import React,{useEffect,useRef} from 'react';
-import {Animated,Text,View} from 'react-native';
+import {Animated,Text,View} from './localizedNative';
 import {Feather} from '@expo/vector-icons';
 import {CraftProductPreview} from './FactoryArt';
 import {FactoryButton} from './FactoryOptions';

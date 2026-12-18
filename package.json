@@ -11,6 +11,10 @@
     "typecheck": "tsc --noEmit",
     "build:web": "expo export --platform web",
     "build:render": "node scripts/build-render.cjs",
+    "test:subtitles": "node scripts/test-intro-entry.cjs && node scripts/test-intro-subtitles.cjs",
+    "test:admin": "node scripts/test-admin-ui.cjs && \".venv\\Scripts\\python.exe\" scripts/test-admin-local.py",
+    "test:admin-browser": "node scripts/browser-admin-workspace-check.cjs",
+    "test:subtitles-browser": "node scripts/browser-subtitles-check.cjs",
     "test:api": "\".venv\\Scripts\\python.exe\" -m unittest backend.test_api backend.test_ai_studio -v",
     "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-dev.ps1",
     "test:browser": "node scripts/browser-check.cjs",
@@ -32,10 +36,15 @@
     "test:drying": "node scripts/test-drying.cjs",
     "test:drying-browser": "node scripts/browser-drying-check.cjs",
     "test:rag": "\".venv\\Scripts\\python.exe\" -m unittest backend.test_soap_rag -v",
+    "test:skincare": "\".venv\\Scripts\\python.exe\" -m unittest backend.test_skincare -v",
+    "test:skincare-browser": "node scripts/browser-skincare-check.cjs",
+    "test:world": "\".venv\\Scripts\\python.exe\" -m unittest backend.test_world -v",
+    "test:world-browser": "node scripts/browser-world-check.cjs",
     "test:rag-browser": "node scripts/browser-rag-check.cjs",
     "test:guide-loading": "node scripts/browser-guide-loading-check.cjs",
     "test:guide-relevance": "node scripts/browser-guide-relevance-check.cjs",
-    "test:guide-general": "node scripts/browser-guide-general-check.cjs"
+    "test:guide-general": "node scripts/browser-guide-general-check.cjs",
+    "test:i18n": "node scripts/audit-i18n.cjs && \".venv\\Scripts\\python.exe\" scripts/audit-backend-i18n.py && node scripts/test-i18n.cjs && \".venv\\Scripts\\python.exe\" scripts/test-admin-local.py backend.test_localization"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",

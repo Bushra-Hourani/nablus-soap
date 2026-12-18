@@ -1,5 +1,5 @@
 import React from 'react';
-import {View,Text,StyleSheet} from 'react-native';
+import {View,Text,StyleSheet} from './localizedNative';
 import {Design} from './catalog';
 import {C,Soap} from './ui';
 
@@ -10,7 +10,7 @@ export default function GiftVisual({design,compact=false,ar=false}:{design:Desig
   <View style={[a.box,{width:compact?125:180,height:compact?160:220,backgroundColor:palette[1],right:compact?'9%':'11%'}]}>
    <View style={[a.ribbonVertical,{backgroundColor:palette[2]}]}/><View style={[a.ribbonHorizontal,{backgroundColor:palette[2]}]}/>
    <Text style={[a.brand,{fontSize:compact?10:15,color:C.green}]}>NABLUS</Text>
-   <Text numberOfLines={1} style={[a.signature,{fontSize:compact?9:12,color:C.green}]}>{design.stamp}</Text>
+   <Text localize={false} numberOfLines={1} style={[a.signature,{fontSize:compact?9:12,color:C.green}]}>{design.stamp}</Text>
    <Text style={[a.boxCaption,{fontSize:compact?6:8,color:C.green}]}>{ar?'صُمّمت لك':'MADE PERSONAL'}</Text>
   </View>
   <View style={[a.soap,{left:compact?'8%':'10%',top:compact?70:100}]}><Soap color={design.color} shape={design.shape} stamp={design.stamp} size={compact?125:185}/></View>

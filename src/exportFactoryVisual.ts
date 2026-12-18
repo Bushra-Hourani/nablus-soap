@@ -1,3 +1,4 @@
+import {translateText,getActiveLanguage} from './translations';
 import {Design} from './catalog';
 /** Export the same layered artwork that the customer sees, including their actual choices. */
 export function liveCraftSvg(design:Design,names:string):string|null{
@@ -10,7 +11,7 @@ export function liveCraftSvg(design:Design,names:string):string|null{
  const title=document.createElementNS(ns,'title');title.textContent=`NABLUS / ${design.craft.personalName||names}`;svg.insertBefore(title,svg.firstChild);
  const addText=(text:string,y:number,size:number,color:string)=>{const el=document.createElementNS(ns,'text');el.setAttribute('x','300');el.setAttribute('y',String(y));el.setAttribute('text-anchor','middle');el.setAttribute('font-family','Arial,sans-serif');el.setAttribute('font-size',String(size));el.setAttribute('fill',color);el.setAttribute('style','unicode-bidi:plaintext');el.textContent=text;svg.appendChild(el);};
  addText(design.craft.personalName||names,485,23,'#35533c');
- addText(`Master Soap Maker · ${design.craft.skillPoints} craft points`,521,18,'#8a713e');
- addText('NABLUS · Educational digital creation',553,12,'#74805e');
+ addText(`${translateText('Master Soap Maker',getActiveLanguage())} · ${design.craft.skillPoints} ${translateText('craft points',getActiveLanguage())}`,521,18,'#8a713e');
+ addText(translateText('NABLUS · Educational digital creation',getActiveLanguage()),553,12,'#74805e');
  return new XMLSerializer().serializeToString(svg);
 }

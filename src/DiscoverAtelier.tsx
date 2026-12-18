@@ -1,5 +1,5 @@
 import React from 'react';
-import {Platform,Pressable,StyleSheet,Text,useWindowDimensions,View} from 'react-native';
+import {Platform,Pressable,StyleSheet,Text,useWindowDimensions,View} from './localizedNative';
 import {StudioState} from './catalog';
 import {CraftChoices} from './soapSimulation';
 import {CraftProductPreview} from './FactoryArt';

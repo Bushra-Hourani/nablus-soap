@@ -1,5 +1,5 @@
 import React from 'react';
-import {Text,View} from 'react-native';
+import {Text,View} from './localizedNative';
 import {Event,Product} from './catalog';
 import {fs} from './factoryStyles';
 import {stageLabelsAr,stageLabelsEn} from './useFactorySimulation';

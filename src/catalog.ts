@@ -20,7 +20,7 @@ export const seedProducts = [
   ['fig', 'تين', 'Fig', 'fruit', '#aa7d5e'],
   ['olive-oil', 'زيت زيتون', 'Olive oil', 'classic', '#879064'],
 ].map(([id, ar, en, family, color], index) => ({id, ar, en, family, color, active: true, featured: ['olive-oil','lavender','fig','mint'].includes(id), description: '', order: index}));
-export type Product = typeof seedProducts[number];
+export type Product = typeof seedProducts[number] & {imageUrl?:string;imageKind?:'official'|'concept';translations?:Record<string,{name?:string;description?:string}>};
 export const photos: Record<string, number> = {
   fig: require('../assets/products/fig.jpeg'), lemon: require('../assets/products/lemon.jpeg'),
   lavender: require('../assets/products/lavender.jpeg'), mint: require('../assets/products/mint.jpeg'),
@@ -37,10 +37,10 @@ export const initialSettings = {
   storyAr: 'زيت الزيتون في قلب الحكاية. تأخذك هذه التجربة في رحلة افتراضية عبر الاختيار والخلط والصب والتقطيع والتجفيف والتغليف، لتقترب من حرفة ارتبطت بمدينة نابلس.',
   storyEn: 'Olive oil is at the heart of this story. This virtual experience takes you through choosing, blending, molding, cutting, curing and wrapping, bringing you closer to a craft connected with Nablus.',
 };
-export type Settings = typeof initialSettings;
+export type Settings = typeof initialSettings & {publicSiteUrl?:string;contentTranslations?:Record<string,Record<string,string>>};
 export type Design = { id: string; ingredients: string[]; color: string; shape: string; wrap: string; stamp: string; createdAt: string; campaign?: string; gift?: {title:string;message:string;palette:string[]}; craft?: import('./soapSimulation').CraftDetails };
 export type Review = { id: string; productId: string; rating: number; text: string; reviewed: boolean; createdAt: string };
-export type Event = { id: string; type: string; productId?: string; campaign?: string; ingredients?: string[]; stage?: number; language?: string; createdAt: string; gameId?:string;varietyId?:string;varietyIds?:string[];durationMs?:number;packagingStyle?:string;color?:string;pattern?:string;labelStyle?:string;ribbonStyle?:string;stampStyle?:string;skillPoints?:number;points?:number };
+export type Event = { country?:string; id: string; type: string; productId?: string; campaign?: string; ingredients?: string[]; stage?: number; language?: string; createdAt: string; gameId?:string;varietyId?:string;varietyIds?:string[];durationMs?:number;packagingStyle?:string;color?:string;pattern?:string;labelStyle?:string;ribbonStyle?:string;stampStyle?:string;skillPoints?:number;points?:number };
 export type Campaign = { id: string; name: string; productId: string; active: boolean };
 export type RewardSummary={balance:number;accounts:number;accountsWithPoints:number;redemptions:number;openingBalance:number;earnedTracked:number;spentTracked:number;sources:{source:string;entries:number;points:number}[];trackingStartedAt:number|null;scope:string};
 export type StudioState = {rewardSummary?:RewardSummary; products: Product[]; settings: Settings; designs: Design[]; reviews: Review[]; events: Event[]; campaigns: Campaign[]; points: number; redeemed: boolean; consent: boolean };

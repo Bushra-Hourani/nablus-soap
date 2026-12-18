@@ -1,21 +1,23 @@
 import React,{useState} from 'react';
-import {Image,Platform,Pressable,StyleSheet,Text,TextInput,useWindowDimensions,View} from 'react-native';
+import {Image,Platform,Pressable,StyleSheet,Text,TextInput,useWindowDimensions,View} from './localizedNative';
 import {Product,photos} from './catalog';
 import {Button,C,Chip,Icon} from './ui';
 import CollectionCard from './CollectionCard';
 import ProductFilm from './ProductFilm';
 import {CatalogItem,CollectionGroup,productCollections,traditionalFormats} from './productCollections';
+import {useTranslate} from './Localization';
 
 export type CatalogSelection={category:string|null;format:string|null};
 type Props={ar:boolean;products:Product[];name:(p:Product)=>string;selection:CatalogSelection;onSelect:(value:CatalogSelection)=>void;onProduct:(product:Product)=>void;onWorkshop:()=>void;onGift:()=>void;onScroll:(y:number)=>void;search:string;onSearch:(value:string)=>void};
 export default function ProductCollection({ar,products,name,selection,onSelect,onProduct,onWorkshop,onGift,onScroll,search,onSearch}:Props){
+ const translate=useTranslate();
  const {width}=useWindowDimensions(),mobile=width<760,small=width<360,tablet=width<1080;
  const [group,setGroup]=useState<CollectionGroup|'all'>('all'),[family,setFamily]=useState('all'),[catalogY,setCatalogY]=useState(0),[hoveredId,setHoveredId]=useState<string|null>(null);
  const t=(a:string,e:string)=>ar?a:e,align={textAlign:ar?'right':'left'} as const,row={flexDirection:ar?'row-reverse':'row'} as const;
  const category=productCollections.find(c=>c.id===selection.category),format=traditionalFormats.find(c=>c.id===selection.format),item=format||category;
  const label=(c:CatalogItem)=>ar?c.ar:c.en;
  const normalized=(v:string)=>v.normalize('NFKD').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim();
- const query=normalized(search),matches=(...v:string[])=>v.some(text=>normalized(text).includes(query));
+ const query=normalized(search),matches=(...v:string[])=>v.some(text=>normalized(text).includes(query)||normalized(translate(text)).includes(query));
  const cardWidth=small?'100%':mobile||tablet?'49%':'32%';
  const filtered=productCollections.filter(c=>(group==='all'||c.group===group)&&matches(c.ar,c.en,c.introAr,c.introEn));
  const blends=products.filter(p=>matches(p.ar,p.en)&&(!category||family==='all'||p.family===family||(family==='herbal'&&['floral','classic','citrus'].includes(p.family))||(family==='milk-spice'&&['milk','spice','mineral'].includes(p.family))));

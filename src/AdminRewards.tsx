@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import {Text,View} from 'react-native';
+import {Text,View} from './localizedNative';
 import {RewardSummary} from './catalog';
 import {fs} from './factoryStyles';
 export default function AdminRewards({summary,ar}:{summary?:RewardSummary;ar:boolean}){

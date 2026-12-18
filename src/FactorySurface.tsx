@@ -1,5 +1,5 @@
 import React,{useMemo,useRef,useState} from 'react';
-import {PanResponder,Platform,View} from 'react-native';
+import {PanResponder,Platform,View} from './localizedNative';
 import Svg,{Circle,Line} from 'react-native-svg';
 import {Point,SCENE} from './soapSimulation';
 

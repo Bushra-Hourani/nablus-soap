@@ -1,5 +1,5 @@
 ﻿import React,{useEffect,useRef} from 'react';
-import {View,Text,Pressable,Animated,Platform,StyleSheet,Easing} from 'react-native';
+import {View,Text,Pressable,Animated,Platform,StyleSheet,Easing} from './localizedNative';
 import {Product} from './catalog';
 import {C,Icon,ProductVisual} from './ui';
 import {useReducedMotion} from './useReducedMotion';

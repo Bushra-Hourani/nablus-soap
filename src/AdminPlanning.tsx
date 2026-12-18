@@ -1,0 +1,9 @@
+import React from 'react';
+import {productName} from './localizedContent';
+import {View} from './localizedNative';
+import {EditorProps} from './adminTypes';
+import {useAdminCopy} from './adminCopy';
+import {useLanguage} from './Localization';
+import {Action,AText,Panel,Row} from './AdminKit';
+import {AdminInput} from './AdminEditors';
+export default function AdminPlanning({draft,setDraft}:EditorProps){const t=useAdminCopy(),lang=useLanguage(),s=draft.settings,change=(key:string,value:string|number)=>setDraft(d=>({...d,settings:{...d.settings,[key]:value}}));return <View style={{gap:18}}><AText>{t('planningNote')}</AText><Panel title={t('products')}><Row>{draft.products.map(p=><Action key={p.id} title={productName(p,lang as import('./i18n').Language)} primary={s.projectProductId===p.id} onPress={()=>change('projectProductId',p.id)}/>)}</Row></Panel><Panel>{([['projectAudience','audience'],['projectChallenge','challenge'],['projectEvidence','evidence']] as const).map(([key,label])=><AdminInput key={key} label={t(label)} value={s[key]} onChange={v=>change(key,v)} multiline/>)}<Row>{[['qr_scanned','scans'],['game_started','starts'],['designs_saved','savedDesigns'],['recommendation_clicked','products']].map(([key,label])=><Action key={key} title={t(label)} primary={s.projectMetric===key} onPress={()=>change('projectMetric',key)}/>)}</Row><AdminInput label={t('goal')} value={String(s.projectGoal)} onChange={v=>{if(/^\d{0,5}$/.test(v))change('projectGoal',Number(v));}}/></Panel><Panel title={t('planning')}>{([['projectInterviews','interviews'],['projectTesters','testers'],['projectVideos','videos'],['projectCarousels','carousels'],['projectStories','stories'],['projectInteractiveStories','interactiveStories']] as const).map(([key,label])=><AdminInput key={key} label={t(label)} value={String(s[key])} onChange={v=>{if(/^\d{0,4}$/.test(v))change(key,Number(v));}}/>)}</Panel></View>;}

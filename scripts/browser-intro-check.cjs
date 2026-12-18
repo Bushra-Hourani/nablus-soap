@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{spawn}=require('node:child_process'),WebSocket=require('ws');
-const delay=ms=>new Promise(r=>setTimeout(r,ms)),cues=require('../assets/intro/subtitles.en.json');
+const delay=ms=>new Promise(r=>setTimeout(r,ms)),cues=require('../assets/intro/subtitles.ar.json');
 const browser=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--disable-background-networking','--disable-extensions','--no-first-run',`--user-data-dir=${require('node:path').resolve('.browser-intro-test')}`,'--remote-debugging-port=9254','about:blank'],{windowsHide:true,stdio:'ignore'});
 let socket,send,evaluate;const failures=[],checks=[];const watchdog=setTimeout(()=>{browser.kill();process.exit(1);},300000);
 (async()=>{
@@ -39,13 +39,13 @@ let socket,send,evaluate;const failures=[],checks=[];const watchdog=setTimeout((
  await wait(`${video}.textTracks[0]?.cues?.length===${cues.length}`,'WebVTT cues');
  assert.equal(await evaluate(`${video}.querySelector('track').default`),true);
  for(const cue of cues){await evaluate(`${video}.currentTime=${cue.start+.15}`);await wait(`document.querySelector('[data-testid="intro-subtitles"]')?.innerText===${JSON.stringify(cue.text)}`,'cue at '+cue.start);}
- pass('All 12 actual WebVTT cues display the correct English translation at their timestamps');
+ pass('All 12 actual WebVTT cues display the correct Arabic narration at their timestamps');
  await evaluate(`${video}.currentTime=1`);await wait(`!!document.querySelector('[data-testid="intro-subtitles"]')`,'caption visible');
  await tap('intro-captions');assert.equal(await evaluate(`document.querySelector('[data-testid="intro-subtitles"]')`),null);
- await tap('intro-captions');await wait(`!!document.querySelector('[data-testid="intro-subtitles"]')`,'caption restored');pass('English subtitles are on by default and can be turned off and back on');
+ await tap('intro-captions');await wait(`!!document.querySelector('[data-testid="intro-subtitles"]')`,'caption restored');pass('Subtitles match the selected language by default and can be turned off and back on');
  await tap('intro-sound');assert.equal(await evaluate(`${video}.muted`),false);await tap('intro-sound');assert.equal(await evaluate(`${video}.muted`),true);pass('Trusted clicks enable and mute the original soundtrack');
- await tap('intro-language');assert.equal(await evaluate(`document.documentElement.lang`),'en');assert.equal(await evaluate(`document.querySelector('[data-testid="intro-headline"]').innerText`),'Every bar has a story.');assert.equal(await evaluate(`${video}.paused`),true);
- await screenshot('intro-desktop-en.png');await tap('intro-language');await screenshot('intro-desktop-ar.png');pass('Arabic/English controls and headline switch without restarting playback');
+ await tap('intro-language');await tap('intro-language-en');assert.equal(await evaluate(`document.documentElement.lang`),'en');assert.equal(await evaluate(`document.querySelector('[data-testid="intro-headline"]').innerText`),'Every bar has a story.');assert.equal(await evaluate(`${video}.paused`),true);
+ await screenshot('intro-desktop-en.png');await tap('intro-language');await tap('intro-language-ar');await screenshot('intro-desktop-ar.png');pass('Arabic/English controls and headline switch without restarting playback');
  await tap('intro-skip');await wait(`!(${isIntro})`,'skip transition');await wait(`!!document.querySelector('[data-testid="customer-dashboard"]')`,'homepage');assert.equal(await evaluate(video),null);
  assert.equal(await evaluate(`localStorage.getItem('nablus-cinematic-intro-seen-v2')`),'1');
  await reload();assert.equal(await evaluate(isIntro),false);assert.equal(await evaluate(video),null);pass('Skip fades to the homepage, releases playback, and reload does not show or download the intro again');
