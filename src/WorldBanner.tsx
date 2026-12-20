@@ -1,5 +1,6 @@
 import React from 'react';
 import {View,Text,Pressable,StyleSheet,useWindowDimensions} from './localizedNative';
+import {DISPLAY} from './displayFont';
 import Svg,{Path,Circle} from 'react-native-svg';
 import land from '../shared/world-land.json';
 import {C,Icon} from './ui';
@@ -18,4 +19,4 @@ export default function WorldBanner({ar,onExplore,onFactory}:{ar:boolean;onExplo
   </View>
  </View>;
 }
-const v=StyleSheet.create({banner:{backgroundColor:C.green,borderRadius:16,gap:26,alignItems:'center',marginBottom:24},art:{width:160,overflow:'hidden'},eyebrow:{fontSize:8,letterSpacing:1.4,color:'#c9cfac',lineHeight:16},title:{fontFamily:'Georgia',fontSize:27,lineHeight:37,color:'#faf5e4'},body:{fontSize:11,lineHeight:21,color:'#d1d8bc'},button:{minHeight:46,paddingHorizontal:16,paddingVertical:12,borderRadius:24,backgroundColor:'#eee9cf',alignItems:'center',justifyContent:'center',gap:12},outline:{backgroundColor:'transparent',borderWidth:1,borderColor:'#8d9d7b'},buttonText:{fontSize:11,fontWeight:'600',color:C.green}});
+const v=StyleSheet.create({banner:{backgroundColor:C.green,borderRadius:16,gap:26,alignItems:'center',marginBottom:24},art:{width:160,overflow:'hidden'},eyebrow:{fontSize:8,letterSpacing:1.4,color:'#c9cfac',lineHeight:16},title:{fontFamily:DISPLAY,fontSize:27,lineHeight:37,color:'#faf5e4'},body:{fontSize:11,lineHeight:21,color:'#d1d8bc'},button:{minHeight:46,paddingHorizontal:16,paddingVertical:12,borderRadius:24,backgroundColor:'#eee9cf',alignItems:'center',justifyContent:'center',gap:12},outline:{backgroundColor:'transparent',borderWidth:1,borderColor:'#8d9d7b'},buttonText:{fontSize:11,fontWeight:'600',color:C.green}});

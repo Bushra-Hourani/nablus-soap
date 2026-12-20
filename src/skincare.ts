@@ -2,7 +2,8 @@ import {translateText,getActiveLanguage} from './translations';
 import data from '../shared/skincare.json';
 import {Product} from './catalog';
 export type SkinConcernId='acne'|'aging'|'blackheads'|'dry-skin';
-export const skinConcerns=data.concerns;
+// Keep the verified source intact; omit the retired variety from customer suggestions.
+export const skinConcerns=data.concerns.map(concern=>({...concern,products:concern.products.filter(product=>product.id!=='dead-sea-mud')}));
 export function skinSelection(id:SkinConcernId|null,products:Product[]){
   const concern=skinConcerns.find(item=>item.id===id);
   if(!concern)return {concern:null,products:[] as Product[],unavailable:[] as {id:string;ar:string;en:string}[]};

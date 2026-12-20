@@ -6,6 +6,8 @@ const KEY = 'nablus-studio-v2';
 export function readState(): StudioState {
   try {
     const saved = deviceStorage.getItem(KEY);
+    // Keep the existing offline library intact when reconnecting local admin services.
+    try { if(saved&&!deviceStorage.getItem('nablus-offline-state-before-admin-restore'))deviceStorage.setItem('nablus-offline-state-before-admin-restore',saved); } catch {}
     if (saved) {
       const data = JSON.parse(saved);
       return {...initialState, ...data, settings: normalizeStorySettings({...initialState.settings, ...data.settings})};
@@ -52,3 +54,5 @@ export async function request(path: string, body?: unknown, token?: string, meth
     throw error;
   } finally { clearTimeout(timeout); }
 }
+
+// Local API address is supplied by the launcher's EXPO_PUBLIC_API_URL.

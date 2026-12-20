@@ -58,6 +58,8 @@ def initialize():
             con.execute('INSERT OR IGNORE INTO reward_ledger VALUES(?,?,?,?,?,?)',(secrets.token_hex(12),row['token'],'opening_balance','v1',row['points'],time.time()))
     from .world import initialize as initialize_world
     initialize_world()
+    from .orders import initialize as initialize_orders
+    initialize_orders()
 
 def config():
     with db() as con:

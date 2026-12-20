@@ -2,6 +2,7 @@ import React from 'react';
 import * as Native from 'react-native';
 import {translateText} from './translations';
 import {useLanguage,translateChildren} from './Localization';
+import {resolveDisplay} from './displayFont';
 export * from 'react-native';
 
 const labels=<P extends object>(props:P,language:string):P=>{
@@ -10,7 +11,7 @@ const labels=<P extends object>(props:P,language:string):P=>{
  return localized as P;
 };
 export type Text=Native.Text;
-export const Text=React.forwardRef<Native.Text,Native.TextProps&{localize?:boolean}>(({localize=true,children,...props},ref)=>{const language=useLanguage();return <Native.Text {...(localize?labels(props,language):props)} ref={ref}>{localize?translateChildren(children,language):children}</Native.Text>;});
+export const Text=React.forwardRef<Native.Text,Native.TextProps&{localize?:boolean}>(({localize=true,children,...props},ref)=>{const language=useLanguage();const content=localize?translateChildren(children,language):children;const base=localize?labels(props,language):props;return <Native.Text {...base} style={resolveDisplay(base.style,content)} ref={ref}>{content}</Native.Text>;});
 export type View=Native.View;
 export const View=React.forwardRef<Native.View,Native.ViewProps>((props,ref)=>{const language=useLanguage();return <Native.View {...labels(props,language)} ref={ref}/>;});
 export const Pressable=React.forwardRef<Native.View,Native.PressableProps>((props,ref)=>{const language=useLanguage();return <Native.Pressable {...labels(props,language)} ref={ref}/>;});

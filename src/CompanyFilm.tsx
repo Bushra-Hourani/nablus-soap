@@ -1,8 +1,9 @@
-﻿import React,{useEffect,useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import {ActivityIndicator,Image,Pressable,StyleSheet,Text,View} from './localizedNative';
 import {useVideoPlayer,VideoView} from 'expo-video';
 import {C,Icon} from './ui';
 import {photos} from './catalog';
+import {productArtworkLabel} from './productImages';
 import {bundledCompanyFilm} from './companyFilmMedia';
 type Props={url?:string;ar:boolean;height:number};
 export default function CompanyFilm({url,ar,height}:Props){
@@ -19,7 +20,7 @@ export default function CompanyFilm({url,ar,height}:Props){
  const play=()=>{setError('');setActive(true);player.currentTime=0;player.play();};
  return <View testID="company-film" style={[f.frame,{height,backgroundColor:active?'#193b2d':'#e6e8db'}]}>
   {source&&<VideoView testID="company-film-player" player={player} nativeControls playsInline contentFit="contain" fullscreenOptions={{enable:true}} style={StyleSheet.absoluteFill}/>}
-  {!active&&<Image source={photos['olive-oil']} resizeMode="contain" accessibilityLabel={t('صورة أصلية لمنتج زيت الزيتون من المصنع','Original factory olive-oil product photograph')} style={StyleSheet.absoluteFill}/>}
+  {!active&&<Image source={photos['olive-oil']} resizeMode="contain" accessibilityLabel={productArtworkLabel} style={StyleSheet.absoluteFill}/>}
   {!active&&<View pointerEvents="none" style={f.shade}/>}
   {!active&&<View style={f.badge}><Icon name={source?'film':'camera'} size={12} color="#f3f5eb"/><Text style={f.badgeText}>{source?t('تعرّف على شركة صابون نابلس','MEET NABLUS SOAP COMPANY'):t('من مجموعة المصنع الأصلية','FROM THE FACTORY COLLECTION')}</Text></View>}
   {source&&!active&&<Pressable accessibilityRole="button" accessibilityLabel={t('شاهد فيديو الشركة','Play company introduction')} onPress={play} style={f.play}><Icon name="play" size={26} color="#f7f8ef"/></Pressable>}

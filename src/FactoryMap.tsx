@@ -1,6 +1,7 @@
 import {useLanguage,useTranslate} from './Localization';
 import React,{useEffect,useRef,useState} from 'react';
 import {View,Text,Pressable,Platform,Linking,StyleSheet,useWindowDimensions} from './localizedNative';
+import {DISPLAY} from './displayFont';
 import {Button,C,Icon} from './ui';
 
 export const FACTORY_COORDINATES='32.181132,35.348698';
@@ -34,4 +35,4 @@ export default function FactoryMap({ar}:{ar:boolean}){
   {linkError&&<Text accessibilityLiveRegion="polite" style={[v.hint,align]}>{t('تعذّر فتح الرابط. حاول مجدداً.','Unable to open the link. Please try again.')}</Text>}
  </View>;
 }
-const v=StyleSheet.create({section:{backgroundColor:'#fffdf6',borderRadius:20,borderWidth:1,borderColor:'#dedfcf',marginBottom:40},pin:{width:52,height:52,borderRadius:26,backgroundColor:'#e9eddf',alignItems:'center',justifyContent:'center'},kicker:{fontSize:9,letterSpacing:1.5,color:C.olive,lineHeight:20},title:{fontFamily:'Georgia',fontSize:30,lineHeight:42,color:C.green},address:{fontSize:14,lineHeight:26,color:C.green,marginTop:16,marginBottom:20},provider:{borderWidth:1,borderColor:'#cdd4bf',borderRadius:22,paddingHorizontal:16,paddingVertical:10},selected:{backgroundColor:C.green,borderColor:C.green},hint:{fontSize:11,lineHeight:21,color:C.olive},frame:{borderRadius:14,overflow:'hidden',backgroundColor:'#e6eadc'},native:{padding:28,backgroundColor:'#e9eddf',borderRadius:14,alignItems:'center'}});
+const v=StyleSheet.create({section:{backgroundColor:'#fffdf6',borderRadius:20,borderWidth:1,borderColor:'#dedfcf',marginBottom:40},pin:{width:52,height:52,borderRadius:26,backgroundColor:'#e9eddf',alignItems:'center',justifyContent:'center'},kicker:{fontSize:9,letterSpacing:1.5,color:C.olive,lineHeight:20},title:{fontFamily:DISPLAY,fontSize:30,lineHeight:42,color:C.green},address:{fontSize:14,lineHeight:26,color:C.green,marginTop:16,marginBottom:20},provider:{borderWidth:1,borderColor:'#cdd4bf',borderRadius:22,paddingHorizontal:16,paddingVertical:10},selected:{backgroundColor:C.green,borderColor:C.green},hint:{fontSize:11,lineHeight:21,color:C.olive},frame:{borderRadius:14,overflow:'hidden',backgroundColor:'#e6eadc'},native:{padding:28,backgroundColor:'#e9eddf',borderRadius:14,alignItems:'center'}});

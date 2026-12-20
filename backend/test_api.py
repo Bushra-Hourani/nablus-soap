@@ -30,10 +30,11 @@ class StudioApiTests(unittest.TestCase):
         self.test_path.unlink(missing_ok=True)
     def design(self,ident='design-1'):
         return dict(id=ident,ingredients=['olive-oil','lavender'],color='#a5ac81',shape='rounded',wrap='botanical',stamp='NABLUS')
-    def test_catalog_has_nineteen_requested_blends(self):
+    def test_catalog_has_eighteen_active_blends_without_retired_dead_sea_mud(self):
         result=self.client.get('/api/config').json()
-        self.assertEqual(len(result['products']),19)
+        self.assertEqual(len(result['products']),18)
         self.assertIn('donkey-milk',{p['id'] for p in result['products']})
+        self.assertNotIn('dead-sea-mud',{p['id'] for p in result['products']})
     def test_auth_is_required_for_all_admin_data_and_mutations(self):
         self.assertEqual(self.client.get('/api/admin/overview').status_code,401)
         self.assertEqual(self.client.get('/api/admin/overview',headers=self.headers).status_code,401)

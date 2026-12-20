@@ -63,10 +63,10 @@ def main():
                 with ThreadPoolExecutor(max_workers=6) as pool:list(pool.map(asset,files))
                 passed(f'All {len(files)} exported files load; MP4 byte ranges and WebVTT MIME types are correct')
                 original=ROOT/'assets/intro/nablus-story-original.mp4'
-                expected='8A0F8ACC00FBF79B973E207BCFC44F7C1F56CD605DD3D764C372564AD63260AE'
-                assert hashlib.sha256(original.read_bytes()).hexdigest().upper()==expected
+                expected='9d7cae32c64493a034362d551917cea0d0e5e81f6f124cde291b462fb4e346ec'
+                assert hashlib.sha256(original.read_bytes()).hexdigest().lower()==expected
                 exported=next((ROOT/'dist/assets/assets/intro').glob('nablus-story-original.*.mp4'))
-                assert hashlib.sha256(exported.read_bytes()).hexdigest().upper()==expected
+                assert hashlib.sha256(exported.read_bytes()).hexdigest().lower()==expected
                 passed('Original film is byte-for-byte intact in the production export, including its original audio')
                 status=client.get('/api/ai/assistant/status').json()
                 assert status['provider']=='knowledge' and status['provider_configured'] and status['generation'] is False

@@ -1,4 +1,5 @@
 import {storyDefaults} from './storyContent';
+import {refreshedProductImages} from './productImages';
 export const seedProducts = [
   ['dead-sea-mud', 'طين البحر الميت', 'Dead Sea mud', 'mineral', '#77756b'],
   ['donkey-milk', 'حليب الأتان', 'Donkey milk', 'milk', '#ded4bc'],
@@ -19,14 +20,13 @@ export const seedProducts = [
   ['mint', 'نعنع', 'Mint', 'herbal', '#8d9e73'],
   ['fig', 'تين', 'Fig', 'fruit', '#aa7d5e'],
   ['olive-oil', 'زيت زيتون', 'Olive oil', 'classic', '#879064'],
-].map(([id, ar, en, family, color], index) => ({id, ar, en, family, color, active: true, featured: ['olive-oil','lavender','fig','mint'].includes(id), description: '', order: index}));
+].map(([id, ar, en, family, color], index) => ({id, ar, en, family, color, active: id!=='dead-sea-mud', featured: ['olive-oil','lavender','fig','mint'].includes(id), description: '', order: index}));
 export type Product = typeof seedProducts[number] & {imageUrl?:string;imageKind?:'official'|'concept';translations?:Record<string,{name?:string;description?:string}>};
+// Compatibility export for older consumers; active ingredient products all use the shared new artwork.
 export const photos: Record<string, number> = {
-  fig: require('../assets/products/fig.jpeg'), lemon: require('../assets/products/lemon.jpeg'),
-  lavender: require('../assets/products/lavender.jpeg'), mint: require('../assets/products/mint.jpeg'),
-  'olive-oil': require('../assets/products/olive-oil.jpeg'), 'dead-sea-mud': require('../assets/products/dead-sea-mud.jpeg'),
-  pomegranate: require('../assets/products/pomegranate.jpeg'), herbs: require('../assets/products/herbs.jpeg'),
-  rose: require('../assets/products/rose.jpeg'),
+  'dead-sea-mud': require('../assets/products/dead-sea-mud.jpeg'),
+  herbs: require('../assets/products/herbs.jpeg'), rose: require('../assets/products/rose.jpeg'),
+  ...Object.fromEntries(Object.entries(refreshedProductImages).map(([id,media])=>[id,media.source as number])),
 };
 export const initialSettings = {
   ...storyDefaults,

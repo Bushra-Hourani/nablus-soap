@@ -7,7 +7,9 @@ function human(s,display=false){
  if(typeof s!=='string')return false;s=s.trim();
  if(!s||brands.has(s)||s.length>3000||/^(https?:|mailto:|tel:|data:|\.|\/|#)/i.test(s)||/[\u0600-\u06ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(s)||s.includes('|'))return false;
  if(languages.includes(s))return false;
- if(/^(?:translate|rotate|scale)\(|^(?:skin|collection|factory|admin|world|intro)-[\w-]*\{/.test(s))return false;
+ if(/^(?:translate|rotate|scale)\(|^(?:skin|collection|factory|admin|world|intro|discover|showcase)-[\w-]*\{/.test(s))return false;
+ // CSS variables, media queries and DOM selectors are implementation strings.
+ if(/^--[a-z][\w-]*$|^\[data-[\w-]+\]$|^\([a-z-]+:\s*[a-z-]+\)(?: and .*)?$/.test(s))return false;
  if(/\.(?:png|svg|jpe?g|mp4|vtt|csv|json)$|^(?=.*[A-Z])(?=.*\d)[A-Z\d_-]+$/.test(s))return false;
  if(/^url\(|^[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}$|^(?:Arial|Tahoma|Georgia|sans-serif|serif)[, ]/.test(s))return false;
  if(/^(?:image|text|application|video)\/[\w.+-]+$/.test(s))return false;

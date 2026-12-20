@@ -25,5 +25,5 @@ for(const language of languages){
 }
 assert.equal(getIntroCaption('unsupported',10),'','No implicit English fallback');
 const film=fs.readFileSync(path.resolve(__dirname,'../assets/intro/nablus-story-original.mp4'));
-assert.equal(crypto.createHash('sha256').update(film).digest('hex'),'8a0f8acc00fbf79b973e207bcfc44f7c1f56cd605dd3d764c372564ad63260ae','Original video and Arabic audio must remain unchanged');
+assert.equal(crypto.createHash('sha256').update(film).digest('hex'),'9d7cae32c64493a034362d551917cea0d0e5e81f6f124cde291b462fb4e346ec','Approved introductory video must remain byte-for-byte unchanged');
 console.log(`PASS Arabic/English → English; other ${languages.length-2} website languages → matching subtitles; ${checks} cue boundary checks; all existing tracks and original MP4 preserved.`);

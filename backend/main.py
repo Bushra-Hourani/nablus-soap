@@ -52,6 +52,8 @@ def admin(request: Request, authorization: str | None = Header(default=None)):
 
 from .world import router as world_router
 app.include_router(world_router(admin,visitor))
+from .orders import router as orders_router
+app.include_router(orders_router(admin,visitor))
 from .admin_bi import router as bi_router
 app.include_router(bi_router(admin,agent))
 

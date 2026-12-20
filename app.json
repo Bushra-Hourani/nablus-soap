@@ -6,7 +6,15 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "splash": { "backgroundColor": "#f6f1e7" },
-    "web": { "bundler": "metro", "name": "Nablus Soap Studio" }
+    "splash": {
+      "backgroundColor": "#f6f1e7"
+    },
+    "web": {
+      "bundler": "metro",
+      "name": "Nablus Soap Studio"
+    },
+    "plugins": [
+      "expo-font"
+    ]
   }
 }

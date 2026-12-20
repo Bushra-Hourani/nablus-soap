@@ -8,7 +8,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 from . import store
 
-TABLES=('config','visitors','designs','reviews','events','sessions','ai_runs','reward_ledger','audit','world_directory','distribution_requests','world_migrations')
+TABLES=('config','visitors','designs','reviews','events','sessions','ai_runs','reward_ledger','audit','world_directory','distribution_requests','world_migrations','orders')
 
 def backup(source,directory):
     source=Path(source).resolve()
